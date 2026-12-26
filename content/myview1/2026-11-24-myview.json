@@ -1,65 +1,65 @@
 {
-  "week": "2026-W48",
-  "student": "Flora",
-  "bookmark": "p.51 Weekly Launch (Unit 2 Week 2 start)",
-  "bookmark_date": "2026-11-24",
-  "english_phonics": [
-    {
-      "unit": "E01: Plants Grow",
-      "words": [
-        "plant",
-        "grow",
-        "seed",
-        "leaf"
-      ],
-      "story_prompt": "Look at the picture and read the word to help the seed grow."
-    }
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "花盆裡有 3 顆種子，媽媽又放進 2 顆。請問花盆裡總共有幾顆種子？",
-      "keywords": [
-        "3 顆",
-        "又放進 2 顆",
-        "總共"
-      ],
-      "hint_steps": [
-        "先畫 3 個圓圈。",
-        "再畫 2 個圓圈。",
-        "全部數一遍。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "一棵小苗有 6 片葉子，掉了一片，還剩下幾片？",
-      "keywords": [
-        "6 片",
-        "掉了一片",
-        "還剩下"
-      ],
-      "hint_steps": [
-        "先畫 6 片葉子。",
-        "劃掉掉下來的 1 片。",
-        "數剩下的葉子。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "桌上有 2 盆紅花，黃花比紅花多 2 盆。請問桌上一共有幾盆花？",
-      "keywords": [
-        "紅花 2 盆",
-        "黃花比紅花多 2 盆",
-        "一共"
-      ],
-      "hint_steps": [
-        "先畫紅花的數量。",
-        "黃花先畫一樣多，再多畫 2 盆。",
-        "最後把兩種花加在一起。"
-      ],
-      "allow_answer_reveal": false
-    }
-  ]
+    "week":  "2026-W48",
+    "student":  "Flora",
+    "bookmark":  "p.51 Weekly Launch (Unit 2 Week 2 start)",
+    "bookmark_date":  "2026-11-24",
+    "english_phonics":  [
+                            {
+                                "unit":  "E01: Plants Grow",
+                                "words":  [
+                                              "plant",
+                                              "grow",
+                                              "seed",
+                                              "leaf"
+                                          ],
+                                "story_prompt":  "Look at the picture and read the word to help the seed grow."
+                            }
+                        ],
+    "math_logic":  [
+                       {
+                           "id":  "M01",
+                           "question":  "There are 3 seeds in a flower pot. Mom puts in 2 more seeds. How many seeds are in the pot altogether?",
+                           "keywords":  [
+                                            "3 seeds",
+                                            "2 more seeds",
+                                            "altogether"
+                                        ],
+                           "hint_steps":  [
+                                              "First, draw 3 circles for the seeds in the pot.",
+                                              "Draw 2 more circles for the seeds Mom adds.",
+                                              "Count all the circles together!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M02",
+                           "question":  "A little plant has 6 leaves. 1 leaf falls off. How many leaves are left?",
+                           "keywords":  [
+                                            "6 leaves",
+                                            "1 leaf falls off",
+                                            "left"
+                                        ],
+                           "hint_steps":  [
+                                              "First, draw 6 leaves.",
+                                              "Cross out 1 leaf that fell off.",
+                                              "Count the leaves that are left!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M03",
+                           "question":  "There are 2 pots of red flowers on the table. There are 2 more pots of yellow flowers than red flowers. How many pots of flowers are there altogether?",
+                           "keywords":  [
+                                            "2 pots of red flowers",
+                                            "2 more pots of yellow flowers",
+                                            "altogether"
+                                        ],
+                           "hint_steps":  [
+                                              "First, draw the number of red flower pots.",
+                                              "For yellow flowers, draw the same number as red, then draw 2 more.",
+                                              "Add both groups of flower pots together!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       }
+                   ]
 }

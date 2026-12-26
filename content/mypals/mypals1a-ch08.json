@@ -1,84 +1,84 @@
 {
-  "student": "Flora",
-  "subject": "My Pals are Here Primary Mathematics Workbook 1A",
-  "chapter": 8,
-  "chapter_title": "Shapes",
-  "page_range": "p.167-191",
-  "sections": [
-    {
-      "code": "A",
-      "title": "Knowing the Shapes Around You",
-      "page_range": "p.167-176"
-    },
-    {
-      "code": "B",
-      "title": "Making New Shapes",
-      "page_range": "p.177-184"
-    },
-    {
-      "code": "C",
-      "title": "Making Patterns with Shapes",
-      "page_range": "p.185-188"
-    }
-  ],
-  "vocabulary": [
-    "circle",
-    "oval",
-    "triangle",
-    "square",
-    "rectangle",
-    "diamond",
-    "semicircle",
-    "sides",
-    "corners",
-    "pattern",
-    "next"
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "三角形有幾條邊、幾個角？正方形呢？",
-      "keywords": [
-        "三角形",
-        "幾條邊",
-        "幾個角",
-        "正方形"
-      ],
-      "hint_steps": [
-        "用手指沿著三角形的邊走一圈數。",
-        "再數它有幾個尖尖的角。",
-        "正方形也用同樣方法數。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "圖案是：圓形、三角形、圓形、三角形、圓形，接下來應該是什麼形狀？",
-      "keywords": [
-        "圓形、三角形",
-        "接下來"
-      ],
-      "hint_steps": [
-        "看圖案是怎麼重複的。",
-        "圓形後面接什麼？",
-        "照規律往下接。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "兩個一樣的三角形拼在一起，可以拼成什麼形狀？",
-      "keywords": [
-        "兩個三角形",
-        "拼在一起",
-        "什麼形狀"
-      ],
-      "hint_steps": [
-        "想像把兩個三角形最長的邊靠在一起。",
-        "拼好後有幾條邊？",
-        "四條邊一樣長的形狀叫什麼？"
-      ],
-      "allow_answer_reveal": false
-    }
-  ]
+    "student":  "Flora",
+    "subject":  "My Pals are Here Primary Mathematics Workbook 1A",
+    "chapter":  8,
+    "chapter_title":  "Shapes",
+    "page_range":  "p.167-191",
+    "sections":  [
+                     {
+                         "code":  "A",
+                         "title":  "Knowing the Shapes Around You",
+                         "page_range":  "p.167-176"
+                     },
+                     {
+                         "code":  "B",
+                         "title":  "Making New Shapes",
+                         "page_range":  "p.177-184"
+                     },
+                     {
+                         "code":  "C",
+                         "title":  "Making Patterns with Shapes",
+                         "page_range":  "p.185-188"
+                     }
+                 ],
+    "vocabulary":  [
+                       "circle",
+                       "oval",
+                       "triangle",
+                       "square",
+                       "rectangle",
+                       "diamond",
+                       "semicircle",
+                       "sides",
+                       "corners",
+                       "pattern",
+                       "next"
+                   ],
+    "math_logic":  [
+                       {
+                           "id":  "M01",
+                           "question":  "How many sides and corners does a triangle have? What about a square?",
+                           "keywords":  [
+                                            "triangle",
+                                            "sides",
+                                            "corners",
+                                            "square"
+                                        ],
+                           "hint_steps":  [
+                                              "Draw a triangle on the board and trace each straight side as you count.",
+                                              "Next, put a dot on each pointy corner of the triangle and count them.",
+                                              "Do the same for a square!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M02",
+                           "question":  "Look at the shape pattern: circle, triangle, circle, triangle, circle. What shape comes next?",
+                           "keywords":  [
+                                            "circle, triangle",
+                                            "comes next"
+                                        ],
+                           "hint_steps":  [
+                                              "Say the pattern out loud to hear the repeating group.",
+                                              "What shape always comes right after a circle?",
+                                              "Follow the pattern to draw or name the next shape!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M03",
+                           "question":  "Put two identical triangles together along their longest side. What new shape can you make?",
+                           "keywords":  [
+                                            "two identical triangles",
+                                            "Put",
+                                            "new shape"
+                                        ],
+                           "hint_steps":  [
+                                              "Draw two matching triangles touching along their longest edge on the scratchpad.",
+                                              "Count how many outside sides the new big shape has.",
+                                              "What 4-sided shape do you see?"
+                                          ],
+                           "allow_answer_reveal":  false
+                       }
+                   ]
 }

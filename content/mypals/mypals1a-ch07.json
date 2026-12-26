@@ -1,73 +1,73 @@
 {
-  "student": "Flora",
-  "subject": "My Pals are Here Primary Mathematics Workbook 1A",
-  "chapter": 7,
-  "chapter_title": "Picture Graphs",
-  "page_range": "p.151-165",
-  "sections": [
-    {
-      "code": "A",
-      "title": "Reading and Making Picture Graphs",
-      "page_range": "p.151-162"
-    }
-  ],
-  "vocabulary": [
-    "picture graph",
-    "count",
-    "most",
-    "fewest",
-    "least",
-    "more than",
-    "fewer than",
-    "altogether"
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "象形圖裡蘋果有 6 個圖示，香蕉有 4 個圖示。蘋果比香蕉多幾個？",
-      "keywords": [
-        "蘋果 6 個",
-        "香蕉 4 個",
-        "多幾個"
-      ],
-      "hint_steps": [
-        "把蘋果和香蕉一個對一個配對。",
-        "配完後蘋果還剩下幾個？",
-        "剩下的就是多出來的。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "班上喜歡紅色的有 8 人，喜歡藍色的有 5 人，喜歡黃色的有 3 人。喜歡哪種顏色的人最多？最少？",
-      "keywords": [
-        "紅色 8 人",
-        "藍色 5 人",
-        "黃色 3 人",
-        "最多",
-        "最少"
-      ],
-      "hint_steps": [
-        "先比較三個數字誰最大。",
-        "再比較誰最小。",
-        "把顏色和數字對起來看。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "象形圖裡貓有 7 個圖示，狗有 9 個圖示。貓和狗一共有幾隻？",
-      "keywords": [
-        "貓 7 個",
-        "狗 9 個",
-        "一共"
-      ],
-      "hint_steps": [
-        "一個圖示代表一隻動物。",
-        "把兩個數字加起來。",
-        "可以用湊十的方法算。"
-      ],
-      "allow_answer_reveal": false
-    }
-  ]
+    "student":  "Flora",
+    "subject":  "My Pals are Here Primary Mathematics Workbook 1A",
+    "chapter":  7,
+    "chapter_title":  "Picture Graphs",
+    "page_range":  "p.151-165",
+    "sections":  [
+                     {
+                         "code":  "A",
+                         "title":  "Reading and Making Picture Graphs",
+                         "page_range":  "p.151-162"
+                     }
+                 ],
+    "vocabulary":  [
+                       "picture graph",
+                       "count",
+                       "most",
+                       "fewest",
+                       "least",
+                       "more than",
+                       "fewer than",
+                       "altogether"
+                   ],
+    "math_logic":  [
+                       {
+                           "id":  "M01",
+                           "question":  "In a picture graph, there are 6 apple icons and 4 banana icons. How many more apples than bananas are there?",
+                           "keywords":  [
+                                            "6 apple icons",
+                                            "4 banana icons",
+                                            "How many more"
+                                        ],
+                           "hint_steps":  [
+                                              "Match the apple icons and banana icons one to one.",
+                                              "How many apple icons are left without a partner?",
+                                              "Count those extra apple icons!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M02",
+                           "question":  "In class, 8 students like red, 5 students like blue, and 3 students like yellow. Which color is liked by the most students? Which is liked by the fewest?",
+                           "keywords":  [
+                                            "8 students like red",
+                                            "5 students like blue",
+                                            "3 students like yellow",
+                                            "most",
+                                            "fewest"
+                                        ],
+                           "hint_steps":  [
+                                              "First, compare the three numbers to find the greatest number.",
+                                              "Next, find the smallest number.",
+                                              "Match each number back to its color name!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M03",
+                           "question":  "In a picture graph, there are 7 cat icons and 9 dog icons. How many cats and dogs are there altogether?",
+                           "keywords":  [
+                                            "7 cat icons",
+                                            "9 dog icons",
+                                            "altogether"
+                                        ],
+                           "hint_steps":  [
+                                              "Each icon stands for 1 pet.",
+                                              "Add the number of cats and the number of dogs together.",
+                                              "Try making 10 first (9 needs just 1 more to make 10)!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       }
+                   ]
 }

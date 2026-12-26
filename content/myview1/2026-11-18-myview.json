@@ -1,101 +1,101 @@
 {
-  "week": "2026-W47",
-  "student": "Flora",
-  "bookmark": "p.49 Writing Workshop (Unit 2 Week 1)",
-  "bookmark_date": "2026-11-18",
-  "english_phonics": [
-    {
-      "unit": "E01: Initial Consonant Blends",
-      "words": [
-        "frog",
-        "flag",
-        "flat",
-        "crab",
-        "drum",
-        "trip",
-        "stop",
-        "sled",
-        "clip",
-        "drip",
-        "step"
-      ],
-      "story_prompt": "Listen to the sound and spell the word to help the little frog hop to the pond."
-    },
-    {
-      "unit": "E02: /ks/ spelled Xx",
-      "words": [
-        "fix",
-        "mix",
-        "six",
-        "ax",
-        "fax",
-        "Max",
-        "ox",
-        "box",
-        "fox",
-        "tax",
-        "sax",
-        "wax"
-      ],
-      "story_prompt": "Listen to the sound and spell the word to open the magic box."
-    },
-    {
-      "unit": "E03: High-Frequency Words",
-      "words": [
-        "my",
-        "saw",
-        "help",
-        "come",
-        "little"
-      ],
-      "story_prompt": "Read the word to help the little tadpole swim home."
-    }
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "池塘裡有 4 隻青蛙，又跳來 3 隻。請問現在總共有幾隻青蛙？",
-      "keywords": [
-        "4 隻",
-        "又跳來 3 隻",
-        "總共"
-      ],
-      "hint_steps": [
-        "先畫 4 個圓圈代表原來的青蛙。",
-        "再畫 3 個圓圈代表跳來的青蛙。",
-        "從頭數一遍全部的圓圈。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "小福排隊看青蛙，她的前面有 2 個人，後面有 5 個人。請問這一排總共有幾個人？",
-      "keywords": [
-        "前面有 2 個人",
-        "後面有 5 個人",
-        "總共"
-      ],
-      "hint_steps": [
-        "先畫一個圓圈代表小福自己。",
-        "左邊畫 2 個，右邊畫 5 個。",
-        "別忘了把小福自己也算進去。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "盒子裡有 9 顆石頭，拿走 4 顆之後，還剩下幾顆？",
-      "keywords": [
-        "9 顆",
-        "拿走 4 顆",
-        "還剩下"
-      ],
-      "hint_steps": [
-        "先畫 9 個圓圈。",
-        "把拿走的 4 個劃掉。",
-        "數一數沒有被劃掉的。"
-      ],
-      "allow_answer_reveal": false
-    }
-  ]
+    "week":  "2026-W47",
+    "student":  "Flora",
+    "bookmark":  "p.49 Writing Workshop (Unit 2 Week 1)",
+    "bookmark_date":  "2026-11-18",
+    "english_phonics":  [
+                            {
+                                "unit":  "E01: Initial Consonant Blends",
+                                "words":  [
+                                              "frog",
+                                              "flag",
+                                              "flat",
+                                              "crab",
+                                              "drum",
+                                              "trip",
+                                              "stop",
+                                              "sled",
+                                              "clip",
+                                              "drip",
+                                              "step"
+                                          ],
+                                "story_prompt":  "Listen to the sound and spell the word to help the little frog hop to the pond."
+                            },
+                            {
+                                "unit":  "E02: /ks/ spelled Xx",
+                                "words":  [
+                                              "fix",
+                                              "mix",
+                                              "six",
+                                              "ax",
+                                              "fax",
+                                              "Max",
+                                              "ox",
+                                              "box",
+                                              "fox",
+                                              "tax",
+                                              "sax",
+                                              "wax"
+                                          ],
+                                "story_prompt":  "Listen to the sound and spell the word to open the magic box."
+                            },
+                            {
+                                "unit":  "E03: High-Frequency Words",
+                                "words":  [
+                                              "my",
+                                              "saw",
+                                              "help",
+                                              "come",
+                                              "little"
+                                          ],
+                                "story_prompt":  "Read the word to help the little tadpole swim home."
+                            }
+                        ],
+    "math_logic":  [
+                       {
+                           "id":  "M01",
+                           "question":  "There are 4 frogs in a pond. 3 more frogs hop in. How many frogs are there altogether?",
+                           "keywords":  [
+                                            "4 frogs",
+                                            "3 more frogs",
+                                            "altogether"
+                                        ],
+                           "hint_steps":  [
+                                              "First, draw 4 circles for the frogs already in the pond.",
+                                              "Next, draw 3 more circles for the frogs that hop in.",
+                                              "Count all the circles from start to finish!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M02",
+                           "question":  "Flora is waiting in a queue to see the frogs. There are 2 people in front of her and 5 people behind her. How many people are in the queue altogether?",
+                           "keywords":  [
+                                            "2 people in front of her",
+                                            "5 people behind her",
+                                            "altogether"
+                                        ],
+                           "hint_steps":  [
+                                              "Draw 1 circle in the middle for Flora.",
+                                              "Draw 2 circles on the left and 5 circles on the right.",
+                                              "Remember to count Flora too!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M03",
+                           "question":  "There are 9 stones in a box. Flora takes away 4 stones. How many stones are left?",
+                           "keywords":  [
+                                            "9 stones",
+                                            "takes away 4 stones",
+                                            "left"
+                                        ],
+                           "hint_steps":  [
+                                              "First, draw 9 circles for all the stones.",
+                                              "Cross out 4 circles that are taken away.",
+                                              "Count the circles that are not crossed out!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       }
+                   ]
 }

@@ -1,76 +1,76 @@
 {
-  "student": "Flora",
-  "subject": "My Pals are Here Primary Mathematics Workbook 1A",
-  "chapter": 4,
-  "chapter_title": "Ordinal Numbers and Positions",
-  "page_range": "p.79-93",
-  "sections": [
-    {
-      "code": "A",
-      "title": "Telling Positions",
-      "page_range": "p.79-90"
-    }
-  ],
-  "vocabulary": [
-    "first",
-    "second",
-    "third",
-    "fourth",
-    "fifth",
-    "sixth",
-    "seventh",
-    "eighth",
-    "ninth",
-    "tenth",
-    "position",
-    "queue",
-    "in front of",
-    "behind"
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "排隊買票時，小福的前面有 3 個人。請問小福排第幾個？",
-      "keywords": [
-        "前面有 3 個人",
-        "排第幾個"
-      ],
-      "hint_steps": [
-        "先畫前面 3 個人的圓圈。",
-        "再畫小福自己的圓圈。",
-        "從第一個數到小福。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "賽跑時小明跑在小華前面，小華跑在小美前面。誰跑最後？",
-      "keywords": [
-        "小明在小華前面",
-        "小華在小美前面",
-        "誰跑最後"
-      ],
-      "hint_steps": [
-        "把三個人照順序畫出來。",
-        "最前面的是誰？",
-        "排在最後面的是誰？"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "一排有 8 隻小動物，兔子排第 5。兔子的後面有幾隻小動物？",
-      "keywords": [
-        "一排有 8 隻",
-        "兔子排第 5",
-        "後面有幾隻"
-      ],
-      "hint_steps": [
-        "畫 8 個圓圈，標出第 5 個是兔子。",
-        "數兔子後面的圓圈。",
-        "不要把兔子自己算進去。"
-      ],
-      "allow_answer_reveal": false
-    }
-  ]
+    "student":  "Flora",
+    "subject":  "My Pals are Here Primary Mathematics Workbook 1A",
+    "chapter":  4,
+    "chapter_title":  "Ordinal Numbers and Positions",
+    "page_range":  "p.79-93",
+    "sections":  [
+                     {
+                         "code":  "A",
+                         "title":  "Telling Positions",
+                         "page_range":  "p.79-90"
+                     }
+                 ],
+    "vocabulary":  [
+                       "first",
+                       "second",
+                       "third",
+                       "fourth",
+                       "fifth",
+                       "sixth",
+                       "seventh",
+                       "eighth",
+                       "ninth",
+                       "tenth",
+                       "position",
+                       "queue",
+                       "in front of",
+                       "behind"
+                   ],
+    "math_logic":  [
+                       {
+                           "id":  "M01",
+                           "question":  "Flora is waiting in a queue to buy tickets. There are 3 people in front of her. What is Flora\u0027s position in the queue (which number place)?",
+                           "keywords":  [
+                                            "3 people in front of her",
+                                            "position"
+                                        ],
+                           "hint_steps":  [
+                                              "First, draw 3 circles for the people in front of Flora.",
+                                              "Next, draw 1 circle for Flora right behind them.",
+                                              "Count from the 1st person to Flora to find her position!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M02",
+                           "question":  "In a race, Max runs in front of Ben, and Ben runs in front of Amy. Who is last?",
+                           "keywords":  [
+                                            "Max runs in front of Ben",
+                                            "Ben runs in front of Amy",
+                                            "Who is last"
+                                        ],
+                           "hint_steps":  [
+                                              "Draw the three runners in a line from front to back.",
+                                              "Who is at the very front?",
+                                              "Look at the back of the line — who is last?"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M03",
+                           "question":  "There are 8 animals in a row. The rabbit is 5th from the front. How many animals are behind the rabbit?",
+                           "keywords":  [
+                                            "8 animals",
+                                            "5th from the front",
+                                            "behind the rabbit"
+                                        ],
+                           "hint_steps":  [
+                                              "Draw 8 circles in a row and mark the 5th circle as the rabbit.",
+                                              "Count only the circles behind the rabbit.",
+                                              "Remember: do not count the rabbit itself!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       }
+                   ]
 }

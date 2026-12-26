@@ -11,10 +11,9 @@
     packs: [], // [{ id, path, folder, series, chapter, label, shortLabel, date, normalized }]
     activeSeries: null,
     activePackId: null,
-    data: null, // active pack's normalized data
-    questionIndex: new Map(), // global across ALL loaded packs for Priority Review!
+    data: null,
+    questionIndex: new Map(), // global across all packs for cross-pack Priority Review
     view: 'home', // 'home' | 'play' | 'complete'
-    uiLang: 'zh', // 'zh' | 'en' (strictly 'en' in English Phonics mode)
     activeSession: null,
     errorLog: loadErrorLog(),
     progress: loadProgress(),
@@ -24,17 +23,13 @@
   // DOM Elements
   const mainEl = document.getElementById('main-content');
   const btnHome = document.getElementById('btn-home');
-  const btnHomeLabel = document.getElementById('btn-home-label');
   const appTitleEl = document.getElementById('app-title');
   const appSubtitleEl = document.getElementById('app-subtitle');
   const starsCountEl = document.getElementById('stars-count');
   const btnErrorBook = document.getElementById('btn-error-book');
-  const btnErrorBookLabel = document.getElementById('btn-error-book-label');
   const errorBadgeEl = document.getElementById('error-badge');
 
   const errorModal = document.getElementById('error-modal');
-  const errorModalTitle = document.getElementById('error-modal-title');
-  const errorModalDesc = document.getElementById('error-modal-desc');
   const errorModalBody = document.getElementById('error-modal-body');
   const btnCloseModal = document.getElementById('btn-close-modal');
   const btnStartReviewFromModal = document.getElementById('btn-start-review-from-modal');
@@ -43,79 +38,16 @@
 
   // ---------- Phonics Dynamic Engine (100% English, Collision-Proof, Supports Multi-Word Phrases) ----------
   const PHONEME_SPEECH_MAP = {
-    ing: 'ing',
-    qu: 'kwuh',
-    ck: 'kuh',
-    ll: 'lll',
-    ss: 'sss',
-    ff: 'fff',
-    zz: 'zzz',
-    sh: 'shhh',
-    ch: 'chuh',
-    th: 'thhh',
-    wh: 'wuh',
-    ph: 'fff',
-    ng: 'nng',
-    nk: 'nkk',
-    ee: 'eee',
-    ea: 'eee',
-    oo: 'ooo',
-    ow: 'oh',
-    aw: 'aww',
-    ou: 'oww',
-    st: 'stuh',
-    tr: 'truh',
-    sn: 'snuh',
-    cr: 'kruh',
-    bl: 'bluh',
-    sp: 'spuh',
-    sl: 'sluh',
-    fl: 'fluh',
-    cl: 'kluh',
-    gr: 'gruh',
-    br: 'bruh',
-    dr: 'druh',
-    fr: 'fruh',
-    pr: 'pruh',
-    pl: 'pluh',
-    gl: 'gluh',
-    sw: 'swuh',
-    sk: 'skuh',
-    sm: 'smuh',
-    sq: 'skwuh',
-    wr: 'rrr',
-    mp: 'mmp',
-    nt: 'nnt',
-    nd: 'nnd',
-    lt: 'llt',
-    lk: 'llk',
-    lp: 'llp',
-    ft: 'fft',
-    a: 'aa',
-    e: 'eh',
-    i: 'ih',
-    o: 'ah',
-    u: 'uh',
-    b: 'buh',
-    c: 'kuh',
-    d: 'duh',
-    f: 'fff',
-    g: 'guh',
-    h: 'huh',
-    j: 'juh',
-    k: 'kuh',
-    l: 'lll',
-    m: 'mmm',
-    n: 'nnn',
-    p: 'puh',
-    r: 'rrr',
-    s: 'sss',
-    t: 'tuh',
-    v: 'vvv',
-    w: 'wuh',
-    x: 'ksss',
-    y: 'yuh',
-    z: 'zzz',
+    ing: 'ing', qu: 'kwuh', ck: 'kuh', ll: 'lll', ss: 'sss', ff: 'fff', zz: 'zzz',
+    sh: 'shhh', ch: 'chuh', th: 'thhh', wh: 'wuh', ph: 'fff', ng: 'nng', nk: 'nkk',
+    ee: 'eee', ea: 'eee', oo: 'ooo', ow: 'oh', aw: 'aww', ou: 'oww',
+    st: 'stuh', tr: 'truh', sn: 'snuh', cr: 'kruh', bl: 'bluh', sp: 'spuh', sl: 'sluh',
+    fl: 'fluh', cl: 'kluh', gr: 'gruh', br: 'bruh', dr: 'druh', fr: 'fruh', pr: 'pruh',
+    pl: 'pluh', gl: 'gluh', sw: 'swuh', sk: 'skuh', sm: 'smuh', sq: 'skwuh', wr: 'rrr',
+    mp: 'mmp', nt: 'nnt', nd: 'nnd', lt: 'llt', lk: 'llk', lp: 'llp', ft: 'fft',
+    a: 'aa', e: 'eh', i: 'ih', o: 'ah', u: 'uh', b: 'buh', c: 'kuh', d: 'duh', f: 'fff',
+    g: 'guh', h: 'huh', j: 'juh', k: 'kuh', l: 'lll', m: 'mmm', n: 'nnn', p: 'puh',
+    r: 'rrr', s: 'sss', t: 'tuh', v: 'vvv', w: 'wuh', x: 'ksss', y: 'yuh', z: 'zzz',
   };
 
   const ONSET_ANALOGIES = {
@@ -234,7 +166,6 @@
   function splitIntoPhonicsChunks(word) {
     const raw = String(word || '').toLowerCase().trim();
     if (raw.includes(' ')) {
-      // Multi-word phrase (e.g., "number track", "make 10"): split into spoken word parts
       return raw.split(/\s+/).filter(Boolean);
     }
     const w = raw;
@@ -346,175 +277,178 @@
     return { icon, accent: accents[index % accents.length] };
   }
 
-  // ---------- Math Logic Auto-Solver & Visual Diagram Engine (Never Reveals Answer) ----------
-  function normalizeChineseNumbers(str) {
-    const map = { '一': '1', '二': '2', '兩': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8', '九': '9', '十': '10' };
-    return String(str || '').replace(/([一二兩三四五六七八九十])(?=[個人顆朵隻張本片盆條把])/g, (_, ch) => map[ch] || ch);
-  }
-
+  // ---------- Math Logic Auto-Solver & Visual Diagram Engine (English-First + Never Leaks Answer) ----------
   function inferMathAnswer(item) {
     if (item.answer !== undefined && item.answer !== null && item.answer !== '') {
       return Number(item.answer);
     }
-    const rawText = String(item.question || item.prompt || '');
-    const text = normalizeChineseNumbers(rawText.replace(/\s+/g, ''));
-    const M = '[個人顆朵隻張本片盆條把]';
+    const raw = String(item.question || item.prompt || '').trim();
+    const lower = raw.toLowerCase();
 
-    // Open-ended / multi-part / non-numeric questions -> Parent Co-Learning Scratchpad Mode (return null)
+    // Open-ended / multi-part / non-numeric reasoning -> Parent Co-Learning Scratchpad Mode
     if (
-      /哪一種.*多幾|誰.*比較多|誰跑最後|最多.*最少|幾條邊.*幾個角|什麼形狀|寫出兩個|從小到大|幾個十和幾個一/.test(text)
+      /which fruit has more|who has more|who is last|most.*fewest|sides and corners|what new shape|what shape comes next|write a fact family|from smallest to greatest|how many tens and how many ones/.test(lower)
     ) {
       return null;
     }
 
-    // 1. Arithmetic number sequence: 數列 2、4、6、8，接下來應該是什麼數字？
-    let m = text.match(/數列(\d+)[、,](\d+)[、,](\d+)[、,](\d+).*?接下來/);
+    // 1. Arithmetic number pattern: "number pattern: 2, 4, 6, 8"
+    let m = lower.match(/number pattern:\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)/);
     if (m) {
       const nums = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
       const step = nums[1] - nums[0];
-      if (nums[2] - nums[1] === step && nums[3] - nums[2] === step) {
-        return nums[3] + step;
-      }
+      if (nums[2] - nums[1] === step && nums[3] - nums[2] === step) return nums[3] + step;
     }
 
-    // 2. Lineup (both sides): 前面有 X 人 ... 後面有 Y 人 => X + Y + 1
-    m = text.match(/前面有(\d+)個?人.*?後面有(\d+)個?人/);
+    // 2. Queue both sides: "3 people in front of her and 4 people behind her"
+    m = lower.match(/(\d+)\s+people in front.*?(\d+)\s+people behind/);
     if (m) return Number(m[1]) + Number(m[2]) + 1;
 
-    // 3. Ordinal position: 前面有 X 個人...排第幾個 => X + 1
-    m = text.match(/前面有(\d+)個?人.*?排第幾個/);
+    // 3. Queue ordinal position: "3 people in front of her. What is Flora's position"
+    m = lower.match(/(\d+)\s+people in front.*?position/);
     if (m) return Number(m[1]) + 1;
 
-    // 4. Lineup behind: 一排有 X 隻...排第 Y ...後面有幾隻 => X - Y
-    m = text.match(new RegExp(`一排有(\\d+)${M}.*?排第(\\d+).*?後面有幾`));
+    // 4. Queue behind: "8 animals in a row. The rabbit is 5th ... behind"
+    m = lower.match(/(\d+)\s+animals in a row.*?(\d+)(?:st|nd|rd|th).*?behind/);
     if (m) return Number(m[1]) - Number(m[2]);
 
-    // 5. Two-step subtract then add: 有 X 個...出去 Y 個...又進來 Z 個 => X - Y + Z
-    m = text.match(new RegExp(`(\\d+)${M}.*?出去(\\d+)${M}.*?又進來(\\d+)${M}`));
+    // 5. Two-step walk out then walk in: "15 students ... 7 students walk out ... 4 students walk in"
+    m = lower.match(/(\d+)\s+students.*?(\d+)\s+students\s+walk out.*?(\d+)\s+students\s+walk in/);
     if (m) return Number(m[1]) - Number(m[2]) + Number(m[3]);
 
-    // 6. Three-way sum: 有 X 個...、Y 個...和 Z 個...一共 => X + Y + Z
-    m = text.match(new RegExp(`(\\d+)${M}[^\\d]*[、,](\\d+)${M}[^\\d]*和(\\d+)${M}.*?(?:一共|總共)`));
+    // 6. Three-way sum: "2 red apples, 3 green apples, and 4 yellow apples ... in all"
+    m = lower.match(/(\d+)\s+red\s+\w+,\s*(\d+)\s+green\s+\w+,\s*and\s*(\d+)\s+yellow\s+\w+/);
     if (m) return Number(m[1]) + Number(m[2]) + Number(m[3]);
 
-    // 7. Missing addend: 有 X 顆...再給...幾顆...就會有 Y 顆 => Y - X
-    m = text.match(new RegExp(`有(\\d+)${M}.*?再給[^\\d]*幾${M}.*?會有(\\d+)${M}`));
+    // 7. Missing addend: "has 6 candies. How many more ... make 10"
+    m = lower.match(/has\s+(\d+)\s+\w+.*?how many more.*?make\s+(\d+)/);
     if (m) return Number(m[2]) - Number(m[1]);
 
-    // 8. Missing subtrahend: 有 X 顆...給了...一些之後剩下 Y 顆...給了...幾顆 => X - Y
-    m = text.match(new RegExp(`有(\\d+)${M}.*?給了[^\\d]*一些之後剩下(\\d+)${M}.*?給了[^\\d]*幾`));
+    // 8. Missing subtrahend: "has 10 marbles. He gives some ... 6 marbles are left"
+    m = lower.match(/has\s+(\d+)\s+\w+.*?gives some.*?(\d+)\s+\w+\s+are left/);
     if (m) return Number(m[1]) - Number(m[2]);
 
-    // 9. Give & Equal: X ... 給了 ... Y ... 一樣多 => X - 2*Y
-    m = text.match(new RegExp(`(\\d+)${M}.*?給了[^\\d]*(\\d+)${M}.*?一樣多`));
+    // 9. Give & Equal: "had 8 candies at first. After he gave 2 ... same number"
+    m = lower.match(/had\s+(\d+)[\s\S]*?gave\s+(\d+)[\s\S]*?same number/);
     if (m) return Number(m[1]) - Number(m[2]) * 2;
 
-    // 10. Compare + Total (more): X ... 比 ... 多 Y ... 一共/總共 => X + (X + Y)
-    m = text.match(new RegExp(`(\\d+)${M}.*?比.*?多(\\d+)${M}.*?(?:一共|總共)`));
+    // 10. Compare + Altogether: "2 red apples ... 3 more green apples than red ... altogether"
+    m = lower.match(/(\d+)\s+[^.?]*?\.\s*[^.?]*?(\d+)\s+more\s+[^.?]*?than\s+[\s\S]*?altogether/);
     if (m) {
       const a = Number(m[1]);
       const diff = Number(m[2]);
       return a + (a + diff);
     }
 
-    // 11. Compare difference: A 有 X 個...B 有 Y 個...比...多幾個 => X - Y
-    m = text.match(new RegExp(`有(\\d+)${M}.*?有(\\d+)${M}.*?比.*?多幾`));
+    // 11. Compare difference: "6 apple icons and 4 banana icons. How many more"
+    m = lower.match(/(\d+)\s+\w+\s+icons.*?(\d+)\s+\w+\s+icons.*?how many more/);
     if (m) return Math.abs(Number(m[1]) - Number(m[2]));
 
-    // 12. Picture graph / two-group total: A 有 X 個...B 有 Y 個...一共有幾 => X + Y
-    m = text.match(new RegExp(`有(\\d+)${M}.*?有(\\d+)${M}.*?(?:一共|總共)有幾`));
+    // 12. Picture graph sum: "7 cat icons and 9 dog icons ... altogether"
+    m = lower.match(/(\d+)\s+\w+\s+icons.*?(\d+)\s+\w+\s+icons.*?altogether/);
     if (m) return Number(m[1]) + Number(m[2]);
 
-    // 13. Addition: X ... 又[跳來/放進/長出/飛回來/游來/釣到/出生/種了/買了] Y ... 總共/一共 => X + Y
-    m = text.match(new RegExp(`(\\d+)${M}.*?又[^\\d]*(\\d+)${M}.*?(?:總共|一共)`));
+    // 13. Simple addition: "4 ducks ... 3 more ducks ... altogether"
+    m = lower.match(/(\d+)\s+[a-z\s']+\.\s*[^.?]*?(\d+)\s+more\s+[\s\S]*?(?:altogether|in all)/);
     if (m) return Number(m[1]) + Number(m[2]);
 
-    // 14. Subtraction: X ... [拿走/掉了/給了/孵出了/分給/賣掉/吹落了/飛走/吃掉] Y ... 還剩/還有幾 => X - Y
-    m = text.match(new RegExp(`(\\d+)${M}.*?(?:拿走|掉了|給了|孵出了|分給|賣掉|吹落了|飛走|吃掉)[^\\d]*(\\d+)${M}.*?(?:還剩|還有幾)`));
-    if (m) return Number(m[1]) - Number(m[2]);
+    // 14. Simple subtraction: "8 birds ... 3 birds fly away ... left" / "eats 6" / "takes away 4" / "blows away 4"
+    m = lower.match(/(\d+)\s+[a-z\s']+\.\s*[^.?]*?(?:(\d+)\s+[a-z\s]+?(?:fly away|falls off|hatch)|(?:eats|takes away|gives|sells|blows away)\s+(\d+))[\s\S]*?(?:left|not hatched)/);
+    if (m) {
+      const removed = Number(m[2] || m[3]);
+      return Number(m[1]) - removed;
+    }
 
     return null;
   }
 
   function inferMathUnit(questionText) {
-    const text = String(questionText || '');
-    const m = text.match(/幾\s*([個人顆朵隻張本片盆條把元塊枝支])/);
-    return m ? m[1] : '';
+    const lower = String(questionText || '').toLowerCase();
+    const m = lower.match(/how many\s+(?:more\s+)?([a-z]+)/);
+    if (!m) return '';
+    const candidate = m[1];
+    if (['are', 'does', 'did', 'is', 'were', 'do', 'people'].includes(candidate)) {
+      return candidate === 'people' ? 'people' : '';
+    }
+    return candidate;
   }
 
   function inferObjectEmoji(text) {
-    if (text.includes('青蛙')) return '🐸';
-    if (text.includes('鴨子')) return '🦆';
-    if (text.includes('石頭')) return '🪨';
-    if (text.includes('彈珠')) return '🔮';
-    if (text.includes('巧克力')) return '🍫';
-    if (text.includes('種子') || text.includes('葵花籽')) return '🌱';
-    if (text.includes('葉子')) return '🍃';
-    if (text.includes('花瓣') || text.includes('向日葵') || text.includes('花')) return '🌻';
-    if (text.includes('小鳥')) return '🐦';
-    if (text.includes('蛋')) return '🥚';
-    if (text.includes('貼紙')) return '⭐';
-    if (text.includes('海豚')) return '🐬';
-    if (text.includes('蘋果')) return '🍎';
-    if (text.includes('魚')) return '🐟';
-    if (text.includes('刷子')) return '🖌️';
-    if (text.includes('小象')) return '🐘';
-    if (text.includes('糖果')) return '🍬';
-    if (text.includes('學生')) return '🧒';
-    if (text.includes('貓')) return '🐱';
-    if (text.includes('狗')) return '🐶';
+    const lower = String(text || '').toLowerCase();
+    if (lower.includes('frog')) return '🐸';
+    if (lower.includes('duck')) return '🦆';
+    if (lower.includes('stone')) return '🪨';
+    if (lower.includes('marble')) return '🔮';
+    if (lower.includes('chocolate')) return '🍫';
+    if (lower.includes('seed')) return '🌱';
+    if (lower.includes('lea')) return '🍃';
+    if (lower.includes('petal') || lower.includes('sunflower') || lower.includes('flower')) return '🌻';
+    if (lower.includes('bird') || lower.includes('chick')) return '🐦';
+    if (lower.includes('egg')) return '🥚';
+    if (lower.includes('sticker')) return '⭐';
+    if (lower.includes('dolphin')) return '🐬';
+    if (lower.includes('apple')) return '🍎';
+    if (lower.includes('fish')) return '🐟';
+    if (lower.includes('brush')) return '🖌️';
+    if (lower.includes('elephant')) return '🐘';
+    if (lower.includes('cand')) return '🍬';
+    if (lower.includes('student')) return '🧒';
+    if (lower.includes('cat')) return '🐱';
+    if (lower.includes('dog')) return '🐶';
     return '⭕';
   }
 
   function inferVisualHint(item) {
     if (item.visualHint) return item.visualHint;
-    const text = normalizeChineseNumbers(String(item.question || item.prompt || '').replace(/\s+/g, ''));
-    const M = '[個人顆朵隻張本片盆條把]';
-    const emoji = inferObjectEmoji(text);
+    const raw = String(item.question || item.prompt || '').trim();
+    const lower = raw.toLowerCase();
+    const emoji = inferObjectEmoji(lower);
 
-    // Sequence
-    let m = text.match(/數列(\d+)[、,](\d+)[、,](\d+)[、,](\d+)/);
+    // Number pattern
+    let m = lower.match(/number pattern:\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)/);
     if (m) {
       return {
         type: 'sequence',
         items: [m[1], m[2], m[3], m[4], '?'],
-        caption: '看看相鄰兩個數字每次都跳幾步，照同樣的規律往後推！',
+        caption: 'Look at how much the number jumps each time, then continue the pattern!',
       };
     }
 
-    // Shape pattern (圓形、三角形...)
-    if (text.includes('圓形') && text.includes('三角形') && text.includes('接下來')) {
+    // Shape pattern
+    if (lower.includes('circle') && lower.includes('triangle') && lower.includes('comes next')) {
       return {
         type: 'pattern',
         groups: [['⚪', '🔺'], ['⚪', '🔺'], ['⚪', '❓']],
-        caption: '每兩個形狀圈成一組，看看最後一組少了哪一個形狀！',
+        caption: 'Group the shapes in pairs and see which shape is missing at the end!',
       };
     }
 
-    // Lineup (both sides)
-    m = text.match(/前面有(\d+)個?人.*?後面有(\d+)個?人/);
+    // Queue both sides
+    m = lower.match(/(\d+)\s+people in front.*?(\d+)\s+people behind/);
     if (m) {
       return {
         type: 'lineup_sides',
         front: Number(m[1]),
         behind: Number(m[2]),
-        caption: '左邊畫出前面的小朋友，中間圈出「小福自己」，右邊畫出後面的小朋友，從頭到尾一起數數看！',
+        selfLabel: '👧 Flora',
+        caption: 'Count the people in front, count Flora in the middle, and count the people behind!',
       };
     }
 
-    // Ordinal (前面有 X 人，排第幾個)
-    m = text.match(/前面有(\d+)個?人.*?排第幾個/);
+    // Queue ordinal position
+    m = lower.match(/(\d+)\s+people in front.*?position/);
     if (m) {
       return {
         type: 'lineup_sides',
         front: Number(m[1]),
         behind: 0,
-        caption: '先數前面的小朋友，再數到「小福自己」，看看小福是第幾個！',
+        selfLabel: '👧 Flora',
+        caption: 'Count from the 1st person in front all the way to Flora!',
       };
     }
 
-    // Lineup behind (一排有 X 隻，兔子排第 Y)
-    m = text.match(new RegExp(`一排有(\\d+)${M}.*?排第(\\d+).*?後面有幾`));
+    // Queue behind (rabbit 5th of 8)
+    m = lower.match(/(\d+)\s+animals in a row.*?(\d+)(?:st|nd|rd|th).*?behind/);
     if (m) {
       const total = Number(m[1]);
       const pos = Number(m[2]);
@@ -522,117 +456,117 @@
         type: 'lineup_sides',
         front: Math.max(0, pos - 1),
         behind: Math.max(0, total - pos),
-        selfLabel: '🐰 兔子',
-        caption: '找到第 5 個的兔子，數數看兔子後面還有幾隻小動物（不要算兔子自己喔）！',
+        selfLabel: '🐰 Rabbit (5th)',
+        caption: 'Find the rabbit, then count only the animals standing behind it!',
       };
     }
 
     // Three-way addition
-    m = text.match(new RegExp(`(\\d+)${M}[^\\d]*[、,](\\d+)${M}[^\\d]*和(\\d+)${M}.*?(?:一共|總共)`));
+    m = lower.match(/(\d+)\s+red\s+\w+,\s*(\d+)\s+green\s+\w+,\s*and\s*(\d+)\s+yellow\s+\w+/);
     if (m) {
       return {
         type: 'combine',
         groups: [
-          { label: '第一種', count: Number(m[1]), emoji: '🍎' },
-          { label: '第二種', count: Number(m[2]), emoji: '🍏' },
-          { label: '第三種', count: Number(m[3]), emoji: '🍋' },
+          { label: 'Red Apples', count: Number(m[1]), emoji: '🍎' },
+          { label: 'Green Apples', count: Number(m[2]), emoji: '🍏' },
+          { label: 'Yellow Apples', count: Number(m[3]), emoji: '🍋' },
         ],
-        caption: '先把前兩種合起來，再把第三種加進去一起數！',
+        caption: 'Add the first two groups, then add the third group to count them all!',
       };
     }
 
     // Give & Equal
-    m = text.match(new RegExp(`(\\d+)${M}.*?給了[^\\d]*(\\d+)${M}.*?一樣多`));
+    m = lower.match(/had\s+(\d+)[\s\S]*?gave\s+(\d+)[\s\S]*?same number/);
     if (m) {
       return {
         type: 'give_equal',
         total: Number(m[1]),
         given: Number(m[2]),
         emoji,
-        caption: '先看看給出去之後剩下多少（這就是兩人一樣多的數量），再把剛收到的退回去想想看！',
+        caption: 'First find how many are left after giving away — now both have the same amount. Then take back what was just given!',
       };
     }
 
-    // Compare + Total
-    m = text.match(new RegExp(`(\\d+)${M}.*?比.*?多(\\d+)${M}.*?(?:一共|總共)`));
+    // Compare + Altogether
+    m = lower.match(/(\d+)\s+[^.?]*?\.\s*[^.?]*?(\d+)\s+more\s+[^.?]*?than\s+[\s\S]*?altogether/);
     if (m) {
       const a = Number(m[1]);
       const diff = Number(m[2]);
-      const isApple = text.includes('蘋果');
-      const isFlower = text.includes('紅花') || text.includes('向日葵');
+      const isApple = lower.includes('apple');
+      const isFlower = lower.includes('flower') || lower.includes('sunflower');
       return {
         type: 'compare_total',
         baseCount: a,
         extraCount: diff,
-        firstLabel: isApple ? '紅蘋果' : isFlower ? '第一種花' : '第一位',
-        secondLabel: isApple ? '青蘋果' : isFlower ? '第二種花' : '第二位',
+        firstLabel: isApple ? 'Red Apples' : isFlower ? 'Group 1' : 'Flora',
+        secondLabel: isApple ? 'Green Apples' : isFlower ? 'Group 2' : 'Mom',
         firstEmoji: isApple ? '🍎' : isFlower ? '🌺' : emoji,
         secondEmoji: isApple ? '🍏' : isFlower ? '🌼' : emoji,
-        caption: '先看第二排（先畫跟第一排一樣多，再多畫出來），最後把兩排全部合起來數數看！',
+        caption: 'Look at the second row (same as row 1, plus the extra ones), then count BOTH rows altogether!',
       };
     }
 
-    // Compare two groups (蘋果 7 / 梨子 5, or 蘋果 6 / 香蕉 4)
-    m = text.match(new RegExp(`有(\\d+)${M}[^\\d]*?有(\\d+)${M}.*?(?:比較多|多幾)`));
+    // Compare two groups (apples vs pears / apples vs bananas)
+    m = lower.match(/(\d+)\s+\w+(?:\s+icons)?\s+and\s+(\d+)\s+\w+(?:\s+icons)?.*?(?:which fruit has more|how many more)/);
     if (m) {
-      const e1 = text.includes('蘋果') ? '🍎' : emoji;
-      const e2 = text.includes('香蕉') ? '🍌' : text.includes('梨子') ? '🍐' : '⭐';
+      const e1 = lower.includes('apple') ? '🍎' : emoji;
+      const e2 = lower.includes('banana') ? '🍌' : lower.includes('pear') ? '🍐' : '⭐';
       return {
         type: 'combine',
         groups: [
-          { label: '第一組', count: Number(m[1]), emoji: e1 },
-          { label: '第二組', count: Number(m[2]), emoji: e2 },
+          { label: 'Group 1', count: Number(m[1]), emoji: e1 },
+          { label: 'Group 2', count: Number(m[2]), emoji: e2 },
         ],
-        caption: '上下一個對一個配對，看看哪一組有剩下的，剩下幾個！',
+        caption: 'Match top and bottom one-to-one. Count the extra ones left over!',
       };
     }
 
-    // Two-group total (貓 7 / 狗 9)
-    m = text.match(new RegExp(`有(\\d+)${M}.*?有(\\d+)${M}.*?(?:一共|總共)有幾`));
-    if (m) {
-      return {
-        type: 'combine',
-        groups: [
-          { label: '第一組', count: Number(m[1]), emoji: text.includes('貓') ? '🐱' : emoji },
-          { label: '第二組', count: Number(m[2]), emoji: text.includes('狗') ? '🐶' : emoji },
-        ],
-        caption: '把兩組圖示合起來數數看，也可以先湊成 10 再算！',
-      };
-    }
-
-    // Addition
-    m = text.match(new RegExp(`(\\d+)${M}.*?又[^\\d]*(\\d+)${M}.*?(?:總共|一共)`));
+    // Picture graph total (cats + dogs)
+    m = lower.match(/(\d+)\s+\w+\s+icons.*?(\d+)\s+\w+\s+icons.*?altogether/);
     if (m) {
       return {
         type: 'combine',
         groups: [
-          { label: '原本的數量', count: Number(m[1]), emoji },
-          { label: '又增加的數量', count: Number(m[2]), emoji },
+          { label: 'Cats', count: Number(m[1]), emoji: '🐱' },
+          { label: 'Dogs', count: Number(m[2]), emoji: '🐶' },
         ],
-        caption: '把兩組圖案合起來，從頭到尾點數看看！',
+        caption: 'Put both groups together and count! Try making 10 first!',
       };
     }
 
-    // Subtraction
-    m = text.match(new RegExp(`(\\d+)${M}.*?(?:拿走|掉了|給了|孵出了|分給|賣掉|吹落了|飛走|吃掉)[^\\d]*(\\d+)${M}.*?(?:還剩|還有幾)`));
+    // Simple addition
+    m = lower.match(/(\d+)\s+[a-z\s']+\.\s*[^.?]*?(\d+)\s+more\s+[\s\S]*?(?:altogether|in all)/);
+    if (m) {
+      return {
+        type: 'combine',
+        groups: [
+          { label: 'At first', count: Number(m[1]), emoji },
+          { label: 'Added more', count: Number(m[2]), emoji },
+        ],
+        caption: 'Put both groups together and count on to find the total!',
+      };
+    }
+
+    // Simple subtraction
+    m = lower.match(/(\d+)\s+[a-z\s']+\.\s*[^.?]*?(?:(\d+)\s+[a-z\s]+?(?:fly away|falls off|hatch)|(?:eats|takes away|gives|sells|blows away)\s+(\d+))[\s\S]*?(?:left|not hatched)/);
     if (m) {
       return {
         type: 'take_away',
         total: Number(m[1]),
-        removed: Number(m[2]),
+        removed: Number(m[2] || m[3]),
         emoji,
-        caption: '先畫出原本全部的數量，把拿走／變少的部分劃掉，數數看還留著幾個！',
+        caption: 'Start with all of them, cross out the ones taken away, and count what is left!',
       };
     }
 
     return {
       type: 'generic_draw',
       keywords: item.keywords || [],
-      caption: '打開「小小思考畫板」，把題目裡的關鍵線索畫成圈圈、圖形或算式，和爸爸媽媽一起討論！',
+      caption: 'Open the Thinking Scratchpad to draw circles, shapes, or number bonds and discuss with Mom or Dad!',
     };
   }
 
-  // ---------- Normalize JSON Schema (Supports MyView, My Pals Chapters, and Weekly JSON) ----------
+  // ---------- Normalize JSON Schema ----------
   function normalizeWeeklyData(raw, packMeta = {}) {
     const packId = packMeta.id || raw.bookmark_date || (raw.chapter ? `ch${raw.chapter}` : raw.week) || 'default';
     const studentName = raw.student || raw.meta?.studentName || 'Flora';
@@ -647,7 +581,6 @@
     const sections = Array.isArray(raw.sections) ? raw.sections : [];
     const levels = [];
 
-    // 1. Standard `english_phonics` units (MyView / Weekly)
     if (Array.isArray(raw.english_phonics)) {
       raw.english_phonics.forEach((unitObj, uIdx) => {
         const unitTitle = unitObj.unit || `English Unit ${uIdx + 1}`;
@@ -694,7 +627,6 @@
       });
     }
 
-    // 2. Chapter `vocabulary` -> English Math Phonics Listen & Spell Level (My Pals 1A)
     if (Array.isArray(raw.vocabulary) && raw.vocabulary.length > 0) {
       const unitCode = `V${raw.chapter || 1}`;
       const unitTitle = `Ch.${raw.chapter || 1} Math Vocabulary: ${raw.chapter_title || 'Key Words'}`;
@@ -736,7 +668,6 @@
       });
     }
 
-    // 3. `math_logic` level
     if (Array.isArray(raw.math_logic) && raw.math_logic.length > 0) {
       const mathLevelId = `${packId}::math-logic`;
       const mathQuestions = raw.math_logic.map((item, idx) => {
@@ -755,7 +686,7 @@
           stepsHint: Array.isArray(item.hint_steps) ? item.hint_steps : (item.stepsHint || []),
           visualHint: inferVisualHint(item),
           allowAnswerReveal: false, // Strictly enforced false
-          parentPrompt: item.parentPrompt || '請陪伴 Flora 一起圈出關鍵字、用畫板畫出圖形或算式，討論每一步的想法（不直接公布答案）！',
+          parentPrompt: item.parentPrompt || 'Read the English question together, circle keywords, and draw a picture on the board — guide Flora to think it through without giving away the answer!',
           _packId: packId,
           _packLabel: packMeta.label || weekLabel,
           _levelId: mathLevelId,
@@ -764,16 +695,16 @@
       });
 
       const mathTitle = isChapterPack
-        ? `Ch.${raw.chapter} 數學邏輯大挑戰（${mathQuestions.map((q) => q.shortId).join('・')}）`
-        : `本週數學邏輯大挑戰（${mathQuestions.map((q) => q.shortId).join('・')}）`;
+        ? `Ch.${raw.chapter} Math Logic Quest (${mathQuestions.map((q) => q.shortId).join(' · ')})`
+        : `Math Logic Quest (${mathQuestions.map((q) => q.shortId).join(' · ')})`;
 
       levels.push({
         id: mathLevelId,
         mode: 'math',
         title: mathTitle,
         subtitle: isChapterPack
-          ? `${raw.chapter_title || ''} · 圈關鍵字、畫圖拆解思考，保留給爸爸媽媽一起討論！`
-          : '圈關鍵字、畫圖拆解思考，保留給爸爸媽媽一起討論！',
+          ? `${raw.chapter_title || ''} · Circle keywords, draw a picture & discuss together!`
+          : 'Circle keywords, draw a picture & discuss together with Mom or Dad!',
         icon: '🧩',
         accent: '#34d399',
         questions: mathQuestions,
@@ -802,18 +733,12 @@
       const raw = localStorage.getItem(ERROR_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed.errors === 'object') {
-          return parsed;
-        }
+        if (parsed && typeof parsed.errors === 'object') return parsed;
       }
     } catch (_) {
       // ignore
     }
-    return {
-      studentName: 'Flora',
-      updatedAt: new Date().toISOString(),
-      errors: {},
-    };
+    return { studentName: 'Flora', updatedAt: new Date().toISOString(), errors: {} };
   }
 
   function saveErrorLog() {
@@ -999,23 +924,12 @@
     });
   }
 
-  // ---------- UI Language & Top Bar ----------
-  function setUiLanguage(lang) {
-    state.uiLang = lang;
-    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
-    if (lang === 'en') {
-      appTitleEl.textContent = 'Flora Quest';
-      appSubtitleEl.textContent = 'English Phonics Garden';
-      btnHomeLabel.textContent = 'Home';
-      btnErrorBookLabel.textContent = 'Review Log';
-    } else {
-      appTitleEl.textContent = state.data?.meta?.appTitle || 'Flora Quest';
-      const subParts = [state.data?.meta?.weekLabel || 'Flora Study'];
-      if (state.data?.meta?.bookmarkDate) subParts.push(state.data.meta.bookmarkDate);
-      appSubtitleEl.textContent = subParts.join(' · ');
-      btnHomeLabel.textContent = '首頁';
-      btnErrorBookLabel.textContent = '錯題本';
-    }
+  // ---------- Top Bar ----------
+  function updateTopBarHeader() {
+    appTitleEl.textContent = state.data?.meta?.appTitle || 'Flora Quest';
+    const subParts = [state.data?.meta?.weekLabel || 'Flora Study'];
+    if (state.data?.meta?.bookmarkDate) subParts.push(state.data.meta.bookmarkDate);
+    appSubtitleEl.textContent = subParts.join(' · ');
   }
 
   function updateTopBarStats() {
@@ -1035,6 +949,10 @@
       .replace(/'/g, '&#39;');
   }
 
+  function escapeRegExp(str) {
+    return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
   function shuffleArray(items) {
     const arr = [...items];
     for (let i = arr.length - 1; i > 0; i -= 1) {
@@ -1045,34 +963,14 @@
   }
 
   function highlightKeywordsHtml(prompt, keywords = []) {
-    const candidates = [];
-    keywords.forEach((kw) => {
-      const clean = String(kw || '').trim();
-      if (!clean) return;
-      if (prompt.includes(clean)) {
-        candidates.push(clean);
-      } else {
-        const parts = clean.split(/\s+/);
-        if (parts.length >= 2) {
-          const swapped = `${parts.slice(1).join(' ')}${parts[0]}`;
-          const swappedSpaced = `${parts.slice(1).join(' ')} ${parts[0]}`;
-          if (prompt.includes(swapped)) candidates.push(swapped);
-          else if (prompt.includes(swappedSpaced)) candidates.push(swappedSpaced);
-          else {
-            parts.forEach((p) => {
-              if (p.length >= 2 && prompt.includes(p)) candidates.push(p);
-            });
-          }
-        }
-      }
-    });
-
-    const uniqueSorted = [...new Set(candidates)].sort((a, b) => b.length - a.length);
+    const uniqueSorted = [...new Set(keywords.map((k) => String(k || '').trim()).filter(Boolean))]
+      .sort((a, b) => b.length - a.length);
     let html = escapeHtml(prompt);
     uniqueSorted.forEach((phrase) => {
       const safePhrase = escapeHtml(phrase);
       if (!safePhrase) return;
-      html = html.split(safePhrase).join(`<mark class="kw-highlight">${safePhrase}</mark>`);
+      const re = new RegExp(`(${escapeRegExp(safePhrase)})`, 'gi');
+      html = html.replace(re, '<mark class="kw-highlight">$1</mark>');
     });
     return html;
   }
@@ -1090,11 +988,8 @@
   function selectSeries(seriesName) {
     state.activeSeries = seriesName;
     const firstInSeries = state.packs.find((p) => (p.series || 'Weekly') === seriesName);
-    if (firstInSeries) {
-      selectPack(firstInSeries.id);
-    } else {
-      renderHome();
-    }
+    if (firstInSeries) selectPack(firstInSeries.id);
+    else renderHome();
   }
 
   function selectPack(packId) {
@@ -1134,17 +1029,17 @@
         });
         selectPack(id);
       } catch (err) {
-        alert(`JSON 格式解析失敗：${err.message}`);
+        alert(`Could not read JSON file: ${err.message}`);
       }
     };
     reader.readAsText(file, 'utf-8');
   }
 
-  // ---------- Render: Home Screen ----------
+  // ---------- Render: Home Screen (100% English-First Teaching UI) ----------
   function renderHome() {
     state.view = 'home';
     state.activeSession = null;
-    setUiLanguage('zh');
+    updateTopBarHeader();
     updateTopBarStats();
 
     const unresolved = getUnresolvedErrors();
@@ -1158,8 +1053,8 @@
     mainEl.innerHTML = `
       <section class="hero-banner">
         <div class="hero-copy">
-          <h2>Hi ${escapeHtml(state.data.meta.studentName || 'Flora')}! 準備好 ${escapeHtml(state.data.meta.weekLabel)} 的冒險了嗎？🌸</h2>
-          <p>英文關卡是全英文 Phonics 聽音拼字，數學邏輯關卡一起圈關鍵字、畫圖拆解，保留給爸爸媽媽共學討論！</p>
+          <h2>Hi ${escapeHtml(state.data.meta.studentName || 'Flora')}! Ready for ${escapeHtml(state.data.meta.weekLabel)}? 🌸</h2>
+          <p>Listen &amp; spell with Phonics, then read English math stories, circle keywords, and draw pictures to solve!</p>
           ${
             state.data.meta.bookmark
               ? `<div class="bookmark-pill">📖 ${escapeHtml(state.data.meta.bookmark)}${state.data.meta.bookmarkDate ? ` · ${escapeHtml(state.data.meta.bookmarkDate)}` : ''}</div>`
@@ -1193,10 +1088,10 @@
           ? `
             <section class="pack-selector-card" aria-label="Curriculum pack selector">
               <div class="pack-selector-header">
-                <h3 class="pack-selector-title">📚 切換教材與章節（共 ${state.packs.length} 份 JSON）</h3>
+                <h3 class="pack-selector-title">📚 Choose Curriculum &amp; Chapter (${state.packs.length} Packs)</h3>
                 <label class="touch-btn btn-ghost" style="cursor: pointer;">
                   <span aria-hidden="true">📂</span>
-                  <span>匯入新 JSON</span>
+                  <span>Import JSON</span>
                   <input id="input-import-json" type="file" accept=".json,application/json" style="display:none;">
                 </label>
               </div>
@@ -1220,7 +1115,7 @@
                         data-series="${escapeHtml(series)}"
                       >
                         <span aria-hidden="true">${icon}</span>
-                        <span>${escapeHtml(series)}（${count}）</span>
+                        <span>${escapeHtml(series)} (${count})</span>
                         ${errInSeries > 0 ? `<span class="count-badge" style="min-width:22px;height:22px;font-size:12px;">${errInSeries}</span>` : ''}
                       </button>
                     `;
@@ -1262,17 +1157,17 @@
           <div class="review-banner-icon" aria-hidden="true">${unresolved.length > 0 ? '🎯' : '🌟'}</div>
           <div>
             <h3 class="review-banner-title">
-              ${unresolved.length > 0 ? `錯題複習特訓（跨教材優先複習 ${unresolved.length} 題）` : '錯題複習特訓（目前全數過關！）'}
+              ${unresolved.length > 0 ? `Priority Review Quest (${unresolved.length} to practice)` : 'Priority Review Quest (All Clear!)'}
             </h3>
             <p class="review-banner-sub">
               ${unresolved.length > 0
-                ? '所有教材裡答錯的題目 ID 都會優先排在這裡，再挑戰一次把它們變成星星吧！'
-                : '太棒了！目前沒有待複習的錯題，快去挑戰下方關卡收集更多星星。'}
+                ? 'Missed questions across all books appear here first. Try them again to turn them into stars!'
+                : 'Awesome job! No missed questions waiting right now. Pick a quest below to earn more stars!'}
             </p>
           </div>
         </div>
         <button id="btn-start-review" class="touch-btn ${unresolved.length > 0 ? 'btn-primary' : 'btn-mint'}" type="button" ${unresolved.length === 0 ? 'disabled' : ''}>
-          <span>${unresolved.length > 0 ? '開始複習特訓' : '目前沒有錯題'}</span>
+          <span>${unresolved.length > 0 ? 'Start Priority Review' : 'All Caught Up'}</span>
           <span aria-hidden="true">→</span>
         </button>
       </section>
@@ -1287,8 +1182,8 @@
         enLevels.length > 0
           ? `
             <div class="section-heading">
-              <h3>${state.data.meta.isChapterPack ? '🎧 Math Vocabulary Phonics (100% English)' : '🎧 English Phonics World'}</h3>
-              <span class="section-tag">100% English · Listen &amp; Spell</span>
+              <h3>${state.data.meta.isChapterPack ? '🎧 Math Vocabulary Phonics' : '🎧 English Phonics World'}</h3>
+              <span class="section-tag">Listen &amp; Spell · No Full-Word Hints</span>
             </div>
             <div class="level-grid" id="en-level-grid">
               ${enLevels.map((lvl) => renderLevelCardHtml(lvl)).join('')}
@@ -1313,15 +1208,11 @@
     }
 
     mainEl.querySelectorAll('.series-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectSeries(btn.getAttribute('data-series'));
-      });
+      btn.addEventListener('click', () => selectSeries(btn.getAttribute('data-series')));
     });
 
     mainEl.querySelectorAll('.pack-pill-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectPack(btn.getAttribute('data-pack-id'));
-      });
+      btn.addEventListener('click', () => selectPack(btn.getAttribute('data-pack-id')));
     });
 
     const reviewBtn = document.getElementById('btn-start-review');
@@ -1330,9 +1221,7 @@
     }
 
     mainEl.querySelectorAll('.level-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        startLevelSession(card.getAttribute('data-level-id'));
-      });
+      card.addEventListener('click', () => startLevelSession(card.getAttribute('data-level-id')));
     });
 
     mainEl.querySelectorAll('.math-chip-btn').forEach((btn) => {
@@ -1346,8 +1235,8 @@
   function renderMathSectionHtml(mathLevels, allMathQuestions, unresolved) {
     return `
       <div class="section-heading">
-        <h3>🧩 數學邏輯思考花園</h3>
-        <span class="section-tag">圈關鍵字 · 畫圖拆解 · 親子共學</span>
+        <h3>🧩 Math Logic Garden</h3>
+        <span class="section-tag">Circle Keywords · Draw a Picture · Parent Co-Learning</span>
       </div>
       <div class="level-grid" id="math-level-grid">
         ${mathLevels.map((lvl) => renderLevelCardHtml(lvl)).join('')}
@@ -1362,7 +1251,7 @@
                   return `
                     <button class="math-chip-btn" type="button" data-math-qid="${escapeHtml(q.id)}">
                       <span>${hasErr ? '🎯' : '🧩'}</span>
-                      <span>直接挑戰 ${escapeHtml(q.shortId || q.id)}</span>
+                      <span>Jump to ${escapeHtml(q.shortId || q.id)}</span>
                     </button>
                   `;
                 })
@@ -1378,15 +1267,11 @@
     const isCleared = state.progress.clearedLevels.includes(level.id);
     const pendingInLevel = getUnresolvedErrors().filter((e) => e.levelId === level.id).length;
     const isEn = level.mode === 'english';
-    const statusLabel = isCleared
-      ? (isEn ? 'Cleared ⭐' : '已通關 ⭐')
-      : (isEn ? 'Play Now' : '開始挑戰');
+    const statusLabel = isCleared ? 'Cleared ⭐' : 'Play Now';
     const countLabel = isEn
       ? `${level.questions.length} Phonics Words`
-      : `${level.questions.length} 道思考題`;
-    const reviewHint = pendingInLevel > 0
-      ? (isEn ? `• ${pendingInLevel} to review` : `• ${pendingInLevel} 題待複習`)
-      : '';
+      : `${level.questions.length} Math Challenges`;
+    const reviewHint = pendingInLevel > 0 ? `• ${pendingInLevel} to review` : '';
 
     return `
       <button class="level-card" type="button" data-level-id="${escapeHtml(level.id)}" style="--card-accent: ${escapeHtml(level.accent || '#ec4899')}">
@@ -1398,7 +1283,7 @@
         <p class="level-sub">${escapeHtml(level.subtitle)}</p>
         <div class="level-meta-row">
           <span>${countLabel} ${reviewHint}</span>
-          <span>${isEn ? 'Start →' : '進入關卡 →'}</span>
+          <span>Start →</span>
         </div>
       </button>
     `;
@@ -1455,7 +1340,7 @@
     state.activeSession = {
       isReview: true,
       levelId: 'review-mission',
-      title: '錯題複習特訓',
+      title: 'Priority Review Quest',
       mode: 'mixed',
       questions,
       currentIndex: 0,
@@ -1472,7 +1357,6 @@
     if (!q) return;
 
     if (q._mode === 'english') {
-      // Preserve word breaks as visual gaps while slots hold only non-space chars
       const rawChars = q.word.toLowerCase().split('');
       const playableChars = rawChars.filter((ch) => ch !== ' ');
       const distractors = (q.distractorLetters || ['m', 's', 'r']).map((c) => c.toLowerCase());
@@ -1498,7 +1382,6 @@
         activeScaffoldTab: 'keywords',
         revealedSteps: 1,
         showScratchpad: q.inputType === 'colearn_open',
-        awaitingParentConfirm: false,
         solved: false,
         feedbackType: null,
       };
@@ -1523,28 +1406,23 @@
       state.progress.clearedLevels.push(session.levelId);
       saveProgress();
     }
-    const isEn = !session.isReview && session.mode === 'english';
-    setUiLanguage(isEn ? 'en' : 'zh');
+    updateTopBarHeader();
     updateTopBarStats();
     playSuccessChime();
 
     mainEl.innerHTML = `
       <section class="stage-card complete-card">
         <div class="complete-trophy" aria-hidden="true">🏆✨</div>
-        <h2 class="complete-title">
-          ${isEn ? `Amazing Job, ${escapeHtml(state.data.meta.studentName)}!` : `太棒了，${escapeHtml(state.data.meta.studentName)} 通關成功！`}
-        </h2>
+        <h2 class="complete-title">Amazing Job, ${escapeHtml(state.data.meta.studentName)}!</h2>
         <p class="complete-sub">
-          ${isEn
-            ? `You completed "${escapeHtml(session.title)}" and earned ${session.earnedStars} stars!`
-            : `你完成了「${escapeHtml(session.title)}」，收集了 ${session.earnedStars} 顆閃亮星星！`}
+          You completed "${escapeHtml(session.title)}" and earned ${session.earnedStars} shiny star(s)!
         </p>
         <div class="action-row">
           <button id="btn-complete-home" class="touch-btn btn-primary" type="button">
-            <span>${isEn ? 'Back to Map' : '回到冒險地圖'}</span>
+            <span>Back to Map</span>
           </button>
           <button id="btn-complete-replay" class="touch-btn btn-secondary" type="button">
-            <span>${isEn ? 'Play Again' : '再玩一次'}</span>
+            <span>Play Again</span>
           </button>
         </div>
       </section>
@@ -1570,11 +1448,10 @@
       return;
     }
 
-    const isEn = question._mode === 'english';
-    setUiLanguage(isEn ? 'en' : 'zh');
+    updateTopBarHeader();
     updateTopBarStats();
 
-    if (isEn) {
+    if (question._mode === 'english') {
       renderEnglishPhonicsStage(session, question);
     } else {
       renderMathLogicStage(session, question);
@@ -1592,13 +1469,10 @@
     const hints = q.hints || ['Listen closely to each sound and try again!'];
     const currentHintText = hints[Math.min(Math.max(qs.hintLevel - 1, 0), hints.length - 1)];
 
-    // Render slots with visual space gaps for multi-word math phrases
     let slotCursor = 0;
     const slotsHtml = qs.rawChars
       .map((ch) => {
-        if (ch === ' ') {
-          return '<span class="slot-space-gap" aria-hidden="true"></span>';
-        }
+        if (ch === ' ') return '<span class="slot-space-gap" aria-hidden="true"></span>';
         const idx = slotCursor;
         slotCursor += 1;
         const tileId = qs.slots[idx];
@@ -1813,27 +1687,19 @@
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
         qs.slots = qs.slots.map(() => null);
-        qs.bank.forEach((t) => {
-          t.used = false;
-        });
+        qs.bank.forEach((t) => { t.used = false; });
         renderPlayStage();
       });
     }
 
     const checkBtn = document.getElementById('btn-en-check');
-    if (checkBtn) {
-      checkBtn.addEventListener('click', () => handleEnglishCheck(session, q));
-    }
+    if (checkBtn) checkBtn.addEventListener('click', () => handleEnglishCheck(session, q));
 
     const nextBtn = document.getElementById('btn-next-question');
-    if (nextBtn) {
-      nextBtn.addEventListener('click', advanceToNextQuestion);
-    }
+    if (nextBtn) nextBtn.addEventListener('click', advanceToNextQuestion);
 
     const hintReplayBtn = document.getElementById('btn-hint-replay');
-    if (hintReplayBtn) {
-      hintReplayBtn.addEventListener('click', () => playSlowPhonicsSequence(q, chipEls));
-    }
+    if (hintReplayBtn) hintReplayBtn.addEventListener('click', () => playSlowPhonicsSequence(q, chipEls));
 
     const moreTipBtn = document.getElementById('btn-more-phonics-tip');
     if (moreTipBtn) {
@@ -1859,9 +1725,7 @@
       session.earnedStars += 1;
       state.progress.stars += 1;
       saveProgress();
-      if (session.isReview) {
-        markErrorResolved(q.id);
-      }
+      if (session.isReview) markErrorResolved(q.id);
       playSuccessChime();
       speakEnglish(`Great job! ${q.audioText || q.word}!`, 0.92);
       renderPlayStage();
@@ -1890,7 +1754,7 @@
     }
   }
 
-  // ---------- Math Logic Stage (NO direct reveal-answer button; Numeric + Open Co-Learning Modes) ----------
+  // ---------- Math Logic Stage (100% English Questions & Scaffolding + Read Aloud + NO Direct Answer Reveal) ----------
   function renderMathLogicStage(session, q) {
     const qs = session.questionState;
     const total = session.questions.length;
@@ -1909,28 +1773,38 @@
         <div class="stage-header">
           <div class="stage-title-group">
             <span class="stage-badge ${session.isReview ? 'review-tag' : 'math-tag'}">
-              ${session.isReview ? `🎯 錯題複習特訓 · ${escapeHtml(q.id)}` : `🧩 數學邏輯 · ${escapeHtml(displayTag)}`}
+              ${session.isReview ? `🎯 Priority Review · ${escapeHtml(q.id)}` : `🧩 Math Logic · ${escapeHtml(displayTag)}`}
             </span>
           </div>
           <div class="progress-wrap">
             <div class="progress-track">
               <div class="progress-fill" style="width: ${pct}%"></div>
             </div>
-            <span class="progress-text">第 ${session.currentIndex + 1} / ${total} 題</span>
+            <span class="progress-text">Question ${session.currentIndex + 1} / ${total}</span>
           </div>
         </div>
 
         <div class="math-prompt-box">
           <p class="math-prompt-text">${promptHtml}</p>
+          <div class="action-row" style="justify-content: flex-start; margin-top: 14px;">
+            <button id="btn-read-math" class="touch-btn btn-primary" type="button">
+              <span aria-hidden="true">🔊</span>
+              <span>Read Question Aloud</span>
+            </button>
+            <button id="btn-read-math-slow" class="touch-btn btn-secondary" type="button">
+              <span aria-hidden="true">🐢</span>
+              <span>Read Slowly</span>
+            </button>
+          </div>
         </div>
 
         ${
           isOpenCoLearn
             ? `
               <div class="colearn-open-card">
-                <h3 class="feedback-title">👨‍👩‍👧 親子畫圖討論題（無直接公布答案）</h3>
+                <h3 class="feedback-title">👨‍👩‍👧 Draw &amp; Discuss Together (No Direct Answer)</h3>
                 <p class="feedback-text">
-                  這一題請 ${escapeHtml(state.data.meta.studentName)} 在下面的畫板畫圖、寫算式或大聲說出答案，再和爸爸媽媽一起確認！
+                  Use the scratchpad below to draw shapes, number bonds, or sentences, explain your thinking in English, and check with Mom or Dad!
                 </p>
               </div>
             `
@@ -1946,7 +1820,7 @@
             qs.solved
               ? `
                 <button id="btn-next-question" class="touch-btn btn-mint" type="button">
-                  <span>${session.currentIndex + 1 < total ? '下一題' : '完成關卡'}</span>
+                  <span>${session.currentIndex + 1 < total ? 'Next Question' : 'Finish Level'}</span>
                   <span aria-hidden="true">→</span>
                 </button>
               `
@@ -1954,21 +1828,21 @@
                 ? `
                   <button id="btn-colearn-need-hint" class="touch-btn btn-amber" type="button">
                     <span aria-hidden="true">💡</span>
-                    <span>需要思考提示（記錯題再想想）</span>
+                    <span>Need a Hint (Save for Review)</span>
                   </button>
                   <button id="btn-colearn-pass" class="touch-btn btn-mint" type="button">
                     <span aria-hidden="true">✅</span>
-                    <span>和爸爸媽媽確認：答對過關！</span>
+                    <span>Parent Check: Great Job!</span>
                   </button>
                 `
                 : `
                   <button id="btn-toggle-scratchpad" class="touch-btn btn-secondary" type="button">
                     <span aria-hidden="true">✏️</span>
-                    <span>${qs.showScratchpad ? '收起思考畫板' : '打開思考畫板'}</span>
+                    <span>${qs.showScratchpad ? 'Hide Scratchpad' : 'Open Scratchpad'}</span>
                   </button>
                   <button id="btn-math-check" class="touch-btn btn-mint" type="button" ${!canSubmit ? 'disabled' : ''}>
                     <span aria-hidden="true">✅</span>
-                    <span>送出答案</span>
+                    <span>Check Answer</span>
                   </button>
                 `
           }
@@ -1980,8 +1854,8 @@
           qs.feedbackType === 'success'
             ? `
               <div class="feedback-box success" role="status">
-                <h3 class="feedback-title">🌟 答對了！${escapeHtml(state.data.meta.studentName)} 邏輯超清楚！</h3>
-                <p class="feedback-text">你靠自己思考解出 ${escapeHtml(displayTag)}，獲得 1 顆星星！可以和爸爸媽媽分享你是怎麼畫圖想出來的喔！</p>
+                <h3 class="feedback-title">🌟 Awesome Thinking, ${escapeHtml(state.data.meta.studentName)}!</h3>
+                <p class="feedback-text">You solved ${escapeHtml(displayTag)} all by yourself and earned 1 shiny star! Tell Mom or Dad how you figured it out in English!</p>
               </div>
             `
             : ''
@@ -1991,17 +1865,23 @@
       </section>
     `;
 
+    document.getElementById('btn-read-math').addEventListener('click', () => {
+      playTone(520, 0.07, 'sine', 0.05);
+      speakEnglish(q.prompt, 0.88);
+    });
+
+    document.getElementById('btn-read-math-slow').addEventListener('click', () => {
+      playTone(460, 0.07, 'sine', 0.05);
+      speakEnglish(q.prompt, 0.72);
+    });
+
     if (!qs.solved && !isOpenCoLearn) {
       mainEl.querySelectorAll('.num-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const val = btn.getAttribute('data-num');
-          if (val === 'clear') {
-            qs.inputValue = '';
-          } else if (val === 'back') {
-            qs.inputValue = qs.inputValue.slice(0, -1);
-          } else if (qs.inputValue.length < 3) {
-            qs.inputValue += val;
-          }
+          if (val === 'clear') qs.inputValue = '';
+          else if (val === 'back') qs.inputValue = qs.inputValue.slice(0, -1);
+          else if (qs.inputValue.length < 3) qs.inputValue += val;
           playTone(500, 0.05, 'sine', 0.05);
           renderPlayStage();
         });
@@ -2017,24 +1897,16 @@
     }
 
     const mathCheckBtn = document.getElementById('btn-math-check');
-    if (mathCheckBtn) {
-      mathCheckBtn.addEventListener('click', () => handleMathCheck(session, q));
-    }
+    if (mathCheckBtn) mathCheckBtn.addEventListener('click', () => handleMathCheck(session, q));
 
     const colearnHintBtn = document.getElementById('btn-colearn-need-hint');
-    if (colearnHintBtn) {
-      colearnHintBtn.addEventListener('click', () => markMathWrong(session, q, 'needs_hint'));
-    }
+    if (colearnHintBtn) colearnHintBtn.addEventListener('click', () => markMathWrong(session, q, 'needs_hint'));
 
     const colearnPassBtn = document.getElementById('btn-colearn-pass');
-    if (colearnPassBtn) {
-      colearnPassBtn.addEventListener('click', () => markMathSolved(session, q));
-    }
+    if (colearnPassBtn) colearnPassBtn.addEventListener('click', () => markMathSolved(session, q));
 
     const nextBtn = document.getElementById('btn-next-question');
-    if (nextBtn) {
-      nextBtn.addEventListener('click', advanceToNextQuestion);
-    }
+    if (nextBtn) nextBtn.addEventListener('click', advanceToNextQuestion);
 
     mainEl.querySelectorAll('.scaffold-tab-btn').forEach((tabBtn) => {
       tabBtn.addEventListener('click', () => {
@@ -2051,9 +1923,7 @@
       });
     }
 
-    if (qs.showScratchpad) {
-      initScratchpadCanvas();
-    }
+    if (qs.showScratchpad) initScratchpadCanvas();
   }
 
   function renderNumberInputHtml(q, qs) {
@@ -2071,7 +1941,7 @@
               ${keys
                 .map((k) => {
                   const isAction = k === 'clear' || k === 'back';
-                  const label = k === 'clear' ? '清除' : k === 'back' ? '⌫' : k;
+                  const label = k === 'clear' ? 'Clear' : k === 'back' ? '⌫' : k;
                   return `
                     <button class="num-btn ${isAction ? 'num-action' : ''}" type="button" data-num="${k}">
                       ${label}
@@ -2094,7 +1964,7 @@
     if (tab === 'keywords') {
       panelHtml = `
         <p class="feedback-text" style="margin-bottom: 6px;">
-          上面題目已經幫你把重要線索亮起來了！一起念出這些關鍵字：
+          Look at the highlighted clues in the question above! Read these key words out loud:
         </p>
         <div class="keyword-chips">
           ${(q.keywords || []).map((kw) => `<span class="keyword-chip">🖍️ ${escapeHtml(kw)}</span>`).join('')}
@@ -2113,7 +1983,7 @@
               <div style="margin-top: 12px;">
                 <button id="btn-next-step-hint" class="touch-btn btn-amber" type="button">
                   <span aria-hidden="true">🧩</span>
-                  <span>看下一個拆解提示（${qs.revealedSteps}/${steps.length}）</span>
+                  <span>Next Step Hint (${qs.revealedSteps}/${steps.length})</span>
                 </button>
               </div>
             `
@@ -2124,18 +1994,18 @@
 
     return `
       <div class="feedback-box hint" role="status">
-        <h3 class="feedback-title">💡 先別急，我們一起圈關鍵字、畫圖想一想！</h3>
-        <p class="feedback-text">這題還差一點點就想通了！這裡不會直接公布答案，先看看提示，也可以找爸爸媽媽一起討論喔。</p>
+        <h3 class="feedback-title">💡 Almost There! Let's Circle Keywords &amp; Draw a Picture!</h3>
+        <p class="feedback-text">No answer reveal button here — use the hints below or talk it through with Mom or Dad!</p>
 
         <div class="scaffold-tabs" role="tablist">
           <button class="scaffold-tab-btn ${tab === 'keywords' ? 'active' : ''}" type="button" data-tab="keywords">
-            🖍️ 圈關鍵字
+            🖍️ Circle Keywords
           </button>
           <button class="scaffold-tab-btn ${tab === 'visual' ? 'active' : ''}" type="button" data-tab="visual">
-            🎨 畫圖提示
+            🎨 Draw a Picture
           </button>
           <button class="scaffold-tab-btn ${tab === 'steps' ? 'active' : ''}" type="button" data-tab="steps">
-            🧩 拆解提示
+            🧩 Step-by-Step
           </button>
         </div>
 
@@ -2146,7 +2016,7 @@
         <div class="parent-colearn-card">
           <span style="font-size: 28px; line-height: 1;" aria-hidden="true">👨‍👩‍👧</span>
           <div>
-            <strong>家長共學小提醒（保留思考空間，不直接給答案）</strong>
+            <strong>Parent Co-Learning Tip (Guide thinking — no direct answer)</strong>
             <span>${escapeHtml(q.parentPrompt)}</span>
           </div>
         </div>
@@ -2156,7 +2026,7 @@
 
   function renderVisualHintHtml(vh) {
     if (!vh) {
-      return '<p class="feedback-text">試著打開「思考畫板」，把題目裡的數量畫成圈圈數數看！</p>';
+      return '<p class="feedback-text">Open the Thinking Scratchpad and draw circles to count!</p>';
     }
 
     if (vh.type === 'sequence') {
@@ -2196,10 +2066,10 @@
       return `
         <div class="visual-diagram">
           <div class="visual-row">
-            <span class="visual-row-label">排隊隊伍</span>
+            <span class="visual-row-label">Front →</span>
             <div class="emoji-strip">
               ${frontHtml}
-              <span class="emoji-self">${escapeHtml(vh.selfLabel || '👧 小福自己')}</span>
+              <span class="emoji-self">${escapeHtml(vh.selfLabel || '👧 Flora')}</span>
               ${behindHtml}
             </div>
           </div>
@@ -2219,7 +2089,7 @@
             <span class="visual-row-label">${escapeHtml(vh.secondLabel)}</span>
             <div class="emoji-strip">
               ${Array(vh.baseCount).fill(escapeHtml(vh.secondEmoji)).join(' ')}
-              <span class="visual-pill-highlight">再多畫 ${vh.extraCount} 個：${Array(vh.extraCount).fill(escapeHtml(vh.secondEmoji)).join(' ')}</span>
+              <span class="visual-pill-highlight">${vh.extraCount} more: ${Array(vh.extraCount).fill(escapeHtml(vh.secondEmoji)).join(' ')}</span>
             </div>
           </div>
           <p class="feedback-text">✨ ${escapeHtml(vh.caption)}</p>
@@ -2232,15 +2102,15 @@
       return `
         <div class="visual-diagram">
           <div class="visual-row">
-            <span class="visual-row-label">原本的數量</span>
+            <span class="visual-row-label">At first</span>
             <div class="emoji-strip">
               ${Array(remainVisual).fill(escapeHtml(vh.emoji)).join(' ')}
-              <span class="visual-pill-highlight">給出去：${Array(vh.given).fill(escapeHtml(vh.emoji)).join(' ')} ➔</span>
+              <span class="visual-pill-highlight">Give away: ${Array(vh.given).fill(escapeHtml(vh.emoji)).join(' ')} ➔</span>
             </div>
           </div>
           <div class="visual-row">
-            <span class="visual-row-label">倒推想想看</span>
-            <strong>現在兩個人一樣多 ⚖️ → 把剛拿到的 ${vh.given} 個退回去 ⬅️</strong>
+            <span class="visual-row-label">Work back</span>
+            <strong>Now both have the same ⚖️ → Take back the ${vh.given} just given ⬅️</strong>
           </div>
           <p class="feedback-text">✨ ${escapeHtml(vh.caption)}</p>
         </div>
@@ -2270,7 +2140,7 @@
       const items = [];
       for (let i = 0; i < vh.total; i += 1) {
         if (i >= remainVisual) {
-          items.push(`<span class="emoji-crossed" title="劃掉">${escapeHtml(vh.emoji)}</span>`);
+          items.push(`<span class="emoji-crossed" title="Taken away">${escapeHtml(vh.emoji)}</span>`);
         } else {
           items.push(`<span>${escapeHtml(vh.emoji)}</span>`);
         }
@@ -2278,7 +2148,7 @@
       return `
         <div class="visual-diagram">
           <div class="visual-row">
-            <span class="visual-row-label">全部畫出來</span>
+            <span class="visual-row-label">Draw all</span>
             <div class="emoji-strip">${items.join('')}</div>
           </div>
           <p class="feedback-text">✨ ${escapeHtml(vh.caption || '')}</p>
@@ -2291,7 +2161,7 @@
         <div class="keyword-chips">
           ${(vh.keywords || []).map((k) => `<span class="keyword-chip">✏️ ${escapeHtml(k)}</span>`).join('')}
         </div>
-        <p class="feedback-text">✨ ${escapeHtml(vh.caption || '打開「思考畫板」畫畫看吧！')}</p>
+        <p class="feedback-text">✨ ${escapeHtml(vh.caption || 'Open the Thinking Scratchpad and draw!')}</p>
       </div>
     `;
   }
@@ -2300,12 +2170,8 @@
     const qs = session.questionState;
     const submitted = Number(qs.inputValue);
     if (!Number.isFinite(submitted)) return;
-
-    if (submitted === Number(q.answer)) {
-      markMathSolved(session, q);
-    } else {
-      markMathWrong(session, q, submitted);
-    }
+    if (submitted === Number(q.answer)) markMathSolved(session, q);
+    else markMathWrong(session, q, submitted);
   }
 
   function markMathSolved(session, q) {
@@ -2315,10 +2181,9 @@
     session.earnedStars += 1;
     state.progress.stars += 1;
     saveProgress();
-    if (session.isReview) {
-      markErrorResolved(q.id);
-    }
+    if (session.isReview) markErrorResolved(q.id);
     playSuccessChime();
+    speakEnglish(`Awesome job, ${state.data.meta.studentName}!`, 0.92);
     renderPlayStage();
   }
 
@@ -2343,15 +2208,15 @@
   // ---------- Interactive Scratchpad ----------
   function renderScratchpadHtml() {
     const colors = [
-      { hex: '#ec4899', label: '粉紅色畫筆' },
-      { hex: '#2563eb', label: '藍色畫筆' },
-      { hex: '#10b981', label: '綠色畫筆' },
+      { hex: '#ec4899', label: 'Pink pen' },
+      { hex: '#2563eb', label: 'Blue pen' },
+      { hex: '#10b981', label: 'Green pen' },
     ];
     return `
       <div class="scratchpad-card">
         <div class="scratchpad-toolbar">
           <div class="scratchpad-colors">
-            <strong style="font-size: 15px;">✏️ 小小思考畫板（可以用手指畫圈圈或寫算式喔！）</strong>
+            <strong style="font-size: 15px;">✏️ Thinking Scratchpad (Draw circles, shapes, or number bonds!)</strong>
             ${colors
               .map(
                 (c) => `
@@ -2367,7 +2232,7 @@
               .join('')}
           </div>
           <button id="btn-clear-scratchpad" class="touch-btn btn-ghost" type="button">
-            <span>清除畫板</span>
+            <span>Clear Board</span>
           </button>
         </div>
         <canvas id="scratchpad-canvas" class="scratchpad-canvas"></canvas>
@@ -2410,9 +2275,7 @@
       ctx.stroke();
     });
 
-    const stopDraw = () => {
-      drawing = false;
-    };
+    const stopDraw = () => { drawing = false; };
     canvas.addEventListener('pointerup', stopDraw);
     canvas.addEventListener('pointercancel', stopDraw);
 
@@ -2434,18 +2297,8 @@
 
   // ---------- Error Book Modal ----------
   function openErrorModal() {
-    const isEn = state.uiLang === 'en';
     const items = getAllTrackedErrors();
     const unresolvedCount = getUnresolvedErrors().length;
-
-    errorModalTitle.textContent = isEn ? '📒 Phonics & Quest Review Log' : '📒 錯題追蹤與家長共學本';
-    errorModalDesc.textContent = isEn
-      ? 'Missed questions are saved automatically and appear first in Priority Review.'
-      : '所有教材中答錯的題目 ID 都會寫入 localStorage，並優先出現在「錯題複習特訓」中，也可匯出 error_log.json。';
-
-    btnStartReviewFromModal.querySelector('span:last-child').textContent = isEn ? 'Start Priority Review' : '進入複習關卡';
-    btnExportErrors.querySelector('span:last-child').textContent = isEn ? 'Export error_log.json' : '匯出 error_log.json';
-    btnClearErrors.querySelector('span:last-child').textContent = isEn ? 'Clear Log' : '清除紀錄';
     btnStartReviewFromModal.disabled = unresolvedCount === 0;
 
     if (items.length === 0) {
@@ -2453,7 +2306,7 @@
         <div class="loading-card" style="padding: 28px 18px;">
           <div style="font-size: 40px; margin-bottom: 8px;">🌸</div>
           <p style="margin: 0; font-weight: 800;">
-            ${isEn ? `No missed questions yet! Great job, ${escapeHtml(state.data.meta.studentName)}!` : `目前還沒有錯題紀錄，${escapeHtml(state.data.meta.studentName)} 表現超棒！`}
+            No missed questions yet! Super job, ${escapeHtml(state.data.meta.studentName)}!
           </p>
         </div>
       `;
@@ -2468,17 +2321,13 @@
           const label = q._mode === 'english'
             ? `${escapeHtml(q.emoji || '🎧')} ${escapeHtml(q._unitTitle || 'Phonics')} — ${escapeHtml(q.clue)}`
             : escapeHtml(q.prompt);
-          const statusText = entry.resolved
-            ? (isEn ? 'Mastered ⭐' : '已複習過關 ⭐')
-            : (isEn ? 'Priority Review 🎯' : '待優先複習 🎯');
+          const statusText = entry.resolved ? 'Mastered ⭐' : 'Priority Review 🎯';
           return `
             <div class="error-item ${entry.resolved ? 'resolved' : ''}">
               <div class="error-item-meta">
                 <span class="error-item-id">${escapeHtml(safeDisplayId)} · ${statusText}</span>
                 <span class="error-item-prompt">${label}</span>
-                <span class="error-item-stats">
-                  ${isEn ? `Missed ${entry.wrongCount} time(s)` : `累計答錯 ${entry.wrongCount} 次`}
-                </span>
+                <span class="error-item-stats">Missed ${entry.wrongCount} time(s)</span>
               </div>
             </div>
           `;
@@ -2500,9 +2349,7 @@
       const mRes = await fetch(MANIFEST_URL, { cache: 'no-cache' });
       if (mRes.ok) {
         const mJson = await mRes.json();
-        if (Array.isArray(mJson.packs) && mJson.packs.length > 0) {
-          entries = mJson.packs;
-        }
+        if (Array.isArray(mJson.packs) && mJson.packs.length > 0) entries = mJson.packs;
       }
     } catch (_) {
       // Fallback
@@ -2535,7 +2382,7 @@
     });
 
     if (state.packs.length === 0) {
-      throw new Error('找不到可用的關卡 JSON 檔案');
+      throw new Error('No quest JSON files could be loaded.');
     }
 
     let savedPackId = null;
@@ -2580,10 +2427,10 @@
       mainEl.innerHTML = `
         <div class="loading-card">
           <div style="font-size: 44px; margin-bottom: 10px;">⚠️</div>
-          <h2>無法讀取關卡檔案</h2>
+          <h2>Could not load level files</h2>
           <p style="color: var(--ink-muted); font-weight: 700;">
-            請透過靜態網頁伺服器開啟本專案，以正常讀取 JSON 關卡設定。<br>
-            詳細錯誤：${escapeHtml(err.message)}
+            Please open Flora Quest via an HTTP/HTTPS web server so JSON packs can be fetched.<br>
+            Details: ${escapeHtml(err.message)}
           </p>
         </div>
       `;

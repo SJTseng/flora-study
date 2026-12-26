@@ -1,93 +1,93 @@
 {
-  "week": "2026-W48",
-  "student": "Flora",
-  "bookmark": "p.69 The Life Cycle of a Sunflower (Unit 2 Week 2)",
-  "bookmark_date": "2026-11-25",
-  "english_phonics": [
-    {
-      "unit": "E01: /k/ spelled ck",
-      "words": [
-        "sock",
-        "lock",
-        "black",
-        "duck"
-      ],
-      "story_prompt": "Listen to the sound and spell the word to help the sunflower grow tall."
-    },
-    {
-      "unit": "E02: Plural -s",
-      "words": [
-        "caps",
-        "beds",
-        "pets",
-        "laps",
-        "hats",
-        "racks",
-        "cats",
-        "cans",
-        "bugs",
-        "maps",
-        "dogs"
-      ],
-      "story_prompt": "Listen to the ending sound and spell the word to count the seeds."
-    },
-    {
-      "unit": "E03: High-Frequency Words",
-      "words": [
-        "she",
-        "take",
-        "walk",
-        "jump",
-        "what"
-      ],
-      "story_prompt": "Read the word to follow the sunflower from seed to flower."
-    }
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "向日葵有 5 片花瓣，又長出 4 片。請問現在總共有幾片花瓣？",
-      "keywords": [
-        "5 片",
-        "又長出 4 片",
-        "總共"
-      ],
-      "hint_steps": [
-        "先畫 5 個圓圈。",
-        "再畫 4 個圓圈。",
-        "全部數一遍。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "小福有 8 顆葵花籽，給了朋友 3 顆，還剩下幾顆？",
-      "keywords": [
-        "8 顆",
-        "給了 3 顆",
-        "還剩下"
-      ],
-      "hint_steps": [
-        "先畫 8 個圓圈。",
-        "劃掉給朋友的 3 個。",
-        "數剩下的。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "花園裡有 3 朵向日葵，鬱金香比向日葵多 4 朵。請問花園裡一共有幾朵花？",
-      "keywords": [
-        "向日葵 3 朵",
-        "鬱金香比向日葵多 4 朵",
-        "一共"
-      ],
-      "hint_steps": [
-        "先畫向日葵的數量。",
-        "鬱金香先畫一樣多，再多畫 4 朵。",
-        "最後加在一起。"
-      ],
-      "allow_answer_reveal": false
-    }
-  ]
+    "week":  "2026-W48",
+    "student":  "Flora",
+    "bookmark":  "p.69 The Life Cycle of a Sunflower (Unit 2 Week 2)",
+    "bookmark_date":  "2026-11-25",
+    "english_phonics":  [
+                            {
+                                "unit":  "E01: /k/ spelled ck",
+                                "words":  [
+                                              "sock",
+                                              "lock",
+                                              "black",
+                                              "duck"
+                                          ],
+                                "story_prompt":  "Listen to the sound and spell the word to help the sunflower grow tall."
+                            },
+                            {
+                                "unit":  "E02: Plural -s",
+                                "words":  [
+                                              "caps",
+                                              "beds",
+                                              "pets",
+                                              "laps",
+                                              "hats",
+                                              "racks",
+                                              "cats",
+                                              "cans",
+                                              "bugs",
+                                              "maps",
+                                              "dogs"
+                                          ],
+                                "story_prompt":  "Listen to the ending sound and spell the word to count the seeds."
+                            },
+                            {
+                                "unit":  "E03: High-Frequency Words",
+                                "words":  [
+                                              "she",
+                                              "take",
+                                              "walk",
+                                              "jump",
+                                              "what"
+                                          ],
+                                "story_prompt":  "Read the word to follow the sunflower from seed to flower."
+                            }
+                        ],
+    "math_logic":  [
+                       {
+                           "id":  "M01",
+                           "question":  "A sunflower has 5 petals. 4 more petals grow. How many petals are there altogether?",
+                           "keywords":  [
+                                            "5 petals",
+                                            "4 more petals",
+                                            "altogether"
+                                        ],
+                           "hint_steps":  [
+                                              "First, draw 5 circles for the petals.",
+                                              "Draw 4 more circles for the new petals.",
+                                              "Count all the circles together!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M02",
+                           "question":  "Flora has 8 sunflower seeds. She gives 3 seeds to her friend. How many seeds are left?",
+                           "keywords":  [
+                                            "8 sunflower seeds",
+                                            "gives 3 seeds",
+                                            "left"
+                                        ],
+                           "hint_steps":  [
+                                              "First, draw 8 circles for the seeds.",
+                                              "Cross out 3 circles given to her friend.",
+                                              "Count the circles that are left!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M03",
+                           "question":  "There are 3 sunflowers in the garden. There are 4 more tulips than sunflowers. How many flowers are in the garden altogether?",
+                           "keywords":  [
+                                            "3 sunflowers",
+                                            "4 more tulips than sunflowers",
+                                            "altogether"
+                                        ],
+                           "hint_steps":  [
+                                              "First, draw the 3 sunflowers.",
+                                              "For tulips, draw the same number as sunflowers, then draw 4 more.",
+                                              "Put both groups of flowers together and count!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       }
+                   ]
 }

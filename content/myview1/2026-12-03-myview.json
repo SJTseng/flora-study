@@ -1,86 +1,86 @@
 {
-  "week": "2026-W49",
-  "student": "Flora",
-  "bookmark": "p.100 Genre Lesson: Informational Text (Unit 2 Week 3)",
-  "bookmark_date": "2026-12-03",
-  "english_phonics": [
-    {
-      "unit": "E01: Final Consonant Blends",
-      "words": [
-        "lamp",
-        "desk",
-        "tent",
-        "milk",
-        "best",
-        "land",
-        "help",
-        "ask",
-        "left",
-        "went",
-        "nest",
-        "belt",
-        "gift",
-        "stamp"
-      ],
-      "story_prompt": "Listen to the ending sounds and spell the word to help the baby animal find its nest."
-    },
-    {
-      "unit": "E02: High-Frequency Words",
-      "words": [
-        "use",
-        "blue",
-        "from",
-        "this",
-        "think"
-      ],
-      "story_prompt": "Read the word to learn how baby animals grow."
-    }
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "鳥巢裡有 4 隻小鳥，又飛回來 2 隻。請問鳥巢裡總共有幾隻小鳥？",
-      "keywords": [
-        "4 隻",
-        "又飛回來 2 隻",
-        "總共"
-      ],
-      "hint_steps": [
-        "先畫 4 個圓圈。",
-        "再畫 2 個圓圈。",
-        "全部數一遍。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "桌上有 10 顆蛋，孵出了 6 隻小鴨，還有幾顆蛋沒有孵出來？",
-      "keywords": [
-        "10 顆",
-        "孵出了 6 隻",
-        "還有幾顆"
-      ],
-      "hint_steps": [
-        "先畫 10 個圓圈。",
-        "劃掉孵出來的 6 個。",
-        "數剩下的。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "小明本來有 7 張動物貼紙，給了妹妹 2 張之後，兩個人的貼紙就一樣多了。請問妹妹原本有幾張？",
-      "keywords": [
-        "本來有 7 張",
-        "給了妹妹 2 張",
-        "一樣多"
-      ],
-      "hint_steps": [
-        "先算小明給出 2 張後剩下幾張。",
-        "這時候妹妹的數量跟小明剩下的相同。",
-        "把妹妹剛拿到的 2 張退回去。"
-      ],
-      "allow_answer_reveal": false
-    }
-  ]
+    "week":  "2026-W49",
+    "student":  "Flora",
+    "bookmark":  "p.100 Genre Lesson: Informational Text (Unit 2 Week 3)",
+    "bookmark_date":  "2026-12-03",
+    "english_phonics":  [
+                            {
+                                "unit":  "E01: Final Consonant Blends",
+                                "words":  [
+                                              "lamp",
+                                              "desk",
+                                              "tent",
+                                              "milk",
+                                              "best",
+                                              "land",
+                                              "help",
+                                              "ask",
+                                              "left",
+                                              "went",
+                                              "nest",
+                                              "belt",
+                                              "gift",
+                                              "stamp"
+                                          ],
+                                "story_prompt":  "Listen to the ending sounds and spell the word to help the baby animal find its nest."
+                            },
+                            {
+                                "unit":  "E02: High-Frequency Words",
+                                "words":  [
+                                              "use",
+                                              "blue",
+                                              "from",
+                                              "this",
+                                              "think"
+                                          ],
+                                "story_prompt":  "Read the word to learn how baby animals grow."
+                            }
+                        ],
+    "math_logic":  [
+                       {
+                           "id":  "M01",
+                           "question":  "There are 4 baby birds in a nest. 2 more birds fly back. How many birds are in the nest altogether?",
+                           "keywords":  [
+                                            "4 baby birds",
+                                            "2 more birds",
+                                            "altogether"
+                                        ],
+                           "hint_steps":  [
+                                              "First, draw 4 circles for the birds in the nest.",
+                                              "Draw 2 more circles for the birds flying back.",
+                                              "Count all the circles together!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M02",
+                           "question":  "There are 10 eggs on the table. 6 baby ducks hatch out. How many eggs have not hatched yet?",
+                           "keywords":  [
+                                            "10 eggs",
+                                            "6 baby ducks hatch",
+                                            "not hatched yet"
+                                        ],
+                           "hint_steps":  [
+                                              "First, draw 10 circles for all the eggs.",
+                                              "Cross out 6 circles for the eggs that hatched.",
+                                              "Count the circles that are left!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M03",
+                           "question":  "Max had 7 animal stickers at first. After he gave 2 stickers to his sister, they had the same number of stickers. How many stickers did his sister have at first?",
+                           "keywords":  [
+                                            "7 animal stickers",
+                                            "gave 2 stickers",
+                                            "same number"
+                                        ],
+                           "hint_steps":  [
+                                              "First, find how many stickers Max has left after giving away 2.",
+                                              "Now his sister has the exact same number as Max has left.",
+                                              "Take back the 2 stickers she just got to find how many she had at first!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       }
+                   ]
 }

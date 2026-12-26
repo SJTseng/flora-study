@@ -1,82 +1,81 @@
 {
-  "student": "Flora",
-  "subject": "My Pals are Here Primary Mathematics Workbook 1A",
-  "chapter": 1,
-  "chapter_title": "Numbers to 10",
-  "page_range": "p.1-25",
-  "sections": [
-    {
-      "code": "A",
-      "title": "Counting to 10",
-      "page_range": "p.1-6"
-    },
-    {
-      "code": "B",
-      "title": "Comparing Objects and Numbers",
-      "page_range": "p.7-16"
-    },
-    {
-      "code": "C",
-      "title": "Making Number Patterns",
-      "page_range": "p.17-22"
-    }
-  ],
-  "vocabulary": [
-    "count",
-    "write",
-    "number track",
-    "set",
-    "more",
-    "fewer",
-    "same",
-    "pattern",
-    "next"
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "桌上有 7 顆蘋果，梨子有 5 顆。哪一種水果比較多？多幾顆？",
-      "keywords": [
-        "蘋果 7 顆",
-        "梨子 5 顆",
-        "比較多",
-        "多幾顆"
-      ],
-      "hint_steps": [
-        "把蘋果和梨子一個對一個配對。",
-        "配完後哪一種還有剩下？",
-        "剩下的就是多出來的數量。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "數列 2、4、6、8，接下來應該是什麼數字？",
-      "keywords": [
-        "2、4、6、8",
-        "接下來"
-      ],
-      "hint_steps": [
-        "看一看每次增加多少。",
-        "2 到 4 多了多少？4 到 6 呢？",
-        "用同樣的規律往下加。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "小福有 9 張貼紙，小明有 9 張。誰的貼紙比較多？",
-      "keywords": [
-        "小福 9 張",
-        "小明 9 張",
-        "比較多"
-      ],
-      "hint_steps": [
-        "把兩個人的貼紙一個對一個配對。",
-        "配完後有人剩下嗎？",
-        "沒有剩下代表什麼？"
-      ],
-      "allow_answer_reveal": false
-    }
-  ]
+    "student":  "Flora",
+    "subject":  "My Pals are Here Primary Mathematics Workbook 1A",
+    "chapter":  1,
+    "chapter_title":  "Numbers to 10",
+    "page_range":  "p.1-25",
+    "sections":  [
+                     {
+                         "code":  "A",
+                         "title":  "Counting to 10",
+                         "page_range":  "p.1-6"
+                     },
+                     {
+                         "code":  "B",
+                         "title":  "Comparing Objects and Numbers",
+                         "page_range":  "p.7-16"
+                     },
+                     {
+                         "code":  "C",
+                         "title":  "Making Number Patterns",
+                         "page_range":  "p.17-22"
+                     }
+                 ],
+    "vocabulary":  [
+                       "count",
+                       "write",
+                       "number track",
+                       "set",
+                       "more",
+                       "fewer",
+                       "same",
+                       "pattern",
+                       "next"
+                   ],
+    "math_logic":  [
+                       {
+                           "id":  "M01",
+                           "question":  "There are 7 apples and 5 pears on the table. Which fruit has more? How many more?",
+                           "keywords":  [
+                                            "7 apples",
+                                            "5 pears",
+                                            "Which fruit has more",
+                                            "How many more"
+                                        ],
+                           "hint_steps":  [
+                                              "Match the apples and pears one to one.",
+                                              "After matching, which fruit still has some left over?",
+                                              "Count the extra ones to find out how many more!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M02",
+                           "question":  "Look at the number pattern: 2, 4, 6, 8. What number comes next?",
+                           "keywords":  [
+                                            "2, 4, 6, 8",
+                                            "comes next"
+                                        ],
+                           "hint_steps":  [
+                                              "Look closely at how much the number grows each time.",
+                                              "How many more from 2 to 4? How many more from 4 to 6?",
+                                              "Use the same pattern to jump to the next number!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M03",
+                           "question":  "Flora has 9 stickers and Max has 9 stickers. Who has more stickers?",
+                           "keywords":  [
+                                            "9 stickers",
+                                            "Who has more"
+                                        ],
+                           "hint_steps":  [
+                                              "Match Flora\u0027s stickers and Max\u0027s stickers one to one.",
+                                              "Is there anyone with extra stickers left over?",
+                                              "If neither set has extra stickers, what word describes the two sets?"
+                                          ],
+                           "allow_answer_reveal":  false
+                       }
+                   ]
 }

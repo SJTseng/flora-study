@@ -1,78 +1,78 @@
 {
-  "student": "Flora",
-  "subject": "My Pals are Here Primary Mathematics Workbook 1A",
-  "chapter": 5,
-  "chapter_title": "Numbers to 20",
-  "page_range": "p.95-121",
-  "sections": [
-    {
-      "code": "A",
-      "title": "Counting to 20",
-      "page_range": "p.95-104"
-    },
-    {
-      "code": "B",
-      "title": "Comparing and Ordering Numbers",
-      "page_range": "p.105-112"
-    },
-    {
-      "code": "C",
-      "title": "Making Number Patterns",
-      "page_range": "p.113-118"
-    }
-  ],
-  "vocabulary": [
-    "tens",
-    "ones",
-    "greater than",
-    "smaller than",
-    "order",
-    "number track",
-    "pattern"
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "15 是由幾個十和幾個一組成的？",
-      "keywords": [
-        "15",
-        "幾個十",
-        "幾個一"
-      ],
-      "hint_steps": [
-        "15 的十位數字是幾？",
-        "個位數字是幾？",
-        "十位代表幾個十，個位代表幾個一。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "把 12、18、9 按照從小到大的順序排好。",
-      "keywords": [
-        "12、18、9",
-        "從小到大"
-      ],
-      "hint_steps": [
-        "先找最小的數字。",
-        "再找最大的數字。",
-        "剩下的放中間。"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "數列 5、8、11、14，接下來應該是什麼數字？",
-      "keywords": [
-        "5、8、11、14",
-        "接下來"
-      ],
-      "hint_steps": [
-        "看每次增加多少。",
-        "5 到 8 多了多少？",
-        "用同樣的規律往下加。"
-      ],
-      "allow_answer_reveal": false
-    }
-  ]
+    "student":  "Flora",
+    "subject":  "My Pals are Here Primary Mathematics Workbook 1A",
+    "chapter":  5,
+    "chapter_title":  "Numbers to 20",
+    "page_range":  "p.95-121",
+    "sections":  [
+                     {
+                         "code":  "A",
+                         "title":  "Counting to 20",
+                         "page_range":  "p.95-104"
+                     },
+                     {
+                         "code":  "B",
+                         "title":  "Comparing and Ordering Numbers",
+                         "page_range":  "p.105-112"
+                     },
+                     {
+                         "code":  "C",
+                         "title":  "Making Number Patterns",
+                         "page_range":  "p.113-118"
+                     }
+                 ],
+    "vocabulary":  [
+                       "tens",
+                       "ones",
+                       "greater than",
+                       "smaller than",
+                       "order",
+                       "number track",
+                       "pattern"
+                   ],
+    "math_logic":  [
+                       {
+                           "id":  "M01",
+                           "question":  "How many tens and how many ones make the number 15?",
+                           "keywords":  [
+                                            "tens",
+                                            "ones",
+                                            "15"
+                                        ],
+                           "hint_steps":  [
+                                              "Look at the first digit on the left of 15 — that is the tens place.",
+                                              "Look at the digit on the right of 15 — that is the ones place.",
+                                              "Say how many groups of 10 and how many extra ones make 15!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M02",
+                           "question":  "Order the numbers 12, 18, and 9 from smallest to greatest.",
+                           "keywords":  [
+                                            "12, 18, and 9",
+                                            "smallest to greatest"
+                                        ],
+                           "hint_steps":  [
+                                              "First, find the smallest number (which one has no ten yet?).",
+                                              "Next, find the greatest number.",
+                                              "Place the remaining number in the middle!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       },
+                       {
+                           "id":  "M03",
+                           "question":  "Look at the number pattern: 5, 8, 11, 14. What number comes next?",
+                           "keywords":  [
+                                            "5, 8, 11, 14",
+                                            "comes next"
+                                        ],
+                           "hint_steps":  [
+                                              "Check how much the number increases each step.",
+                                              "How many more from 5 to 8? Does 8 to 11 jump by the same amount?",
+                                              "Add that same step to 14 to find the next number!"
+                                          ],
+                           "allow_answer_reveal":  false
+                       }
+                   ]
 }
