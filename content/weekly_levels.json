@@ -1,0 +1,56 @@
+{
+  "week": "2026-W52",
+  "student": "Flora",
+  "english_phonics": [
+    {
+      "unit": "E01: Making a Map",
+      "words": ["bug", "hug", "tug", "dug", "will", "bit", "quit", "quill"],
+      "story_prompt": "Listen to the sound and spell the word to help the explorer finish the map."
+    },
+    {
+      "unit": "E02: The Life of a Frog",
+      "words": ["step", "trip", "trap", "snip", "stop", "snug", "snap", "stem"],
+      "story_prompt": "Listen to the sound and spell the word to help the little frog hop safely."
+    },
+    {
+      "unit": "E03: Sunflowers",
+      "words": ["sack", "tack", "sock", "kick", "crack", "back", "black", "stuck"],
+      "story_prompt": "Listen to the sound and spell the word to help the sunflower grow tall."
+    }
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "小福去買貼紙，排隊時她的前面有 3 個人，後面有 4 個人。請問這一排總共有幾個人？",
+      "keywords": ["前面有 3 個人", "後面有 4 個人", "總共有幾個人"],
+      "hint_steps": [
+        "先在紙上畫一個圓圈代表「小福自己」。",
+        "在小福的左邊畫 3 個圈，右邊畫 4 個圈。",
+        "從頭到尾數一遍，別忘了把「小福自己」也算進去喔！"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "桌上有 2 個紅蘋果，青蘋果比紅蘋果多 3 個。請問桌上一共有幾個蘋果？",
+      "keywords": ["紅蘋果 2 個", "青蘋果比紅蘋果多 3 個", "一共"],
+      "hint_steps": [
+        "先把「紅蘋果」的數量畫出來（2 個）。",
+        "「青蘋果」要先畫出跟紅蘋果一樣多，再多畫 3 個，這樣青蘋果有幾個？",
+        "題目問的是「一共」，最後把兩種蘋果加在一起。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "小明本來有 8 顆糖果，給了妹妹 2 顆之後，兩個人的糖果就一樣多了。請問妹妹原本有幾顆糖果？",
+      "keywords": ["本來有 8 顆", "給了妹妹 2 顆", "一樣多"],
+      "hint_steps": [
+        "先算算看：小明給出 2 顆後，他手上還剩下幾顆？",
+        "這時候「妹妹現在的數量」跟「小明剩下的數量」是一樣的。",
+        "把妹妹剛拿到的 2 顆退回去，就知道她原本有幾顆囉！"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
+}

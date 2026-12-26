@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Flora Quest">
+  <meta name="theme-color" content="#ec4899">
+  <title>Flora Quest · Flora Study</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header id="top-bar" class="top-bar">
+      <div class="top-bar-left">
+        <button id="btn-home" class="touch-btn btn-ghost hidden" type="button" aria-label="Back to Home">
+          <span class="btn-icon" aria-hidden="true">🏠</span>
+          <span id="btn-home-label">首頁</span>
+        </button>
+        <div id="brand-badge" class="brand-badge">
+          <span class="brand-mascot" aria-hidden="true">🧚‍♀️</span>
+          <div>
+            <h1 id="app-title" class="brand-title">Flora Quest</h1>
+            <p id="app-subtitle" class="brand-subtitle">Loading weekly quest…</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-bar-right">
+        <div id="stars-pill" class="stat-pill" aria-label="Earned stars">
+          <span aria-hidden="true">⭐</span>
+          <span id="stars-count">0</span>
+        </div>
+        <button id="btn-error-book" class="touch-btn btn-secondary" type="button">
+          <span aria-hidden="true">📒</span>
+          <span id="btn-error-book-label">錯題本</span>
+          <span id="error-badge" class="count-badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View -->
+    <main id="main-content" class="main-content" aria-live="polite">
+      <div class="loading-card">
+        <div class="loading-spinner" aria-hidden="true">🌸</div>
+        <p>正在載入本週冒險關卡…</p>
+      </div>
+    </main>
+
+    <!-- Error Log / Parent Corner Modal -->
+    <div id="error-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="error-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="error-modal-title" class="modal-title">📒 錯題追蹤與家長共學本</h2>
+            <p id="error-modal-desc" class="modal-desc">答錯的題目會自動記錄在這裡，並優先出現在「錯題複習特訓」中。</p>
+          </div>
+          <button id="btn-close-modal" class="touch-btn btn-icon-only btn-ghost" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <div id="error-modal-body" class="modal-body"></div>
+
+        <div class="modal-footer">
+          <button id="btn-start-review-from-modal" class="touch-btn btn-primary" type="button">
+            <span aria-hidden="true">🎯</span>
+            <span>進入複習關卡</span>
+          </button>
+          <button id="btn-export-errors" class="touch-btn btn-secondary" type="button">
+            <span aria-hidden="true">⬇️</span>
+            <span>匯出 error_log.json</span>
+          </button>
+          <button id="btn-clear-errors" class="touch-btn btn-danger-soft" type="button">
+            <span aria-hidden="true">🧹</span>
+            <span>清除紀錄</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

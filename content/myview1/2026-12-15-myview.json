@@ -1,0 +1,98 @@
+{
+  "week": "2026-W51",
+  "student": "Flora",
+  "bookmark": "p.149 Close Read: Poetry and Changes (Unit 2 Week 4)",
+  "bookmark_date": "2026-12-15",
+  "english_phonics": [
+    {
+      "unit": "E01: Digraphs sh/th",
+      "words": [
+        "ship",
+        "shop",
+        "fish",
+        "wish",
+        "brush",
+        "rush",
+        "this",
+        "that",
+        "with",
+        "bath",
+        "path",
+        "moth"
+      ],
+      "story_prompt": "Listen for sh and th and spell the word as the seasons change."
+    },
+    {
+      "unit": "E02: Inflectional Ending -ing",
+      "words": [
+        "telling",
+        "yelling",
+        "selling",
+        "kicking",
+        "licking",
+        "ticking",
+        "planting",
+        "brushing"
+      ],
+      "story_prompt": "Add -ing and read the word to show what is happening now."
+    },
+    {
+      "unit": "E03: High-Frequency Words",
+      "words": [
+        "all",
+        "too",
+        "her",
+        "goes",
+        "make"
+      ],
+      "story_prompt": "Read the word to finish the poem about changes."
+    }
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "樹上有 9 片葉子，風吹落了 4 片，還剩下幾片？",
+      "keywords": [
+        "9 片",
+        "吹落了 4 片",
+        "還剩下"
+      ],
+      "hint_steps": [
+        "先畫 9 個圓圈。",
+        "劃掉吹落的 4 個。",
+        "數剩下的。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "小福種了 4 顆種子，媽媽種的比小福多 5 顆。請問兩個人一共種了幾顆？",
+      "keywords": [
+        "小福 4 顆",
+        "媽媽比小福多 5 顆",
+        "一共"
+      ],
+      "hint_steps": [
+        "先畫小福的數量。",
+        "媽媽先畫一樣多，再多畫 5 顆。",
+        "最後加在一起。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "排隊買票，小福前面有 3 個人，後面有 6 個人。請問這一排總共有幾個人？",
+      "keywords": [
+        "前面有 3 個人",
+        "後面有 6 個人",
+        "總共"
+      ],
+      "hint_steps": [
+        "先畫圓圈代表小福自己。",
+        "左邊畫 3 個，右邊畫 6 個。",
+        "別忘了算小福自己。"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
+}

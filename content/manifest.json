@@ -1,0 +1,67 @@
+{
+  "packs": [
+    {
+      "id": "2026-W52",
+      "path": "./content/weekly_levels.json",
+      "folder": "content",
+      "label": "Week 2026-W52 · Weekly Levels",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "2026-12-15-myview",
+      "path": "./content/myview1/2026-12-15-myview.json",
+      "folder": "myview1",
+      "label": "2026-12-15 · p.149 Poetry and Changes (W51)",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "2026-12-12-myview",
+      "path": "./content/myview1/2026-12-12-myview.json",
+      "folder": "myview1",
+      "label": "2026-12-12 · p.113 Baby Animals Grow Review (W50)",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "2026-12-08-myview",
+      "path": "./content/myview1/2026-12-08-myview.json",
+      "folder": "myview1",
+      "label": "2026-12-08 · p.124 Digraphs sh/th (W50)",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "2026-12-06-myview",
+      "path": "./content/myview1/2026-12-06-myview.json",
+      "folder": "myview1",
+      "label": "2026-12-06 · p.116 Reading-Writing Bridge (W49)",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "2026-12-03-myview",
+      "path": "./content/myview1/2026-12-03-myview.json",
+      "folder": "myview1",
+      "label": "2026-12-03 · p.100 Informational Text (W49)",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "2026-11-25-myview",
+      "path": "./content/myview1/2026-11-25-myview.json",
+      "folder": "myview1",
+      "label": "2026-11-25 · p.69 Life Cycle of a Sunflower (W48)",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "2026-11-24-myview",
+      "path": "./content/myview1/2026-11-24-myview.json",
+      "folder": "myview1",
+      "label": "2026-11-24 · p.51 Weekly Launch (W48)",
+      "date": "2026-11-24"
+    },
+    {
+      "id": "2026-11-18-myview",
+      "path": "./content/myview1/2026-11-18-myview.json",
+      "folder": "myview1",
+      "label": "2026-11-18 · p.49 Writing Workshop (W47)",
+      "date": "2026-11-18"
+    }
+  ]
+}

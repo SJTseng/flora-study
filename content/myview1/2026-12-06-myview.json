@@ -1,0 +1,73 @@
+{
+  "week": "2026-W49",
+  "student": "Flora",
+  "bookmark": "p.116 Reading-Writing Bridge (Unit 2 Week 3)",
+  "bookmark_date": "2026-12-06",
+  "english_phonics": [
+    {
+      "unit": "E01: Baby Animals Vocabulary",
+      "words": [
+        "dolphin",
+        "eagle",
+        "elephant"
+      ],
+      "story_prompt": "Read the animal name to help the baby animal grow big and strong."
+    },
+    {
+      "unit": "E02: Academic Words",
+      "words": [
+        "noticed",
+        "natural",
+        "pattern"
+      ],
+      "story_prompt": "Use the word in a sentence about what you noticed in nature."
+    }
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "水裡有 3 隻海豚，又游來 4 隻。請問水裡總共有幾隻海豚？",
+      "keywords": [
+        "3 隻",
+        "又游來 4 隻",
+        "總共"
+      ],
+      "hint_steps": [
+        "先畫 3 個圓圈。",
+        "再畫 4 個圓圈。",
+        "全部數一遍。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "大象媽媽有 9 顆蘋果，分給小象 5 顆，還剩下幾顆？",
+      "keywords": [
+        "9 顆",
+        "分給小象 5 顆",
+        "還剩下"
+      ],
+      "hint_steps": [
+        "先畫 9 個圓圈。",
+        "劃掉分出去的 5 個。",
+        "數剩下的。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "排隊看老鷹，小福的前面有 4 個人，後面有 3 個人。請問這一排總共有幾個人？",
+      "keywords": [
+        "前面有 4 個人",
+        "後面有 3 個人",
+        "總共"
+      ],
+      "hint_steps": [
+        "先畫圓圈代表小福自己。",
+        "左邊畫 4 個，右邊畫 3 個。",
+        "別忘了算小福自己。"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
+}

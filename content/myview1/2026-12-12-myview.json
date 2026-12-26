@@ -1,0 +1,82 @@
+{
+  "week": "2026-W50",
+  "student": "Flora",
+  "bookmark": "p.113 Close Read: Baby Animals Grow (review)",
+  "bookmark_date": "2026-12-12",
+  "english_phonics": [
+    {
+      "unit": "E01: Review Final Blends",
+      "words": [
+        "lamp",
+        "desk",
+        "tent",
+        "milk",
+        "nest",
+        "gift",
+        "stamp"
+      ],
+      "story_prompt": "Listen to the ending sounds and spell the word to reread about baby animals."
+    },
+    {
+      "unit": "E02: Review Vocabulary",
+      "words": [
+        "dolphin",
+        "eagle",
+        "elephant",
+        "use",
+        "blue",
+        "from",
+        "this",
+        "think"
+      ],
+      "story_prompt": "Read the word and tell what the author wants you to know."
+    }
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "動物園裡有 6 隻小象，又出生 2 隻。請問現在總共有幾隻小象？",
+      "keywords": [
+        "6 隻",
+        "又出生 2 隻",
+        "總共"
+      ],
+      "hint_steps": [
+        "先畫 6 個圓圈。",
+        "再畫 2 個圓圈。",
+        "全部數一遍。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "老鷹巢裡有 7 顆蛋，孵出了 3 隻，還有幾顆蛋？",
+      "keywords": [
+        "7 顆",
+        "孵出了 3 隻",
+        "還有幾顆"
+      ],
+      "hint_steps": [
+        "先畫 7 個圓圈。",
+        "劃掉孵出來的 3 個。",
+        "數剩下的。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "小華有 8 顆糖果，給了弟弟 2 顆之後，兩個人的糖果一樣多。請問弟弟原本有幾顆？",
+      "keywords": [
+        "有 8 顆",
+        "給了弟弟 2 顆",
+        "一樣多"
+      ],
+      "hint_steps": [
+        "先算小華剩下幾顆。",
+        "這時候弟弟的數量跟小華相同。",
+        "把弟弟剛拿到的 2 顆退回去。"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
+}

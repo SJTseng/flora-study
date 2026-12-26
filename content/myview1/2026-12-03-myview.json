@@ -1,0 +1,86 @@
+{
+  "week": "2026-W49",
+  "student": "Flora",
+  "bookmark": "p.100 Genre Lesson: Informational Text (Unit 2 Week 3)",
+  "bookmark_date": "2026-12-03",
+  "english_phonics": [
+    {
+      "unit": "E01: Final Consonant Blends",
+      "words": [
+        "lamp",
+        "desk",
+        "tent",
+        "milk",
+        "best",
+        "land",
+        "help",
+        "ask",
+        "left",
+        "went",
+        "nest",
+        "belt",
+        "gift",
+        "stamp"
+      ],
+      "story_prompt": "Listen to the ending sounds and spell the word to help the baby animal find its nest."
+    },
+    {
+      "unit": "E02: High-Frequency Words",
+      "words": [
+        "use",
+        "blue",
+        "from",
+        "this",
+        "think"
+      ],
+      "story_prompt": "Read the word to learn how baby animals grow."
+    }
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "鳥巢裡有 4 隻小鳥，又飛回來 2 隻。請問鳥巢裡總共有幾隻小鳥？",
+      "keywords": [
+        "4 隻",
+        "又飛回來 2 隻",
+        "總共"
+      ],
+      "hint_steps": [
+        "先畫 4 個圓圈。",
+        "再畫 2 個圓圈。",
+        "全部數一遍。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "桌上有 10 顆蛋，孵出了 6 隻小鴨，還有幾顆蛋沒有孵出來？",
+      "keywords": [
+        "10 顆",
+        "孵出了 6 隻",
+        "還有幾顆"
+      ],
+      "hint_steps": [
+        "先畫 10 個圓圈。",
+        "劃掉孵出來的 6 個。",
+        "數剩下的。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "小明本來有 7 張動物貼紙，給了妹妹 2 張之後，兩個人的貼紙就一樣多了。請問妹妹原本有幾張？",
+      "keywords": [
+        "本來有 7 張",
+        "給了妹妹 2 張",
+        "一樣多"
+      ],
+      "hint_steps": [
+        "先算小明給出 2 張後剩下幾張。",
+        "這時候妹妹的數量跟小明剩下的相同。",
+        "把妹妹剛拿到的 2 張退回去。"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
+}

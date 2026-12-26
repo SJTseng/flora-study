@@ -1,0 +1,10 @@
+{
+  "name": "Flora Quest — Flora Study",
+  "short_name": "Flora Quest",
+  "description": "Interactive iPad learning game for 1st-grade English Phonics and Math Logic co-learning.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8fb",
+  "theme_color": "#ec4899"
+}

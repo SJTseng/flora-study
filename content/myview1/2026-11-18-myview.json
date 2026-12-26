@@ -1,0 +1,101 @@
+{
+  "week": "2026-W47",
+  "student": "Flora",
+  "bookmark": "p.49 Writing Workshop (Unit 2 Week 1)",
+  "bookmark_date": "2026-11-18",
+  "english_phonics": [
+    {
+      "unit": "E01: Initial Consonant Blends",
+      "words": [
+        "frog",
+        "flag",
+        "flat",
+        "crab",
+        "drum",
+        "trip",
+        "stop",
+        "sled",
+        "clip",
+        "drip",
+        "step"
+      ],
+      "story_prompt": "Listen to the sound and spell the word to help the little frog hop to the pond."
+    },
+    {
+      "unit": "E02: /ks/ spelled Xx",
+      "words": [
+        "fix",
+        "mix",
+        "six",
+        "ax",
+        "fax",
+        "Max",
+        "ox",
+        "box",
+        "fox",
+        "tax",
+        "sax",
+        "wax"
+      ],
+      "story_prompt": "Listen to the sound and spell the word to open the magic box."
+    },
+    {
+      "unit": "E03: High-Frequency Words",
+      "words": [
+        "my",
+        "saw",
+        "help",
+        "come",
+        "little"
+      ],
+      "story_prompt": "Read the word to help the little tadpole swim home."
+    }
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "池塘裡有 4 隻青蛙，又跳來 3 隻。請問現在總共有幾隻青蛙？",
+      "keywords": [
+        "4 隻",
+        "又跳來 3 隻",
+        "總共"
+      ],
+      "hint_steps": [
+        "先畫 4 個圓圈代表原來的青蛙。",
+        "再畫 3 個圓圈代表跳來的青蛙。",
+        "從頭數一遍全部的圓圈。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "小福排隊看青蛙，她的前面有 2 個人，後面有 5 個人。請問這一排總共有幾個人？",
+      "keywords": [
+        "前面有 2 個人",
+        "後面有 5 個人",
+        "總共"
+      ],
+      "hint_steps": [
+        "先畫一個圓圈代表小福自己。",
+        "左邊畫 2 個，右邊畫 5 個。",
+        "別忘了把小福自己也算進去。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "盒子裡有 9 顆石頭，拿走 4 顆之後，還剩下幾顆？",
+      "keywords": [
+        "9 顆",
+        "拿走 4 顆",
+        "還剩下"
+      ],
+      "hint_steps": [
+        "先畫 9 個圓圈。",
+        "把拿走的 4 個劃掉。",
+        "數一數沒有被劃掉的。"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
+}

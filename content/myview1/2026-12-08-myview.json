@@ -1,0 +1,79 @@
+{
+  "week": "2026-W50",
+  "student": "Flora",
+  "bookmark": "p.124 Phonics: Digraphs sh/th (Unit 2 Week 4 start)",
+  "bookmark_date": "2026-12-08",
+  "english_phonics": [
+    {
+      "unit": "E01: Digraph sh",
+      "words": [
+        "ship",
+        "shop",
+        "fish",
+        "wish",
+        "brush",
+        "rush"
+      ],
+      "story_prompt": "Listen for the sh sound and spell the word to sail the ship."
+    },
+    {
+      "unit": "E02: Digraph th",
+      "words": [
+        "this",
+        "that",
+        "with",
+        "bath",
+        "path",
+        "moth"
+      ],
+      "story_prompt": "Listen for the th sound and spell the word to walk down the path."
+    }
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "船上有 5 條魚，又釣到 3 條。請問船上總共有幾條魚？",
+      "keywords": [
+        "5 條",
+        "又釣到 3 條",
+        "總共"
+      ],
+      "hint_steps": [
+        "先畫 5 個圓圈。",
+        "再畫 3 個圓圈。",
+        "全部數一遍。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "商店裡有 8 把刷子，賣掉 2 把，還剩下幾把？",
+      "keywords": [
+        "8 把",
+        "賣掉 2 把",
+        "還剩下"
+      ],
+      "hint_steps": [
+        "先畫 8 個圓圈。",
+        "劃掉賣掉的 2 個。",
+        "數剩下的。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "桌上有 4 個紅蘋果，青蘋果比紅蘋果多 3 個。請問桌上一共有幾個蘋果？",
+      "keywords": [
+        "紅蘋果 4 個",
+        "青蘋果比紅蘋果多 3 個",
+        "一共"
+      ],
+      "hint_steps": [
+        "先畫紅蘋果的數量。",
+        "青蘋果先畫一樣多，再多畫 3 個。",
+        "最後加在一起。"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
+}
