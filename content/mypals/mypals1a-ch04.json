@@ -1,0 +1,76 @@
+{
+  "student": "Flora",
+  "subject": "My Pals are Here Primary Mathematics Workbook 1A",
+  "chapter": 4,
+  "chapter_title": "Ordinal Numbers and Positions",
+  "page_range": "p.79-93",
+  "sections": [
+    {
+      "code": "A",
+      "title": "Telling Positions",
+      "page_range": "p.79-90"
+    }
+  ],
+  "vocabulary": [
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "fifth",
+    "sixth",
+    "seventh",
+    "eighth",
+    "ninth",
+    "tenth",
+    "position",
+    "queue",
+    "in front of",
+    "behind"
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "排隊買票時，小福的前面有 3 個人。請問小福排第幾個？",
+      "keywords": [
+        "前面有 3 個人",
+        "排第幾個"
+      ],
+      "hint_steps": [
+        "先畫前面 3 個人的圓圈。",
+        "再畫小福自己的圓圈。",
+        "從第一個數到小福。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "賽跑時小明跑在小華前面，小華跑在小美前面。誰跑最後？",
+      "keywords": [
+        "小明在小華前面",
+        "小華在小美前面",
+        "誰跑最後"
+      ],
+      "hint_steps": [
+        "把三個人照順序畫出來。",
+        "最前面的是誰？",
+        "排在最後面的是誰？"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "一排有 8 隻小動物，兔子排第 5。兔子的後面有幾隻小動物？",
+      "keywords": [
+        "一排有 8 隻",
+        "兔子排第 5",
+        "後面有幾隻"
+      ],
+      "hint_steps": [
+        "畫 8 個圓圈，標出第 5 個是兔子。",
+        "數兔子後面的圓圈。",
+        "不要把兔子自己算進去。"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
+}

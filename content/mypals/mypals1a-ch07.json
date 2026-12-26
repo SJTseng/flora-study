@@ -1,0 +1,73 @@
+{
+  "student": "Flora",
+  "subject": "My Pals are Here Primary Mathematics Workbook 1A",
+  "chapter": 7,
+  "chapter_title": "Picture Graphs",
+  "page_range": "p.151-165",
+  "sections": [
+    {
+      "code": "A",
+      "title": "Reading and Making Picture Graphs",
+      "page_range": "p.151-162"
+    }
+  ],
+  "vocabulary": [
+    "picture graph",
+    "count",
+    "most",
+    "fewest",
+    "least",
+    "more than",
+    "fewer than",
+    "altogether"
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "象形圖裡蘋果有 6 個圖示，香蕉有 4 個圖示。蘋果比香蕉多幾個？",
+      "keywords": [
+        "蘋果 6 個",
+        "香蕉 4 個",
+        "多幾個"
+      ],
+      "hint_steps": [
+        "把蘋果和香蕉一個對一個配對。",
+        "配完後蘋果還剩下幾個？",
+        "剩下的就是多出來的。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "班上喜歡紅色的有 8 人，喜歡藍色的有 5 人，喜歡黃色的有 3 人。喜歡哪種顏色的人最多？最少？",
+      "keywords": [
+        "紅色 8 人",
+        "藍色 5 人",
+        "黃色 3 人",
+        "最多",
+        "最少"
+      ],
+      "hint_steps": [
+        "先比較三個數字誰最大。",
+        "再比較誰最小。",
+        "把顏色和數字對起來看。"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "象形圖裡貓有 7 個圖示，狗有 9 個圖示。貓和狗一共有幾隻？",
+      "keywords": [
+        "貓 7 個",
+        "狗 9 個",
+        "一共"
+      ],
+      "hint_steps": [
+        "一個圖示代表一隻動物。",
+        "把兩個數字加起來。",
+        "可以用湊十的方法算。"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
+}

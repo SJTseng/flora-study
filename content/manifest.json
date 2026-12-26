@@ -1,16 +1,82 @@
 {
   "packs": [
     {
-      "id": "2026-W52",
-      "path": "./content/weekly_levels.json",
-      "folder": "content",
-      "label": "Week 2026-W52 · Weekly Levels",
-      "date": "2026-12-26"
+      "id": "mypals1a-ch01",
+      "path": "./content/mypals/mypals1a-ch01.json",
+      "folder": "mypals",
+      "series": "My Pals 1A",
+      "chapter": 1,
+      "label": "Ch.1 Numbers to 10 (p.1-25)",
+      "shortLabel": "Ch.1 Numbers to 10"
+    },
+    {
+      "id": "mypals1a-ch02",
+      "path": "./content/mypals/mypals1a-ch02.json",
+      "folder": "mypals",
+      "series": "My Pals 1A",
+      "chapter": 2,
+      "label": "Ch.2 Addition Within 10 (p.27-45)",
+      "shortLabel": "Ch.2 Addition Within 10"
+    },
+    {
+      "id": "mypals1a-ch03",
+      "path": "./content/mypals/mypals1a-ch03.json",
+      "folder": "mypals",
+      "series": "My Pals 1A",
+      "chapter": 3,
+      "label": "Ch.3 Subtraction Within 10 (p.47-71)",
+      "shortLabel": "Ch.3 Subtraction Within 10"
+    },
+    {
+      "id": "mypals1a-ch04",
+      "path": "./content/mypals/mypals1a-ch04.json",
+      "folder": "mypals",
+      "series": "My Pals 1A",
+      "chapter": 4,
+      "label": "Ch.4 Ordinal Numbers & Positions (p.79-93)",
+      "shortLabel": "Ch.4 Ordinal Numbers"
+    },
+    {
+      "id": "mypals1a-ch05",
+      "path": "./content/mypals/mypals1a-ch05.json",
+      "folder": "mypals",
+      "series": "My Pals 1A",
+      "chapter": 5,
+      "label": "Ch.5 Numbers to 20 (p.95-121)",
+      "shortLabel": "Ch.5 Numbers to 20"
+    },
+    {
+      "id": "mypals1a-ch06",
+      "path": "./content/mypals/mypals1a-ch06.json",
+      "folder": "mypals",
+      "series": "My Pals 1A",
+      "chapter": 6,
+      "label": "Ch.6 Add & Subtract Within 20 (p.123-143)",
+      "shortLabel": "Ch.6 Add & Sub to 20"
+    },
+    {
+      "id": "mypals1a-ch07",
+      "path": "./content/mypals/mypals1a-ch07.json",
+      "folder": "mypals",
+      "series": "My Pals 1A",
+      "chapter": 7,
+      "label": "Ch.7 Picture Graphs (p.151-165)",
+      "shortLabel": "Ch.7 Picture Graphs"
+    },
+    {
+      "id": "mypals1a-ch08",
+      "path": "./content/mypals/mypals1a-ch08.json",
+      "folder": "mypals",
+      "series": "My Pals 1A",
+      "chapter": 8,
+      "label": "Ch.8 Shapes (p.167-191)",
+      "shortLabel": "Ch.8 Shapes"
     },
     {
       "id": "2026-12-15-myview",
       "path": "./content/myview1/2026-12-15-myview.json",
       "folder": "myview1",
+      "series": "MyView 1",
       "label": "2026-12-15 · p.149 Poetry and Changes (W51)",
       "date": "2026-12-15"
     },
@@ -18,6 +84,7 @@
       "id": "2026-12-12-myview",
       "path": "./content/myview1/2026-12-12-myview.json",
       "folder": "myview1",
+      "series": "MyView 1",
       "label": "2026-12-12 · p.113 Baby Animals Grow Review (W50)",
       "date": "2026-12-12"
     },
@@ -25,6 +92,7 @@
       "id": "2026-12-08-myview",
       "path": "./content/myview1/2026-12-08-myview.json",
       "folder": "myview1",
+      "series": "MyView 1",
       "label": "2026-12-08 · p.124 Digraphs sh/th (W50)",
       "date": "2026-12-08"
     },
@@ -32,6 +100,7 @@
       "id": "2026-12-06-myview",
       "path": "./content/myview1/2026-12-06-myview.json",
       "folder": "myview1",
+      "series": "MyView 1",
       "label": "2026-12-06 · p.116 Reading-Writing Bridge (W49)",
       "date": "2026-12-06"
     },
@@ -39,6 +108,7 @@
       "id": "2026-12-03-myview",
       "path": "./content/myview1/2026-12-03-myview.json",
       "folder": "myview1",
+      "series": "MyView 1",
       "label": "2026-12-03 · p.100 Informational Text (W49)",
       "date": "2026-12-03"
     },
@@ -46,6 +116,7 @@
       "id": "2026-11-25-myview",
       "path": "./content/myview1/2026-11-25-myview.json",
       "folder": "myview1",
+      "series": "MyView 1",
       "label": "2026-11-25 · p.69 Life Cycle of a Sunflower (W48)",
       "date": "2026-11-25"
     },
@@ -53,6 +124,7 @@
       "id": "2026-11-24-myview",
       "path": "./content/myview1/2026-11-24-myview.json",
       "folder": "myview1",
+      "series": "MyView 1",
       "label": "2026-11-24 · p.51 Weekly Launch (W48)",
       "date": "2026-11-24"
     },
@@ -60,8 +132,17 @@
       "id": "2026-11-18-myview",
       "path": "./content/myview1/2026-11-18-myview.json",
       "folder": "myview1",
+      "series": "MyView 1",
       "label": "2026-11-18 · p.49 Writing Workshop (W47)",
       "date": "2026-11-18"
+    },
+    {
+      "id": "2026-W52",
+      "path": "./content/weekly_levels.json",
+      "folder": "content",
+      "series": "Weekly",
+      "label": "Week 2026-W52 · Weekly Levels",
+      "date": "2026-12-26"
     }
   ]
 }
