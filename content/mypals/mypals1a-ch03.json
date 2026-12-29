@@ -1,79 +1,83 @@
 {
-    "student":  "Flora",
-    "subject":  "My Pals are Here Primary Mathematics Workbook 1A",
-    "chapter":  3,
-    "chapter_title":  "Subtraction Within 10",
-    "page_range":  "p.47-71",
-    "sections":  [
-                     {
-                         "code":  "A",
-                         "title":  "Ways to Subtract",
-                         "page_range":  "p.47-56"
-                     },
-                     {
-                         "code":  "B",
-                         "title":  "Making Subtraction Stories",
-                         "page_range":  "p.57-64"
-                     },
-                     {
-                         "code":  "C",
-                         "title":  "Making Fact Families",
-                         "page_range":  "p.65-68"
-                     }
-                 ],
-    "vocabulary":  [
-                       "subtract",
-                       "left",
-                       "take away",
-                       "count back",
-                       "fact family",
-                       "minus"
-                   ],
-    "math_logic":  [
-                       {
-                           "id":  "M01",
-                           "question":  "There are 8 birds in a tree. 3 birds fly away. How many birds are left?",
-                           "keywords":  [
-                                            "8 birds",
-                                            "3 birds fly away",
-                                            "left"
-                                        ],
-                           "hint_steps":  [
-                                              "First, draw 8 circles for all the birds.",
-                                              "Cross out 3 circles for the birds that fly away.",
-                                              "Count the circles that are left, or count back 3 from 8!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       },
-                       {
-                           "id":  "M02",
-                           "question":  "Max has 10 marbles. He gives some to his friend, and 6 marbles are left. How many marbles did he give away?",
-                           "keywords":  [
-                                            "10 marbles",
-                                            "6 marbles are left",
-                                            "give away"
-                                        ],
-                           "hint_steps":  [
-                                              "Think of a number bond: 10 can be split into 6 and what other part?",
-                                              "Count on from 6 to 10 — how many steps did you count?",
-                                              "That number of steps is how many marbles he gave away!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       },
-                       {
-                           "id":  "M03",
-                           "question":  "Use the three numbers 3, 5, and 8 to write a fact family: two addition sentences and two subtraction sentences.",
-                           "keywords":  [
-                                            "3, 5, and 8",
-                                            "two addition",
-                                            "two subtraction"
-                                        ],
-                           "hint_steps":  [
-                                              "First, find which two smaller numbers add together to make the biggest number.",
-                                              "Swap the two smaller numbers to write two addition sentences.",
-                                              "For subtraction, always start with the biggest number and take away one smaller part!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       }
-                   ]
+  "student": "Flora",
+  "subject": "My Pals are Here Primary Mathematics Workbook 1A",
+  "chapter": 3,
+  "chapter_title": "Subtraction Within 10",
+  "page_range": "p.47-71",
+  "sections": [
+    {
+      "code": "A",
+      "title": "Ways to Subtract",
+      "page_range": "p.47-56"
+    },
+    {
+      "code": "B",
+      "title": "Making Subtraction Stories",
+      "page_range": "p.57-64"
+    },
+    {
+      "code": "C",
+      "title": "Making Fact Families",
+      "page_range": "p.65-68"
+    }
+  ],
+  "vocabulary": [
+    "subtract",
+    "left",
+    "take away",
+    "count back",
+    "fact family",
+    "minus",
+    "difference",
+    "fewer",
+    "number sentence",
+    "count on"
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "There are 8 birds in a tree. 3 birds fly away. How many birds are left?",
+      "keywords": [
+        "8 birds",
+        "3 birds fly away",
+        "left"
+      ],
+      "hint_steps": [
+        "First, draw 8 circles for all the birds.",
+        "Cross out 3 circles for the birds that fly away.",
+        "Count the circles that are left, or count back 3 from 8!"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "Max has 10 marbles. He gives some to his friend, and 6 marbles are left. How many marbles did he give away?",
+      "keywords": [
+        "10 marbles",
+        "6 marbles are left",
+        "give away"
+      ],
+      "hint_steps": [
+        "Think of a number bond: 10 can be split into 6 and what other part?",
+        "Count on from 6 to 10 — how many steps did you count?",
+        "That number of steps is how many marbles he gave away!"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "Use the three numbers 3, 5, and 8 to write a fact family: two addition sentences and two subtraction sentences.",
+      "keywords": [
+        "3, 5, and 8",
+        "two addition",
+        "two subtraction"
+      ],
+      "hint_steps": [
+        "First, find which two smaller numbers add together to make the biggest number.",
+        "Swap the two smaller numbers to write two addition sentences.",
+        "For subtraction, always start with the biggest number and take away one smaller part!"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
 }

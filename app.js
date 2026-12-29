@@ -202,9 +202,11 @@
       const firstWord = parts[0] || '';
       const lastWord = parts[parts.length - 1] || '';
       const fChunk = splitIntoPhonicsChunks(firstWord)[0] || firstWord[0];
-      const tip1 = ONSET_ANALOGIES[fChunk]
-        ? `This is a ${parts.length}-word math phrase! The first word ${ONSET_ANALOGIES[fChunk].desc}, like '${pickSafeExample(ONSET_ANALOGIES[fChunk].examples, raw)}'.`
-        : `This is a ${parts.length}-word math phrase! Tap Sound 1 to hear the first word slowly.`;
+      const tip1 = /\d/.test(firstWord)
+        ? `This is a ${parts.length}-word phrase starting with a number! Tap Sound 1 to hear it slowly.`
+        : ONSET_ANALOGIES[fChunk]
+          ? `This is a ${parts.length}-word phrase! The first word ${ONSET_ANALOGIES[fChunk].desc}, like '${pickSafeExample(ONSET_ANALOGIES[fChunk].examples, raw)}'.`
+          : `This is a ${parts.length}-word phrase! Tap Sound 1 to hear the first word slowly.`;
       const tip2 = `Listen closely to each word separately using the Sound 1..${parts.length} buttons.`;
       const tip3 = /\d/.test(lastWord)
         ? 'The last part of this phrase includes a number! Listen carefully.'
@@ -273,6 +275,7 @@
     else if (lower.includes('plural')) icon = '🧺';
     else if (lower.includes('high-frequency')) icon = '📖';
     else if (lower.includes('academic')) icon = '🔍';
+    else if (lower.includes('poetry')) icon = '📝';
     else if (lower.includes('xx') || lower.includes('/ks/')) icon = '📦';
     return { icon, accent: accents[index % accents.length] };
   }

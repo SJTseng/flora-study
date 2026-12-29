@@ -1,81 +1,97 @@
 {
-    "student":  "Flora",
-    "subject":  "My Pals are Here Primary Mathematics Workbook 1A",
-    "chapter":  1,
-    "chapter_title":  "Numbers to 10",
-    "page_range":  "p.1-25",
-    "sections":  [
-                     {
-                         "code":  "A",
-                         "title":  "Counting to 10",
-                         "page_range":  "p.1-6"
-                     },
-                     {
-                         "code":  "B",
-                         "title":  "Comparing Objects and Numbers",
-                         "page_range":  "p.7-16"
-                     },
-                     {
-                         "code":  "C",
-                         "title":  "Making Number Patterns",
-                         "page_range":  "p.17-22"
-                     }
-                 ],
-    "vocabulary":  [
-                       "count",
-                       "write",
-                       "number track",
-                       "set",
-                       "more",
-                       "fewer",
-                       "same",
-                       "pattern",
-                       "next"
-                   ],
-    "math_logic":  [
-                       {
-                           "id":  "M01",
-                           "question":  "There are 7 apples and 5 pears on the table. Which fruit has more? How many more?",
-                           "keywords":  [
-                                            "7 apples",
-                                            "5 pears",
-                                            "Which fruit has more",
-                                            "How many more"
-                                        ],
-                           "hint_steps":  [
-                                              "Match the apples and pears one to one.",
-                                              "After matching, which fruit still has some left over?",
-                                              "Count the extra ones to find out how many more!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       },
-                       {
-                           "id":  "M02",
-                           "question":  "Look at the number pattern: 2, 4, 6, 8. What number comes next?",
-                           "keywords":  [
-                                            "2, 4, 6, 8",
-                                            "comes next"
-                                        ],
-                           "hint_steps":  [
-                                              "Look closely at how much the number grows each time.",
-                                              "How many more from 2 to 4? How many more from 4 to 6?",
-                                              "Use the same pattern to jump to the next number!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       },
-                       {
-                           "id":  "M03",
-                           "question":  "Flora has 9 stickers and Max has 9 stickers. Who has more stickers?",
-                           "keywords":  [
-                                            "9 stickers",
-                                            "Who has more"
-                                        ],
-                           "hint_steps":  [
-                                              "Match Flora\u0027s stickers and Max\u0027s stickers one to one.",
-                                              "Is there anyone with extra stickers left over?",
-                                              "If neither set has extra stickers, what word describes the two sets?"
-                                          ],
-                           "allow_answer_reveal":  false
-                       }
-                   ]
+  "student": "Flora",
+  "subject": "My Pals are Here Primary Mathematics Workbook 1A",
+  "chapter": 1,
+  "chapter_title": "Numbers to 10",
+  "page_range": "p.1-25",
+  "sections": [
+    {
+      "code": "A",
+      "title": "Counting to 10",
+      "page_range": "p.1-6"
+    },
+    {
+      "code": "B",
+      "title": "Comparing Objects and Numbers",
+      "page_range": "p.7-16"
+    },
+    {
+      "code": "C",
+      "title": "Making Number Patterns",
+      "page_range": "p.17-22"
+    }
+  ],
+  "vocabulary": [
+    "count",
+    "write",
+    "number track",
+    "set",
+    "more",
+    "fewer",
+    "same",
+    "pattern",
+    "next",
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "as many as",
+    "greater",
+    "smaller",
+    "1 more",
+    "1 less"
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "There are 7 apples and 5 pears on the table. Which fruit has more? How many more?",
+      "keywords": [
+        "7 apples",
+        "5 pears",
+        "Which fruit has more",
+        "How many more"
+      ],
+      "hint_steps": [
+        "Match the apples and pears one to one.",
+        "After matching, which fruit still has some left over?",
+        "Count the extra ones to find out how many more!"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "Look at the number pattern: 2, 4, 6, 8. What number comes next?",
+      "keywords": [
+        "2, 4, 6, 8",
+        "comes next"
+      ],
+      "hint_steps": [
+        "Look closely at how much the number grows each time.",
+        "How many more from 2 to 4? How many more from 4 to 6?",
+        "Use the same pattern to jump to the next number!"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "Flora has 9 stickers and Max has 9 stickers. Who has more stickers?",
+      "keywords": [
+        "9 stickers",
+        "Who has more"
+      ],
+      "hint_steps": [
+        "Match Flora's stickers and Max's stickers one to one.",
+        "Is there anyone with extra stickers left over?",
+        "If neither set has extra stickers, what word describes the two sets?"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
 }

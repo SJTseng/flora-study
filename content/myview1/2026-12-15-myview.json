@@ -1,98 +1,108 @@
 {
-    "week":  "2026-W51",
-    "student":  "Flora",
-    "bookmark":  "p.149 Close Read: Poetry and Changes (Unit 2 Week 4)",
-    "bookmark_date":  "2026-12-15",
-    "english_phonics":  [
-                            {
-                                "unit":  "E01: Digraphs sh/th",
-                                "words":  [
-                                              "ship",
-                                              "shop",
-                                              "fish",
-                                              "wish",
-                                              "brush",
-                                              "rush",
-                                              "this",
-                                              "that",
-                                              "with",
-                                              "bath",
-                                              "path",
-                                              "moth"
-                                          ],
-                                "story_prompt":  "Listen for sh and th and spell the word as the seasons change."
-                            },
-                            {
-                                "unit":  "E02: Inflectional Ending -ing",
-                                "words":  [
-                                              "telling",
-                                              "yelling",
-                                              "selling",
-                                              "kicking",
-                                              "licking",
-                                              "ticking",
-                                              "planting",
-                                              "brushing"
-                                          ],
-                                "story_prompt":  "Add -ing and read the word to show what is happening now."
-                            },
-                            {
-                                "unit":  "E03: High-Frequency Words",
-                                "words":  [
-                                              "all",
-                                              "too",
-                                              "her",
-                                              "goes",
-                                              "make"
-                                          ],
-                                "story_prompt":  "Read the word to finish the poem about changes."
-                            }
-                        ],
-    "math_logic":  [
-                       {
-                           "id":  "M01",
-                           "question":  "There are 9 leaves on a tree. The wind blows away 4 leaves. How many leaves are left?",
-                           "keywords":  [
-                                            "9 leaves",
-                                            "blows away 4 leaves",
-                                            "left"
-                                        ],
-                           "hint_steps":  [
-                                              "First, draw 9 circles for the leaves.",
-                                              "Cross out 4 circles that blew away.",
-                                              "Count the leaves that are left!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       },
-                       {
-                           "id":  "M02",
-                           "question":  "Flora plants 4 seeds. Mom plants 5 more seeds than Flora. How many seeds do they plant altogether?",
-                           "keywords":  [
-                                            "4 seeds",
-                                            "5 more seeds than Flora",
-                                            "altogether"
-                                        ],
-                           "hint_steps":  [
-                                              "First, draw 4 circles for Flora\u0027s seeds.",
-                                              "For Mom\u0027s seeds, draw the same number as Flora, then draw 5 more.",
-                                              "Put Flora\u0027s seeds and Mom\u0027s seeds together and count!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       },
-                       {
-                           "id":  "M03",
-                           "question":  "Flora is waiting in a queue to buy tickets. There are 3 people in front of her and 6 people behind her. How many people are in the queue altogether?",
-                           "keywords":  [
-                                            "3 people in front of her",
-                                            "6 people behind her",
-                                            "altogether"
-                                        ],
-                           "hint_steps":  [
-                                              "Draw 1 circle in the middle for Flora.",
-                                              "Draw 3 circles on the left and 6 circles on the right.",
-                                              "Don\u0027t forget to count Flora too!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       }
-                   ]
+  "week": "2026-W51",
+  "student": "Flora",
+  "bookmark": "p.149 Close Read: Poetry and Changes (Unit 2 Week 4)",
+  "bookmark_date": "2026-12-15",
+  "english_phonics": [
+    {
+      "unit": "E01: Digraphs sh/th",
+      "words": [
+        "ship",
+        "shop",
+        "fish",
+        "wish",
+        "brush",
+        "rush",
+        "this",
+        "that",
+        "with",
+        "bath",
+        "path",
+        "moth"
+      ],
+      "story_prompt": "Listen for sh and th and spell the word as the seasons change."
+    },
+    {
+      "unit": "E02: Inflectional Ending -ing",
+      "words": [
+        "telling",
+        "yelling",
+        "selling",
+        "kicking",
+        "licking",
+        "ticking",
+        "planting",
+        "brushing"
+      ],
+      "story_prompt": "Add -ing and read the word to show what is happening now."
+    },
+    {
+      "unit": "E03: High-Frequency Words",
+      "words": [
+        "all",
+        "too",
+        "her",
+        "goes",
+        "make"
+      ],
+      "story_prompt": "Read the word to finish the poem about changes."
+    },
+    {
+      "unit": "E04: Story Vocabulary - Poetry",
+      "words": [
+        "eat",
+        "dig",
+        "sleep",
+        "burrow"
+      ],
+      "story_prompt": "Read the word and tell what the animal does in the poem."
+    }
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "There are 9 leaves on a tree. The wind blows away 4 leaves. How many leaves are left?",
+      "keywords": [
+        "9 leaves",
+        "blows away 4 leaves",
+        "left"
+      ],
+      "hint_steps": [
+        "First, draw 9 circles for the leaves.",
+        "Cross out 4 circles that blew away.",
+        "Count the leaves that are left!"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "Flora plants 4 seeds. Mom plants 5 more seeds than Flora. How many seeds do they plant altogether?",
+      "keywords": [
+        "4 seeds",
+        "5 more seeds than Flora",
+        "altogether"
+      ],
+      "hint_steps": [
+        "First, draw 4 circles for Flora's seeds.",
+        "For Mom's seeds, draw the same number as Flora, then draw 5 more.",
+        "Put Flora's seeds and Mom's seeds together and count!"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "Flora is waiting in a queue to buy tickets. There are 3 people in front of her and 6 people behind her. How many people are in the queue altogether?",
+      "keywords": [
+        "3 people in front of her",
+        "6 people behind her",
+        "altogether"
+      ],
+      "hint_steps": [
+        "Draw 1 circle in the middle for Flora.",
+        "Draw 3 circles on the left and 6 circles on the right.",
+        "Don't forget to count Flora too!"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
 }

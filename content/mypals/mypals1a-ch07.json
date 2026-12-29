@@ -1,73 +1,77 @@
 {
-    "student":  "Flora",
-    "subject":  "My Pals are Here Primary Mathematics Workbook 1A",
-    "chapter":  7,
-    "chapter_title":  "Picture Graphs",
-    "page_range":  "p.151-165",
-    "sections":  [
-                     {
-                         "code":  "A",
-                         "title":  "Reading and Making Picture Graphs",
-                         "page_range":  "p.151-162"
-                     }
-                 ],
-    "vocabulary":  [
-                       "picture graph",
-                       "count",
-                       "most",
-                       "fewest",
-                       "least",
-                       "more than",
-                       "fewer than",
-                       "altogether"
-                   ],
-    "math_logic":  [
-                       {
-                           "id":  "M01",
-                           "question":  "In a picture graph, there are 6 apple icons and 4 banana icons. How many more apples than bananas are there?",
-                           "keywords":  [
-                                            "6 apple icons",
-                                            "4 banana icons",
-                                            "How many more"
-                                        ],
-                           "hint_steps":  [
-                                              "Match the apple icons and banana icons one to one.",
-                                              "How many apple icons are left without a partner?",
-                                              "Count those extra apple icons!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       },
-                       {
-                           "id":  "M02",
-                           "question":  "In class, 8 students like red, 5 students like blue, and 3 students like yellow. Which color is liked by the most students? Which is liked by the fewest?",
-                           "keywords":  [
-                                            "8 students like red",
-                                            "5 students like blue",
-                                            "3 students like yellow",
-                                            "most",
-                                            "fewest"
-                                        ],
-                           "hint_steps":  [
-                                              "First, compare the three numbers to find the greatest number.",
-                                              "Next, find the smallest number.",
-                                              "Match each number back to its color name!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       },
-                       {
-                           "id":  "M03",
-                           "question":  "In a picture graph, there are 7 cat icons and 9 dog icons. How many cats and dogs are there altogether?",
-                           "keywords":  [
-                                            "7 cat icons",
-                                            "9 dog icons",
-                                            "altogether"
-                                        ],
-                           "hint_steps":  [
-                                              "Each icon stands for 1 pet.",
-                                              "Add the number of cats and the number of dogs together.",
-                                              "Try making 10 first (9 needs just 1 more to make 10)!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       }
-                   ]
+  "student": "Flora",
+  "subject": "My Pals are Here Primary Mathematics Workbook 1A",
+  "chapter": 7,
+  "chapter_title": "Picture Graphs",
+  "page_range": "p.151-165",
+  "sections": [
+    {
+      "code": "A",
+      "title": "Reading and Making Picture Graphs",
+      "page_range": "p.151-162"
+    }
+  ],
+  "vocabulary": [
+    "picture graph",
+    "count",
+    "most",
+    "fewest",
+    "least",
+    "more than",
+    "fewer than",
+    "altogether",
+    "title",
+    "label",
+    "data",
+    "survey"
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "In a picture graph, there are 6 apple icons and 4 banana icons. How many more apples than bananas are there?",
+      "keywords": [
+        "6 apple icons",
+        "4 banana icons",
+        "How many more"
+      ],
+      "hint_steps": [
+        "Match the apple icons and banana icons one to one.",
+        "How many apple icons are left without a partner?",
+        "Count those extra apple icons!"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "In class, 8 students like red, 5 students like blue, and 3 students like yellow. Which color is liked by the most students? Which is liked by the fewest?",
+      "keywords": [
+        "8 students like red",
+        "5 students like blue",
+        "3 students like yellow",
+        "most",
+        "fewest"
+      ],
+      "hint_steps": [
+        "First, compare the three numbers to find the greatest number.",
+        "Next, find the smallest number.",
+        "Match each number back to its color name!"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "In a picture graph, there are 7 cat icons and 9 dog icons. How many cats and dogs are there altogether?",
+      "keywords": [
+        "7 cat icons",
+        "9 dog icons",
+        "altogether"
+      ],
+      "hint_steps": [
+        "Each icon stands for 1 pet.",
+        "Add the number of cats and the number of dogs together.",
+        "Try making 10 first (9 needs just 1 more to make 10)!"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
 }

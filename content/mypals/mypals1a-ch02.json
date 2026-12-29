@@ -1,77 +1,80 @@
 {
-    "student":  "Flora",
-    "subject":  "My Pals are Here Primary Mathematics Workbook 1A",
-    "chapter":  2,
-    "chapter_title":  "Addition Within 10",
-    "page_range":  "p.27-45",
-    "sections":  [
-                     {
-                         "code":  "A",
-                         "title":  "Ways to Add",
-                         "page_range":  "p.27-36"
-                     },
-                     {
-                         "code":  "B",
-                         "title":  "Making Addition Stories",
-                         "page_range":  "p.37-42"
-                     }
-                 ],
-    "vocabulary":  [
-                       "add",
-                       "altogether",
-                       "in all",
-                       "number bond",
-                       "count on",
-                       "make 10",
-                       "plus",
-                       "equals"
-                   ],
-    "math_logic":  [
-                       {
-                           "id":  "M01",
-                           "question":  "There are 4 ducks in the pond. 3 more ducks swim in. How many ducks are there altogether?",
-                           "keywords":  [
-                                            "4 ducks",
-                                            "3 more ducks",
-                                            "altogether"
-                                        ],
-                           "hint_steps":  [
-                                              "First, draw 4 circles for the ducks in the pond.",
-                                              "Next, draw 3 more circles for the ducks that swim in.",
-                                              "Count all the circles, or start at 4 and count on 3 steps!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       },
-                       {
-                           "id":  "M02",
-                           "question":  "Flora has 6 candies. How many more candies does Mom need to give her to make 10 candies?",
-                           "keywords":  [
-                                            "6 candies",
-                                            "How many more",
-                                            "make 10"
-                                        ],
-                           "hint_steps":  [
-                                              "Think about the number bond: 6 and what number make 10?",
-                                              "Start at 6 and count on with your fingers until you reach 10.",
-                                              "The number of fingers you counted is how many more she needs!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       },
-                       {
-                           "id":  "M03",
-                           "question":  "There are 2 red apples, 3 green apples, and 4 yellow apples on the table. How many apples are there in all?",
-                           "keywords":  [
-                                            "2 red apples",
-                                            "3 green apples",
-                                            "4 yellow apples",
-                                            "in all"
-                                        ],
-                           "hint_steps":  [
-                                              "First, add the first two groups of apples together.",
-                                              "Then add the third group to your total.",
-                                              "You can also draw all three groups and count them together!"
-                                          ],
-                           "allow_answer_reveal":  false
-                       }
-                   ]
+  "student": "Flora",
+  "subject": "My Pals are Here Primary Mathematics Workbook 1A",
+  "chapter": 2,
+  "chapter_title": "Addition Within 10",
+  "page_range": "p.27-45",
+  "sections": [
+    {
+      "code": "A",
+      "title": "Ways to Add",
+      "page_range": "p.27-36"
+    },
+    {
+      "code": "B",
+      "title": "Making Addition Stories",
+      "page_range": "p.37-42"
+    }
+  ],
+  "vocabulary": [
+    "add",
+    "altogether",
+    "in all",
+    "number bond",
+    "count on",
+    "make 10",
+    "plus",
+    "equals",
+    "number sentence",
+    "more",
+    "total"
+  ],
+  "math_logic": [
+    {
+      "id": "M01",
+      "question": "There are 4 ducks in the pond. 3 more ducks swim in. How many ducks are there altogether?",
+      "keywords": [
+        "4 ducks",
+        "3 more ducks",
+        "altogether"
+      ],
+      "hint_steps": [
+        "First, draw 4 circles for the ducks in the pond.",
+        "Next, draw 3 more circles for the ducks that swim in.",
+        "Count all the circles, or start at 4 and count on 3 steps!"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M02",
+      "question": "Flora has 6 candies. How many more candies does Mom need to give her to make 10 candies?",
+      "keywords": [
+        "6 candies",
+        "How many more",
+        "make 10"
+      ],
+      "hint_steps": [
+        "Think about the number bond: 6 and what number make 10?",
+        "Start at 6 and count on with your fingers until you reach 10.",
+        "The number of fingers you counted is how many more she needs!"
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M03",
+      "question": "There are 2 red apples, 3 green apples, and 4 yellow apples on the table. How many apples are there in all?",
+      "keywords": [
+        "2 red apples",
+        "3 green apples",
+        "4 yellow apples",
+        "in all"
+      ],
+      "hint_steps": [
+        "First, add the first two groups of apples together.",
+        "Then add the third group to your total.",
+        "You can also draw all three groups and count them together!"
+      ],
+      "allow_answer_reveal": false
+    }
+  ]
 }
