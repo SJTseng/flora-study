@@ -57,5 +57,22 @@
       ],
       "story_prompt": "Read the word and tell what the animal does in the poem."
     }
-  ]
+  ],
+  "reading": {
+    "title": "Poetry Collection: The Long Sleep and Changes",
+    "genre": "Poetry",
+    "weekly_question": "How do animals change with the seasons?",
+    "key_sentences": [
+      "The animal eats and digs in the fall.",
+      "It makes a burrow under the ground.",
+      "All winter, it goes to sleep in its burrow.",
+      "Her long sleep ends when spring comes.",
+      "The seasons change, and the animal wakes up."
+    ],
+    "sentence_patterns": [
+      "It goes to ___.",
+      "All ___."
+    ],
+    "source_note": "Sentences faithfully present the poem theme and story vocabulary (eat, dig, sleep, burrow); exact poem wording pending verification in Realize Reader."
+  }
 }

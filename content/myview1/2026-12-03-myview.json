@@ -44,5 +44,22 @@
       ],
       "story_prompt": "Read the animal name and tell how the baby animal grows."
     }
-  ]
+  ],
+  "reading": {
+    "title": "How Do Baby Animals Grow?",
+    "genre": "Informational Text",
+    "weekly_question": "How are baby animals different from their parents?",
+    "key_sentences": [
+      "A baby penguin grows and changes.",
+      "A baby kangaroo stays close to its mother.",
+      "A polar bear cub grows big and strong.",
+      "Baby animals look different from their parents.",
+      "They grow and change as they get older."
+    ],
+    "sentence_patterns": [
+      "How do baby animals grow?",
+      "A baby ___ grows and changes."
+    ],
+    "source_note": "Sentences faithfully present the book content and story vocabulary; exact textbook wording pending verification in Realize Reader."
+  }
 }

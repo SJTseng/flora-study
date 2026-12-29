@@ -52,5 +52,22 @@
       ],
       "story_prompt": "Read the word and tell how a sunflower grows."
     }
-  ]
+  ],
+  "reading": {
+    "title": "The Life Cycle of a Sunflower",
+    "genre": "Informational Text",
+    "weekly_question": "How do plants grow and change?",
+    "key_sentences": [
+      "She plants a seed in the soil.",
+      "The seed begins to grow.",
+      "Stems and leaves grow up to the sun.",
+      "Buds grow on the stems.",
+      "The buds open, and the sunflower blooms."
+    ],
+    "sentence_patterns": [
+      "She can ___.",
+      "What grows next?"
+    ],
+    "source_note": "Sentences faithfully present the book content and story vocabulary; exact textbook wording pending verification in Realize Reader."
+  }
 }

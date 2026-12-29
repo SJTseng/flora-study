@@ -81,5 +81,13 @@
       ],
       "allow_answer_reveal": false
     }
-  ]
+  ],
+  "key_sentences": [
+    "Make 10 to add: 8 + 5 = 13.",
+    "Count on from 8 to add 5.",
+    "Count back from 13 to subtract 6.",
+    "There are 13 stickers in all.",
+    "7 chocolates are left."
+  ],
+  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
 }

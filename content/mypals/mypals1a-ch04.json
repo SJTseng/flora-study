@@ -78,5 +78,13 @@
       ],
       "allow_answer_reveal": false
     }
-  ]
+  ],
+  "key_sentences": [
+    "Flora is fourth in the queue.",
+    "Sam is in front of Amy.",
+    "Amy is behind Sam.",
+    "The rabbit is between the cat and the dog.",
+    "The book is above the box."
+  ],
+  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
 }

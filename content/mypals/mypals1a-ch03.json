@@ -79,5 +79,13 @@
       ],
       "allow_answer_reveal": false
     }
-  ]
+  ],
+  "key_sentences": [
+    "8 take away 3 is 5.",
+    "There are 5 birds left.",
+    "Write a number sentence: 8 - 3 = 5.",
+    "Count back from 8 to subtract 3.",
+    "3, 5 and 8 make a fact family."
+  ],
+  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
 }

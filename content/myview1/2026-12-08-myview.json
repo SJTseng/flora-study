@@ -39,5 +39,21 @@
       ],
       "story_prompt": "Read the word to start the poetry week."
     }
-  ]
+  ],
+  "reading": {
+    "title": "Poetry Collection: The Long Sleep and Changes",
+    "genre": "Poetry",
+    "weekly_question": "How do animals change with the seasons?",
+    "key_sentences": [
+      "All the animals get ready for winter.",
+      "Her burrow is warm and safe.",
+      "She goes to sleep for a long time.",
+      "The seasons change, and spring comes again."
+    ],
+    "sentence_patterns": [
+      "All ___.",
+      "She goes to ___."
+    ],
+    "source_note": "Poetry week launch; sentences faithfully present the book theme and high-frequency words; exact poem wording pending verification in Realize Reader."
+  }
 }

@@ -86,5 +86,13 @@
       ],
       "allow_answer_reveal": false
     }
-  ]
+  ],
+  "key_sentences": [
+    "A triangle has 3 sides and 3 corners.",
+    "A square has 4 sides and 4 corners.",
+    "A circle is round and has no corners.",
+    "Sort the shapes into groups.",
+    "The pattern repeats: circle, triangle, circle, triangle."
+  ],
+  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
 }

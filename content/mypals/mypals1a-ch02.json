@@ -76,5 +76,13 @@
       ],
       "allow_answer_reveal": false
     }
-  ]
+  ],
+  "key_sentences": [
+    "4 and 3 make 7.",
+    "There are 7 ducks in all.",
+    "Write a number sentence: 4 + 3 = 7.",
+    "Count on from 4 to add 3.",
+    "6 and 4 make 10."
+  ],
+  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
 }

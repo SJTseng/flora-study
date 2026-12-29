@@ -38,5 +38,22 @@
       ],
       "story_prompt": "Read the word and tell what the author wants you to know."
     }
-  ]
+  ],
+  "reading": {
+    "title": "How Do Baby Animals Grow? (Close Read review)",
+    "genre": "Informational Text",
+    "weekly_question": "How are baby animals different from their parents?",
+    "key_sentences": [
+      "A baby penguin grows and changes.",
+      "A baby kangaroo stays close to its mother.",
+      "A polar bear cub grows big and strong.",
+      "I noticed a natural pattern in how baby animals grow.",
+      "Use context clues to tell what the author wants you to know."
+    ],
+    "sentence_patterns": [
+      "I noticed ___.",
+      "Use context clues to ___."
+    ],
+    "source_note": "Review; sentences faithfully present the book content and review vocabulary; exact textbook wording pending verification in Realize Reader."
+  }
 }

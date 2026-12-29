@@ -714,6 +714,19 @@
       });
     }
 
+    const reading = raw.reading && typeof raw.reading === 'object'
+      ? {
+          title: raw.reading.title || '',
+          genre: raw.reading.genre || '',
+          weeklyQuestion: raw.reading.weekly_question || '',
+          keySentences: Array.isArray(raw.reading.key_sentences) ? raw.reading.key_sentences.filter(Boolean) : [],
+          sentencePatterns: Array.isArray(raw.reading.sentence_patterns) ? raw.reading.sentence_patterns.filter(Boolean) : [],
+          sourceNote: raw.reading.source_note || '',
+        }
+      : null;
+    const keySentences = Array.isArray(raw.key_sentences) ? raw.key_sentences.filter(Boolean) : [];
+    const sourceNote = raw.source_note || '';
+
     return {
       meta: {
         packId,
@@ -726,6 +739,9 @@
         sections,
         isChapterPack,
       },
+      reading,
+      keySentences,
+      sourceNote,
       levels,
     };
   }
@@ -886,11 +902,24 @@
     setTimeout(() => playTone(311.13, 0.18, 'sine', 0.06), 130);
   }
 
-  function speakEnglish(text, rate = 0.88) {
-    if (!text) return;
+  let activeSpeechRunId = 0;
+
+  function stopSpeech() {
+    activeSpeechRunId += 1;
     if ('speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
+      } catch (_) {
+        // ignore
+      }
+    }
+  }
+
+  function speakEnglish(text, rate = 0.88) {
+    if (!text) return;
+    stopSpeech();
+    if ('speechSynthesis' in window) {
+      try {
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'en-US';
         utter.rate = rate;
@@ -903,6 +932,47 @@
         // ignore
       }
     }
+  }
+
+  function speakSentenceSequence(sentences, rowEls = [], rate = 0.86) {
+    if (!Array.isArray(sentences) || sentences.length === 0) return;
+    stopSpeech();
+    const runId = activeSpeechRunId;
+    const clearHighlights = () => rowEls.forEach((el) => el.classList.remove('speaking'));
+    clearHighlights();
+
+    if (!('speechSynthesis' in window)) return;
+
+    const voices = window.speechSynthesis.getVoices();
+    const enVoice = voices.find((v) => /^en[-_]US/i.test(v.lang)) || voices.find((v) => /^en/i.test(v.lang));
+
+    const speakAt = (idx) => {
+      if (runId !== activeSpeechRunId || idx >= sentences.length) {
+        clearHighlights();
+        return;
+      }
+      clearHighlights();
+      if (rowEls[idx]) rowEls[idx].classList.add('speaking');
+      try {
+        const utter = new SpeechSynthesisUtterance(sentences[idx]);
+        utter.lang = 'en-US';
+        utter.rate = rate;
+        utter.pitch = 1.04;
+        if (enVoice) utter.voice = enVoice;
+        utter.onend = () => {
+          if (runId !== activeSpeechRunId) return;
+          setTimeout(() => speakAt(idx + 1), 240);
+        };
+        utter.onerror = () => {
+          if (runId === activeSpeechRunId) clearHighlights();
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        clearHighlights();
+      }
+    };
+
+    speakAt(0);
   }
 
   function playSlowPhonicsSequence(question, chipEls) {
@@ -1040,6 +1110,7 @@
 
   // ---------- Render: Home Screen (100% English-First Teaching UI) ----------
   function renderHome() {
+    stopSpeech();
     state.view = 'home';
     state.activeSession = null;
     updateTopBarHeader();
@@ -1050,6 +1121,8 @@
     const mathLevels = state.data.levels.filter((l) => l.mode === 'math');
     const allMathQuestions = mathLevels.flatMap((l) => l.questions);
     const mathLevelId = mathLevels[0]?.id || '';
+    const readingData = state.data.reading;
+    const chapterKeySentences = state.data.keySentences || [];
     const seriesList = getSeriesList();
     const visiblePacks = state.packs.filter((p) => (p.series || 'Weekly') === state.activeSeries);
 
@@ -1059,8 +1132,10 @@
           <h2>Hi ${escapeHtml(state.data.meta.studentName || 'Flora')}! Ready for ${escapeHtml(state.data.meta.weekLabel)}? 🌸</h2>
           <p>${
             mathLevels.length > 0
-              ? 'Listen &amp; spell with Phonics, then read English math stories, circle keywords, and draw pictures to solve!'
-              : 'Listen closely to each Phonics sound and spell the words to complete your English reading quest!'
+              ? 'Read the key math sentences, practice Phonics vocabulary, then read English math stories, circle keywords, and draw pictures to solve!'
+              : readingData
+                ? 'Read the story sentences aloud, explore the weekly question, then listen closely to each Phonics sound and spell the words!'
+                : 'Listen closely to each Phonics sound and spell the words to complete your English reading quest!'
           }</p>
           ${
             state.data.meta.bookmark
@@ -1180,8 +1255,20 @@
       </section>
 
       ${
+        readingData && readingData.keySentences.length > 0
+          ? renderReadingSectionHtml(readingData)
+          : ''
+      }
+
+      ${
         mathLevels.length > 0 && state.data.meta.isChapterPack
           ? renderMathSectionHtml(mathLevels, allMathQuestions, unresolved)
+          : ''
+      }
+
+      ${
+        !readingData && chapterKeySentences.length > 0
+          ? renderKeySentencesSectionHtml(chapterKeySentences, state.data.sourceNote, state.data.meta.weekLabel)
           : ''
       }
 
@@ -1237,6 +1324,176 @@
         if (mathLevelId) startLevelSession(mathLevelId, qId);
       });
     });
+
+    const activeSentences = readingData && readingData.keySentences.length > 0
+      ? readingData.keySentences
+      : chapterKeySentences;
+    const sentenceRowEls = Array.from(mainEl.querySelectorAll('.story-sentence-item'));
+
+    const btnReadAll = document.getElementById('btn-read-all-sentences');
+    if (btnReadAll && activeSentences.length > 0) {
+      btnReadAll.addEventListener('click', () => {
+        playTone(520, 0.07, 'sine', 0.05);
+        speakSentenceSequence(activeSentences, sentenceRowEls, 0.86);
+      });
+    }
+
+    const btnReadAllSlow = document.getElementById('btn-read-all-sentences-slow');
+    if (btnReadAllSlow && activeSentences.length > 0) {
+      btnReadAllSlow.addEventListener('click', () => {
+        playTone(460, 0.07, 'sine', 0.05);
+        speakSentenceSequence(activeSentences, sentenceRowEls, 0.7);
+      });
+    }
+
+    mainEl.querySelectorAll('.btn-speak-sentence').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-sentence-idx'));
+        const text = activeSentences[idx];
+        if (!text) return;
+        sentenceRowEls.forEach((el) => el.classList.remove('speaking'));
+        if (sentenceRowEls[idx]) {
+          sentenceRowEls[idx].classList.add('speaking');
+          setTimeout(() => sentenceRowEls[idx]?.classList.remove('speaking'), 2400);
+        }
+        playTone(520, 0.06, 'sine', 0.05);
+        speakEnglish(text, 0.84);
+      });
+    });
+
+    const btnSpeakWeeklyQ = document.getElementById('btn-speak-weekly-question');
+    if (btnSpeakWeeklyQ && readingData?.weeklyQuestion) {
+      btnSpeakWeeklyQ.addEventListener('click', () => {
+        playTone(520, 0.06, 'sine', 0.05);
+        speakEnglish(readingData.weeklyQuestion, 0.86);
+      });
+    }
+  }
+
+  function renderReadingSectionHtml(reading) {
+    return `
+      <div class="section-heading">
+        <h3>📖 Story Reading &amp; Sentences</h3>
+        <span class="section-tag">${escapeHtml(reading.genre || 'Story Reading')} · Read Aloud</span>
+      </div>
+      <section id="story-reading-card" class="story-reading-card" aria-label="Story reading sentences">
+        <div class="story-reading-header">
+          <div>
+            <div class="story-reading-badges">
+              ${reading.genre ? `<span class="story-genre-badge">${escapeHtml(reading.genre)}</span>` : ''}
+              <span class="story-count-badge">${reading.keySentences.length} Story Sentences</span>
+            </div>
+            <h4 class="story-reading-title">${escapeHtml(reading.title || 'Weekly Story')}</h4>
+          </div>
+          <div class="story-reading-actions">
+            <button id="btn-read-all-sentences" class="touch-btn btn-primary" type="button">
+              <span aria-hidden="true">🔊</span>
+              <span>Read Story Aloud</span>
+            </button>
+            <button id="btn-read-all-sentences-slow" class="touch-btn btn-secondary" type="button">
+              <span aria-hidden="true">🐢</span>
+              <span>Read Slowly</span>
+            </button>
+          </div>
+        </div>
+
+        ${
+          reading.weeklyQuestion
+            ? `
+              <div class="weekly-question-box">
+                <div class="weekly-question-copy">
+                  <span class="weekly-question-label">❓ Weekly Question</span>
+                  <p class="weekly-question-text">${escapeHtml(reading.weeklyQuestion)}</p>
+                </div>
+                <button id="btn-speak-weekly-question" class="touch-btn btn-ghost" type="button" aria-label="Listen to weekly question">
+                  <span aria-hidden="true">🔊</span>
+                  <span>Listen</span>
+                </button>
+              </div>
+            `
+            : ''
+        }
+
+        <ol class="story-sentences-list">
+          ${reading.keySentences
+            .map(
+              (sentence, idx) => `
+                <li class="story-sentence-item" data-sentence-row="${idx}">
+                  <span class="story-sentence-num">${idx + 1}</span>
+                  <p class="story-sentence-text">${escapeHtml(sentence)}</p>
+                  <button class="touch-btn btn-ghost btn-speak-sentence" type="button" data-sentence-idx="${idx}" aria-label="Listen to sentence ${idx + 1}">
+                    <span aria-hidden="true">🔊</span>
+                    <span>Listen</span>
+                  </button>
+                </li>
+              `
+            )
+            .join('')}
+        </ol>
+
+        ${
+          reading.sentencePatterns && reading.sentencePatterns.length > 0
+            ? `
+              <div class="sentence-patterns-box">
+                <span class="sentence-patterns-label">✍️ Sentence Patterns</span>
+                <div class="sentence-patterns-list">
+                  ${reading.sentencePatterns
+                    .map((pat) => `<span class="sentence-pattern-chip">${escapeHtml(pat)}</span>`)
+                    .join('')}
+                </div>
+              </div>
+            `
+            : ''
+        }
+      </section>
+    `;
+  }
+
+  function renderKeySentencesSectionHtml(sentences, sourceNote, chapterLabel) {
+    return `
+      <div class="section-heading">
+        <h3>💬 Chapter Key Sentences</h3>
+        <span class="section-tag">English Math Language · Read Aloud</span>
+      </div>
+      <section id="key-sentences-card" class="story-reading-card math-sentences-card" aria-label="Chapter key sentences">
+        <div class="story-reading-header">
+          <div>
+            <div class="story-reading-badges">
+              <span class="story-genre-badge math-sentence-badge">Key Math Sentences</span>
+              <span class="story-count-badge">${sentences.length} Sentences</span>
+            </div>
+            <h4 class="story-reading-title">${escapeHtml(chapterLabel || 'Key Sentences')}</h4>
+          </div>
+          <div class="story-reading-actions">
+            <button id="btn-read-all-sentences" class="touch-btn btn-mint" type="button">
+              <span aria-hidden="true">🔊</span>
+              <span>Read All Aloud</span>
+            </button>
+            <button id="btn-read-all-sentences-slow" class="touch-btn btn-secondary" type="button">
+              <span aria-hidden="true">🐢</span>
+              <span>Read Slowly</span>
+            </button>
+          </div>
+        </div>
+
+        <ol class="story-sentences-list">
+          ${sentences
+            .map(
+              (sentence, idx) => `
+                <li class="story-sentence-item" data-sentence-row="${idx}">
+                  <span class="story-sentence-num">${idx + 1}</span>
+                  <p class="story-sentence-text">${escapeHtml(sentence)}</p>
+                  <button class="touch-btn btn-ghost btn-speak-sentence" type="button" data-sentence-idx="${idx}" aria-label="Listen to sentence ${idx + 1}">
+                    <span aria-hidden="true">🔊</span>
+                    <span>Listen</span>
+                  </button>
+                </li>
+              `
+            )
+            .join('')}
+        </ol>
+      </section>
+    `;
   }
 
   function renderMathSectionHtml(mathLevels, allMathQuestions, unresolved) {
@@ -1298,6 +1555,7 @@
 
   // ---------- Session Lifecycle ----------
   function startLevelSession(levelId, startQuestionId = null) {
+    stopSpeech();
     const level = state.data.levels.find((l) => l.id === levelId);
     if (!level) return;
 
@@ -1337,6 +1595,7 @@
   }
 
   function startReviewSession() {
+    stopSpeech();
     const unresolved = getUnresolvedErrors();
     if (unresolved.length === 0) return;
     const questions = unresolved

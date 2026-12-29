@@ -70,5 +70,21 @@
       ],
       "story_prompt": "Use the word to talk about what you notice in nature."
     }
-  ]
+  ],
+  "reading": {
+    "title": "The Life of a Frog",
+    "genre": "Informational Text",
+    "weekly_question": "How do animals grow and change?",
+    "key_sentences": [
+      "A frog begins as eggs in the water.",
+      "The eggs hatch into tadpoles.",
+      "A tadpole uses its gills to breathe in the water.",
+      "The tadpole grows legs and its tail gets smaller.",
+      "At last, the tadpole becomes a frog."
+    ],
+    "sentence_patterns": [
+      "First, ___. Then, ___. At last, ___."
+    ],
+    "source_note": "Sentences faithfully present the book content and story vocabulary; exact textbook wording pending verification in Realize Reader."
+  }
 }

@@ -73,5 +73,13 @@
       ],
       "allow_answer_reveal": false
     }
-  ]
+  ],
+  "key_sentences": [
+    "The picture graph shows the data.",
+    "Most children like red.",
+    "Fewest children like yellow.",
+    "There are more apples than bananas.",
+    "Read the title and labels of the graph."
+  ],
+  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
 }

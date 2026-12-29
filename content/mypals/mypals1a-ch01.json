@@ -94,5 +94,15 @@
       ],
       "allow_answer_reveal": false
     }
-  ]
+  ],
+  "key_sentences": [
+    "Count the objects and write the number.",
+    "There are more apples than pears.",
+    "There are fewer pears than apples.",
+    "7 is greater than 5.",
+    "5 is smaller than 7.",
+    "1 more than 6 is 7.",
+    "1 less than 6 is 5."
+  ],
+  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
 }

@@ -88,5 +88,14 @@
       ],
       "allow_answer_reveal": false
     }
-  ]
+  ],
+  "key_sentences": [
+    "15 is 1 ten and 5 ones.",
+    "18 is greater than 12.",
+    "9 is smaller than 12.",
+    "10 more than 12 is 22.",
+    "10 less than 18 is 8.",
+    "Count to twenty: eleven, twelve, thirteen, fourteen, fifteen."
+  ],
+  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
 }

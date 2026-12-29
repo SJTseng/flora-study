@@ -29,5 +29,22 @@
       ],
       "story_prompt": "Use the word in a sentence about what you noticed in nature."
     }
-  ]
+  ],
+  "reading": {
+    "title": "How Do Baby Animals Grow?",
+    "genre": "Informational Text",
+    "weekly_question": "How are baby animals different from their parents?",
+    "key_sentences": [
+      "I noticed a natural pattern.",
+      "A baby dolphin swims with its mother.",
+      "A baby eagle grows strong wings.",
+      "A baby elephant grows bigger every day.",
+      "Use context clues to learn new words."
+    ],
+    "sentence_patterns": [
+      "I noticed ___.",
+      "Use context clues to ___."
+    ],
+    "source_note": "Reading-Writing Bridge; sentences faithfully present the book content and academic words; exact textbook wording pending verification in Realize Reader."
+  }
 }
