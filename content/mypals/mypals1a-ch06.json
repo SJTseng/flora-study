@@ -21,63 +21,137 @@
       "page_range": "p.137-140"
     }
   ],
-  "vocabulary": [
-    "make 10",
-    "count on",
-    "count back",
-    "number bond",
-    "altogether",
-    "left",
-    "word problem",
-    "fact family",
-    "difference",
-    "total",
-    "double"
-  ],
   "math_logic": [
     {
       "id": "M01",
-      "question": "Flora has 8 stickers. She buys 5 more stickers. How many stickers does she have in all?",
+      "question": "Use make 10 to find 8 + 5.",
       "keywords": [
-        "8 stickers",
-        "5 more stickers",
-        "in all"
+        "make 10",
+        "8 + 5"
       ],
       "hint_steps": [
-        "First think about how many more 8 needs to make 10.",
-        "Split 5 into two parts. Use one part to make 10 first.",
-        "Then add the other part to 10."
+        "Take 2 from 5 to make 10 with 8.",
+        "Then add what is left of 5."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "There are 13 chocolates in a box. 6 chocolates are eaten. How many chocolates are left?",
+      "question": "Use count on to find 13 + 4.",
       "keywords": [
-        "13 chocolates",
-        "6 chocolates eaten",
-        "left"
+        "count on",
+        "13 + 4"
       ],
       "hint_steps": [
-        "Split 13 into 10 and 3 first.",
-        "Take 6 away from 10 first.",
-        "Then add what is left to 3."
+        "Start at 13.",
+        "Count on 4 more."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "There are 15 students in the classroom. 7 students go out, then 4 students come in. How many students are in the classroom now?",
+      "question": "Use count back to find 15 - 6.",
       "keywords": [
-        "15 students",
-        "7 students go out",
-        "4 students come in",
+        "count back",
+        "15 - 6"
+      ],
+      "hint_steps": [
+        "Start at 15.",
+        "Count back 6."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M04",
+      "question": "Flora has 9 beads. She buys 7 more beads. How many beads does she have now?",
+      "keywords": [
+        "9 beads",
+        "7 more",
         "now"
       ],
       "hint_steps": [
-        "Work out how many are left after the students go out first.",
-        "Then work out how many there are after the students come in.",
-        "Do it one step at a time."
+        "Make 10 first, then add the rest."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M05",
+      "question": "There are 14 apples. 6 apples are sold. How many apples are left?",
+      "keywords": [
+        "14 apples",
+        "6 sold",
+        "left"
+      ],
+      "hint_steps": [
+        "Count back from 14.",
+        "Or take 4 to reach 10, then take 2 more."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M06",
+      "question": "Flora has 8 stickers. She gets 5 more, then gives 3 to Sam. How many stickers does she have now?",
+      "keywords": [
+        "8 stickers",
+        "5 more",
+        "gives 3"
+      ],
+      "hint_steps": [
+        "First add the 5.",
+        "Then take away 3."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M07",
+      "question": "Write the fact family for 7, 6 and 13.",
+      "keywords": [
+        "fact family",
+        "7, 6, 13"
+      ],
+      "hint_steps": [
+        "Write two addition sentences.",
+        "Write two subtraction sentences."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M08",
+      "question": "Fill in the missing number: 9 + ___ = 16.",
+      "keywords": [
+        "missing number",
+        "9 + ___ = 16"
+      ],
+      "hint_steps": [
+        "Make 10 from 9 first.",
+        "Then count on to 16."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M09",
+      "question": "Fill in the missing number: 17 - ___ = 9.",
+      "keywords": [
+        "missing number",
+        "17 - ___ = 9"
+      ],
+      "hint_steps": [
+        "Count back from 17 to 9.",
+        "Count the steps."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M10",
+      "question": "Sam has 12 marbles. Amy has 7 marbles. How many more marbles does Sam have?",
+      "keywords": [
+        "12 marbles",
+        "7 marbles",
+        "how many more"
+      ],
+      "hint_steps": [
+        "Count on from 7 to 12.",
+        "Count the steps."
       ],
       "allow_answer_reveal": false
     }
@@ -89,5 +163,5 @@
     "There are 13 stickers in all.",
     "7 chocolates are left."
   ],
-  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
+  "source_note": "Key sentences present the chapter concepts in the book language; exact workbook wording pending verification in MCEduHub."
 }

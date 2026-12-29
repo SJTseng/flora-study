@@ -697,9 +697,12 @@
         };
       });
 
+      const mathRangeLabel = mathQuestions.length > 5
+        ? `${mathQuestions[0].shortId}–${mathQuestions[mathQuestions.length - 1].shortId}`
+        : mathQuestions.map((q) => q.shortId).join(' · ');
       const mathTitle = isChapterPack
-        ? `Ch.${raw.chapter} Math Logic Quest (${mathQuestions.map((q) => q.shortId).join(' · ')})`
-        : `Math Logic Quest (${mathQuestions.map((q) => q.shortId).join(' · ')})`;
+        ? `Ch.${raw.chapter} Math Logic Quest (${mathRangeLabel})`
+        : `Math Logic Quest (${mathRangeLabel})`;
 
       levels.push({
         id: mathLevelId,
@@ -1131,11 +1134,13 @@
         <div class="hero-copy">
           <h2>Hi ${escapeHtml(state.data.meta.studentName || 'Flora')}! Ready for ${escapeHtml(state.data.meta.weekLabel)}? 🌸</h2>
           <p>${
-            mathLevels.length > 0
+            mathLevels.length > 0 && enLevels.length > 0
               ? 'Read the key math sentences, practice Phonics vocabulary, then read English math stories, circle keywords, and draw pictures to solve!'
-              : readingData
-                ? 'Read the story sentences aloud, explore the weekly question, then listen closely to each Phonics sound and spell the words!'
-                : 'Listen closely to each Phonics sound and spell the words to complete your English reading quest!'
+              : mathLevels.length > 0
+                ? 'Read the key math sentences, then solve English math stories by circling keywords and drawing pictures!'
+                : readingData
+                  ? 'Read the story sentences aloud, explore the weekly question, then listen closely to each Phonics sound and spell the words!'
+                  : 'Listen closely to each Phonics sound and spell the words to complete your English reading quest!'
           }</p>
           ${
             state.data.meta.bookmark

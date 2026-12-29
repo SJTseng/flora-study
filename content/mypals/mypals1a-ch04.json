@@ -11,70 +11,143 @@
       "page_range": "p.79-90"
     }
   ],
-  "vocabulary": [
-    "first",
-    "second",
-    "third",
-    "fourth",
-    "fifth",
-    "sixth",
-    "seventh",
-    "eighth",
-    "ninth",
-    "tenth",
-    "position",
-    "queue",
-    "in front of",
-    "behind",
-    "left",
-    "right",
-    "next to",
-    "between",
-    "above",
-    "below"
-  ],
   "math_logic": [
     {
       "id": "M01",
-      "question": "Flora is in a queue for tickets. There are 3 people in front of her. What position is Flora in the queue?",
+      "question": "Five children stand in a line. Flora is 3rd from the front. How many children are in front of Flora?",
       "keywords": [
-        "3 people in front",
-        "what position"
+        "3rd from the front",
+        "in front"
       ],
       "hint_steps": [
-        "Draw circles for the 3 people in front first.",
-        "Then draw a circle for Flora.",
-        "Count from the first person to Flora."
+        "Draw 5 children in a line.",
+        "Mark the 3rd child.",
+        "Count the children before her."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "In a race, Sam is in front of Amy, and Amy is in front of May. Who is last in the race?",
+      "question": "In a race, Sam finishes 1st, Amy 2nd, Flora 3rd and May 4th. Who is last?",
       "keywords": [
-        "Sam in front of Amy",
-        "Amy in front of May",
-        "who is last"
+        "race",
+        "1st",
+        "last"
       ],
       "hint_steps": [
-        "Draw the three children in order.",
-        "Who is at the front?",
-        "Who is at the back?"
+        "List the positions in order.",
+        "The biggest position number is last."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "There are 8 animals in a row. The rabbit is 5th. How many animals are behind the rabbit?",
+      "question": "A cat sits between a dog and a bird. The dog is on the left. Where is the bird, on the left or the right of the cat?",
       "keywords": [
-        "8 animals",
-        "rabbit is 5th",
-        "behind"
+        "between",
+        "left",
+        "right"
       ],
       "hint_steps": [
-        "Draw 8 circles and mark the 5th one as the rabbit.",
-        "Count the circles behind the rabbit.",
-        "Do not count the rabbit itself."
+        "Draw the three animals in a row.",
+        "Put the cat in the middle.",
+        "See which side the bird is on."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M04",
+      "question": "Flora is 5th in a queue. Sam is just behind Flora. What position is Sam?",
+      "keywords": [
+        "5th",
+        "just behind"
+      ],
+      "hint_steps": [
+        "Count one more after 5th.",
+        "That is Sam's position."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M05",
+      "question": "Amy is 2nd in a line of 6 children. How many children are behind Amy?",
+      "keywords": [
+        "2nd",
+        "behind",
+        "6 children"
+      ],
+      "hint_steps": [
+        "Draw 6 children.",
+        "Mark the 2nd child.",
+        "Count the children after her."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M06",
+      "question": "Write the ordinal number word for 4th.",
+      "keywords": [
+        "ordinal number word",
+        "4th"
+      ],
+      "hint_steps": [
+        "Say the position out loud.",
+        "Write the word for that position."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M07",
+      "question": "A book is above a box. A ball is below the box. Which is lowest, the book, the box or the ball?",
+      "keywords": [
+        "above",
+        "below",
+        "lowest"
+      ],
+      "hint_steps": [
+        "Draw the three things stacked.",
+        "Find the one at the bottom."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M08",
+      "question": "In a race of 8 runners, Flora is 7th. How many runners finish after Flora?",
+      "keywords": [
+        "7th",
+        "8 runners",
+        "after"
+      ],
+      "hint_steps": [
+        "Count positions after 7th up to 8th."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M09",
+      "question": "Sam is on Flora's left. Amy is on Flora's right. Who is between Sam and Amy?",
+      "keywords": [
+        "left",
+        "right",
+        "between"
+      ],
+      "hint_steps": [
+        "Draw Sam, Flora and Amy in a row.",
+        "Find who is in the middle."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M10",
+      "question": "May is 1st in a queue. Flora is 4th. How many children are between May and Flora?",
+      "keywords": [
+        "1st",
+        "4th",
+        "between"
+      ],
+      "hint_steps": [
+        "Draw the queue positions 1 to 4.",
+        "Count the positions between them."
       ],
       "allow_answer_reveal": false
     }
@@ -86,5 +159,5 @@
     "The rabbit is between the cat and the dog.",
     "The book is above the box."
   ],
-  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
+  "source_note": "Key sentences present the chapter concepts in the book language; exact workbook wording pending verification in MCEduHub."
 }

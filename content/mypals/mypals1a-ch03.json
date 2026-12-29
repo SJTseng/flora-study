@@ -21,61 +21,141 @@
       "page_range": "p.65-68"
     }
   ],
-  "vocabulary": [
-    "subtract",
-    "left",
-    "take away",
-    "count back",
-    "fact family",
-    "minus",
-    "difference",
-    "fewer",
-    "number sentence",
-    "count on"
-  ],
   "math_logic": [
     {
       "id": "M01",
-      "question": "There are 8 birds in the tree. 3 birds fly away. How many birds are left?",
+      "question": "There are 9 cookies. Flora eats 4 cookies. How many cookies are left?",
       "keywords": [
-        "8 birds",
-        "3 birds fly away",
+        "9 cookies",
+        "eats 4",
         "left"
       ],
       "hint_steps": [
-        "Draw 8 circles first.",
-        "Cross out the 3 birds that flew away.",
-        "Count the ones left. You can also count back from 8."
+        "Draw 9 circles.",
+        "Cross out 4.",
+        "Count what is left."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "Sam has 10 marbles. After giving some to his friend, he has 6 marbles left. How many marbles did he give his friend?",
+      "question": "Use count back to find 8 - 3. Start from 8 and count back.",
       "keywords": [
-        "10 marbles",
-        "6 marbles left",
-        "how many did he give"
+        "count back",
+        "8 - 3"
       ],
       "hint_steps": [
-        "Think about how 10 can be split into 6 and another number.",
-        "Count from 6 to 10. How many steps is that?",
-        "That number of steps is how many he gave away."
+        "Start at 8.",
+        "Count back 3 numbers."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "Use the numbers 3, 5 and 8 to write two addition sentences and two subtraction sentences.",
+      "question": "A number bond shows 10 as the whole and 6 as one part. What is the other part?",
       "keywords": [
-        "3, 5, 8",
-        "two addition sentences",
-        "two subtraction sentences"
+        "number bond",
+        "whole 10",
+        "part 6"
       ],
       "hint_steps": [
-        "First think about which two small numbers make the big number.",
-        "In addition you can swap the numbers around to make two sentences.",
-        "In subtraction, start with the big number and take away one small number."
+        "Draw the bond.",
+        "Count on from 6 to 10."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M04",
+      "question": "Write the fact family for 3, 5 and 8.",
+      "keywords": [
+        "fact family",
+        "3, 5, 8"
+      ],
+      "hint_steps": [
+        "Write two addition sentences.",
+        "Write two subtraction sentences.",
+        "Use the same three numbers."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M05",
+      "question": "There are 7 ducks in a pond. 2 ducks swim away. How many ducks are left?",
+      "keywords": [
+        "7 ducks",
+        "2 swim away",
+        "left"
+      ],
+      "hint_steps": [
+        "Draw 7 ducks.",
+        "Cross out the 2 that swim away."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M06",
+      "question": "Fill in the missing number: 9 - ___ = 5.",
+      "keywords": [
+        "missing number",
+        "9 - ___ = 5"
+      ],
+      "hint_steps": [
+        "Count back from 9 to 5.",
+        "Count the steps."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M07",
+      "question": "Flora has 8 stickers. Sam has 5 stickers. How many more stickers does Flora have?",
+      "keywords": [
+        "8 stickers",
+        "5 stickers",
+        "how many more"
+      ],
+      "hint_steps": [
+        "Match stickers one to one.",
+        "Count the ones left over."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M08",
+      "question": "Find the difference: 10 - 7 = ?",
+      "keywords": [
+        "difference",
+        "10 - 7"
+      ],
+      "hint_steps": [
+        "Count back from 10.",
+        "Or count on from 7 to 10."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M09",
+      "question": "Mum bakes 6 muffins. She gives 6 muffins to friends. How many muffins are left?",
+      "keywords": [
+        "6 muffins",
+        "gives 6",
+        "left"
+      ],
+      "hint_steps": [
+        "Draw 6 muffins.",
+        "Cross out all 6."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M10",
+      "question": "Fill in the missing number: ___ - 4 = 3.",
+      "keywords": [
+        "missing number",
+        "___ - 4 = 3"
+      ],
+      "hint_steps": [
+        "Think of 3 + 4.",
+        "The starting number is that sum."
       ],
       "allow_answer_reveal": false
     }
@@ -87,5 +167,5 @@
     "Count back from 8 to subtract 3.",
     "3, 5 and 8 make a fact family."
   ],
-  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
+  "source_note": "Key sentences present the chapter concepts in the book language; exact workbook wording pending verification in MCEduHub."
 }

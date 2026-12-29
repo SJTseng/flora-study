@@ -21,76 +21,142 @@
       "page_range": "p.17-22"
     }
   ],
-  "vocabulary": [
-    "count",
-    "write",
-    "number track",
-    "set",
-    "more",
-    "fewer",
-    "same",
-    "pattern",
-    "next",
-    "zero",
-    "one",
-    "two",
-    "three",
-    "four",
-    "five",
-    "six",
-    "seven",
-    "eight",
-    "nine",
-    "ten",
-    "as many as",
-    "greater",
-    "smaller",
-    "1 more",
-    "1 less"
-  ],
   "math_logic": [
     {
       "id": "M01",
-      "question": "There are 7 apples and 5 pears on the table. Which fruit is more? How many more?",
+      "question": "Count the stars: ★ ★ ★ ★ ★ ★ ★. How many stars are there? Write the number.",
       "keywords": [
-        "7 apples",
-        "5 pears",
-        "more",
-        "how many more"
+        "count",
+        "how many"
       ],
       "hint_steps": [
-        "Match the apples and pears one to one.",
-        "After matching, which fruit is left over?",
-        "The ones left over show how many more."
+        "Touch each star as you count.",
+        "Say one number for each star.",
+        "The last number you say is the total."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "Look at the pattern 2, 4, 6, 8. What number comes next?",
+      "question": "Write the number word for 8.",
       "keywords": [
-        "2, 4, 6, 8",
-        "comes next"
+        "number word",
+        "8"
       ],
       "hint_steps": [
-        "Look at how much it goes up each time.",
-        "How much more is 4 than 2? How about 6 than 4?",
-        "Keep adding in the same way."
+        "Say the number out loud.",
+        "Think of how the word sounds.",
+        "Write the word for that number."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
+      "question": "There are 7 apples and 5 pears. Which fruit is more? How many more?",
+      "keywords": [
+        "7 apples",
+        "5 pears",
+        "more"
+      ],
+      "hint_steps": [
+        "Match apples and pears one to one.",
+        "See which fruit is left over.",
+        "Count the ones left over."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M04",
+      "question": "There are 4 red pens and 6 blue pens. Which colour has fewer pens?",
+      "keywords": [
+        "4 red",
+        "6 blue",
+        "fewer"
+      ],
+      "hint_steps": [
+        "Match the pens one to one.",
+        "The colour that runs out first has fewer."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M05",
       "question": "Flora has 9 stickers. Sam has 9 stickers. Who has more stickers?",
       "keywords": [
-        "Flora 9 stickers",
-        "Sam 9 stickers",
+        "9 stickers",
+        "9 stickers",
         "more"
       ],
       "hint_steps": [
         "Match their stickers one to one.",
-        "Is anyone left over after matching?",
-        "What does it mean when no one is left over?"
+        "Check if anyone is left over."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M06",
+      "question": "Put these numbers in order from smallest to greatest: 6, 2, 9, 4.",
+      "keywords": [
+        "smallest to greatest",
+        "6, 2, 9, 4"
+      ],
+      "hint_steps": [
+        "Find the smallest number first.",
+        "Then find the next smallest.",
+        "Keep going until all are in order."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M07",
+      "question": "Put these numbers in order from greatest to smallest: 3, 10, 5, 8.",
+      "keywords": [
+        "greatest to smallest"
+      ],
+      "hint_steps": [
+        "Find the greatest number first.",
+        "Then find the next greatest."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M08",
+      "question": "What is 1 more than 6? What is 1 less than 6?",
+      "keywords": [
+        "1 more",
+        "1 less",
+        "6"
+      ],
+      "hint_steps": [
+        "Count on one from 6.",
+        "Count back one from 6."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M09",
+      "question": "On a number track, which number comes just after 7? Which comes just before 7?",
+      "keywords": [
+        "just after",
+        "just before",
+        "7"
+      ],
+      "hint_steps": [
+        "Count forward from 7 for after.",
+        "Count backward from 7 for before."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M10",
+      "question": "Look at the pattern 2, 4, 6, 8. What number comes next?",
+      "keywords": [
+        "pattern",
+        "comes next"
+      ],
+      "hint_steps": [
+        "See how much it goes up each time.",
+        "Keep adding in the same way."
       ],
       "allow_answer_reveal": false
     }
@@ -104,5 +170,5 @@
     "1 more than 6 is 7.",
     "1 less than 6 is 5."
   ],
-  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
+  "source_note": "Key sentences present the chapter concepts in the book language; exact workbook wording pending verification in MCEduHub."
 }

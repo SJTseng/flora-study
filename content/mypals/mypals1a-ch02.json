@@ -16,63 +16,142 @@
       "page_range": "p.37-42"
     }
   ],
-  "vocabulary": [
-    "add",
-    "altogether",
-    "in all",
-    "number bond",
-    "count on",
-    "make 10",
-    "plus",
-    "equals",
-    "number sentence",
-    "more",
-    "total"
-  ],
   "math_logic": [
     {
       "id": "M01",
-      "question": "There are 4 ducks in the pond. 3 more ducks swim over. How many ducks are there in all?",
+      "question": "There are 4 birds on a tree. 3 more birds fly to the tree. How many birds are there in all?",
       "keywords": [
-        "4 ducks",
-        "3 more ducks",
+        "4 birds",
+        "3 more",
         "in all"
       ],
       "hint_steps": [
-        "Draw 4 circles first.",
-        "Draw 3 more circles.",
-        "Count them all. You can also count on from 4."
+        "Draw 4 circles, then 3 more.",
+        "Count all the circles together."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "Flora has 6 candies. How many more candies does Mum need to give her so that she has 10 candies?",
+      "question": "Use count on to find 6 + 3. Start from 6 and count on.",
       "keywords": [
-        "6 candies",
-        "10 candies",
-        "how many more"
+        "count on",
+        "6 + 3"
       ],
       "hint_steps": [
-        "Think about which number makes 10 with 6.",
-        "Use your fingers to count from 6 to 10.",
-        "The number of fingers you counted is the answer."
+        "Start at 6.",
+        "Count on 3 more numbers.",
+        "The last number is the answer."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "There are 2 red apples, 3 green apples and 4 yellow apples on the table. How many apples are there in all?",
+      "question": "A number bond shows 9 as the whole and 4 as one part. What is the other part?",
       "keywords": [
-        "2 apples",
-        "3 apples",
-        "4 apples",
+        "number bond",
+        "whole 9",
+        "part 4"
+      ],
+      "hint_steps": [
+        "Draw a number bond with whole 9.",
+        "One part is 4.",
+        "Count on from 4 to 9."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M04",
+      "question": "Make 10: 7 + ___ = 10. What number goes in the blank?",
+      "keywords": [
+        "make 10",
+        "7 + ___"
+      ],
+      "hint_steps": [
+        "Count on from 7 to 10.",
+        "Count how many steps you took."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M05",
+      "question": "Flora has 5 pencils. Mum gives her 4 more pencils. How many pencils does Flora have now?",
+      "keywords": [
+        "5 pencils",
+        "4 more",
+        "now"
+      ],
+      "hint_steps": [
+        "Draw 5, then draw 4 more.",
+        "Count them all."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M06",
+      "question": "Find the sum: 2 + 3 + 4 = ?",
+      "keywords": [
+        "2 + 3 + 4",
+        "sum"
+      ],
+      "hint_steps": [
+        "Add the first two numbers.",
+        "Then add the third number."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M07",
+      "question": "Fill in the missing number: 5 + ___ = 8.",
+      "keywords": [
+        "missing number",
+        "5 + ___ = 8"
+      ],
+      "hint_steps": [
+        "Count on from 5 to 8.",
+        "Count the steps."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M08",
+      "question": "There are 6 fish in a tank and 2 fish in a bowl. How many fish are there altogether?",
+      "keywords": [
+        "6 fish",
+        "2 fish",
+        "altogether"
+      ],
+      "hint_steps": [
+        "Draw both groups.",
+        "Count all together."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M09",
+      "question": "Which addition sentence makes 10: 6 + 3 or 6 + 4?",
+      "keywords": [
+        "makes 10",
+        "6 + 3",
+        "6 + 4"
+      ],
+      "hint_steps": [
+        "Count on from 6 for each one.",
+        "See which one lands on 10."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M10",
+      "question": "Sam has 3 marbles. Amy has 6 marbles. How many marbles do they have in all?",
+      "keywords": [
+        "3 marbles",
+        "6 marbles",
         "in all"
       ],
       "hint_steps": [
-        "Add the first two kinds together first.",
-        "Then add the third kind to your answer.",
-        "You can also draw them all and count."
+        "Put the two groups together.",
+        "Count all the marbles."
       ],
       "allow_answer_reveal": false
     }
@@ -84,5 +163,5 @@
     "Count on from 4 to add 3.",
     "6 and 4 make 10."
   ],
-  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
+  "source_note": "Key sentences present the chapter concepts in the book language; exact workbook wording pending verification in MCEduHub."
 }

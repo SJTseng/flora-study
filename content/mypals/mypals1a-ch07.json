@@ -11,65 +11,139 @@
       "page_range": "p.151-162"
     }
   ],
-  "vocabulary": [
-    "picture graph",
-    "count",
-    "most",
-    "fewest",
-    "least",
-    "more than",
-    "fewer than",
-    "altogether",
-    "title",
-    "label",
-    "data",
-    "survey"
-  ],
   "math_logic": [
     {
       "id": "M01",
-      "question": "In a picture graph, there are 6 pictures for apples and 4 pictures for bananas. How many more apples than bananas are there?",
+      "question": "A picture graph shows apples: 6, bananas: 4, oranges: 8. Which fruit has the most?",
       "keywords": [
-        "6 apples",
-        "4 bananas",
-        "how many more"
+        "picture graph",
+        "most"
       ],
       "hint_steps": [
-        "Match the apples and bananas one to one.",
-        "How many apples are left over after matching?",
-        "The ones left over show how many more."
+        "Compare 6, 4 and 8.",
+        "The biggest number is the most."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "In a class, 8 children like red, 5 children like blue and 3 children like yellow. Which colour is liked by the most children? Which colour is liked by the fewest children?",
+      "question": "A picture graph shows cats: 5, dogs: 9, birds: 3. Which animal has the fewest?",
       "keywords": [
-        "red 8 children",
-        "blue 5 children",
-        "yellow 3 children",
-        "most",
-        "fewest"
+        "fewest",
+        "5",
+        "9",
+        "3"
       ],
       "hint_steps": [
-        "Compare the three numbers to find the greatest first.",
-        "Then find the smallest number.",
-        "Match each colour to its number."
+        "Compare the three numbers.",
+        "The smallest number is the fewest."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "In a picture graph, there are 7 pictures for cats and 9 pictures for dogs. How many cats and dogs are there in all?",
+      "question": "A graph shows red cars: 7 and blue cars: 5. How many cars are there in all?",
       "keywords": [
-        "7 cats",
-        "9 dogs",
+        "7",
+        "5",
         "in all"
       ],
       "hint_steps": [
-        "One picture stands for one animal.",
-        "Add the two numbers together.",
-        "You can make 10 to help you add."
+        "Add the two groups together."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M04",
+      "question": "A graph shows boys: 10 and girls: 6. How many more boys than girls are there?",
+      "keywords": [
+        "10 boys",
+        "6 girls",
+        "how many more"
+      ],
+      "hint_steps": [
+        "Count on from 6 to 10."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M05",
+      "question": "A graph shows roses: 4, tulips: 4, daisies: 7. Which two flowers have the same number?",
+      "keywords": [
+        "same number",
+        "4",
+        "4",
+        "7"
+      ],
+      "hint_steps": [
+        "Look for two numbers that are equal."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M06",
+      "question": "Each picture stands for 1 child. The graph has 8 pictures for swimming. How many children like swimming?",
+      "keywords": [
+        "each picture stands for 1",
+        "8 pictures"
+      ],
+      "hint_steps": [
+        "Count the pictures.",
+        "Each picture is one child."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M07",
+      "question": "A graph shows milk: 9, juice: 5, water: 12. Put the drinks in order from fewest to most.",
+      "keywords": [
+        "fewest to most",
+        "9",
+        "5",
+        "12"
+      ],
+      "hint_steps": [
+        "Find the smallest number first.",
+        "Then the next, then the biggest."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M08",
+      "question": "A graph shows Monday: 3 books, Tuesday: 6 books. How many books in all on both days?",
+      "keywords": [
+        "3 books",
+        "6 books",
+        "in all"
+      ],
+      "hint_steps": [
+        "Add the two days together."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M09",
+      "question": "A graph shows stars: 11 and hearts: 8. How many fewer hearts than stars are there?",
+      "keywords": [
+        "11 stars",
+        "8 hearts",
+        "how many fewer"
+      ],
+      "hint_steps": [
+        "Count on from 8 to 11."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M10",
+      "question": "What title and labels does a picture graph need? Why?",
+      "keywords": [
+        "title",
+        "labels"
+      ],
+      "hint_steps": [
+        "Think about what the graph shows.",
+        "Labels tell what each row means."
       ],
       "allow_answer_reveal": false
     }
@@ -81,5 +155,5 @@
     "There are more apples than bananas.",
     "Read the title and labels of the graph."
   ],
-  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
+  "source_note": "Key sentences present the chapter concepts in the book language; exact workbook wording pending verification in MCEduHub."
 }

@@ -21,70 +21,136 @@
       "page_range": "p.113-118"
     }
   ],
-  "vocabulary": [
-    "tens",
-    "ones",
-    "greater than",
-    "smaller than",
-    "order",
-    "number track",
-    "pattern",
-    "eleven",
-    "twelve",
-    "thirteen",
-    "fourteen",
-    "fifteen",
-    "sixteen",
-    "seventeen",
-    "eighteen",
-    "nineteen",
-    "twenty",
-    "1 more",
-    "1 less",
-    "10 more",
-    "10 less"
-  ],
   "math_logic": [
     {
       "id": "M01",
-      "question": "How many tens and ones make 15?",
+      "question": "How many tens and ones are in 17?",
       "keywords": [
-        "15",
-        "tens",
-        "ones"
+        "tens and ones",
+        "17"
       ],
       "hint_steps": [
-        "What is the tens digit in 15?",
-        "What is the ones digit?",
-        "The tens digit tells the number of tens, and the ones digit tells the number of ones."
+        "Split 17 into tens and ones.",
+        "10 and how many more make 17?"
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "Put 12, 18 and 9 in order from the smallest to the greatest.",
+      "question": "Which number is greater, 14 or 19?",
       "keywords": [
-        "12, 18, 9",
-        "smallest to greatest"
+        "greater",
+        "14",
+        "19"
       ],
       "hint_steps": [
-        "Find the smallest number first.",
-        "Then find the greatest number.",
-        "The number left goes in the middle."
+        "Compare the tens first.",
+        "Then compare the ones."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
+      "question": "Put these numbers in order from smallest to greatest: 15, 11, 18, 13.",
+      "keywords": [
+        "smallest to greatest"
+      ],
+      "hint_steps": [
+        "All have 1 ten.",
+        "Compare the ones to order them."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M04",
+      "question": "What is 1 more than 15? What is 1 less than 15?",
+      "keywords": [
+        "1 more",
+        "1 less",
+        "15"
+      ],
+      "hint_steps": [
+        "Count on one from 15.",
+        "Count back one from 15."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M05",
+      "question": "What is 10 more than 7? What is 10 less than 17?",
+      "keywords": [
+        "10 more",
+        "10 less"
+      ],
+      "hint_steps": [
+        "Add one ten to 7.",
+        "Take one ten away from 17."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M06",
+      "question": "On a number track, what number comes just after 19? Just before 11?",
+      "keywords": [
+        "just after 19",
+        "just before 11"
+      ],
+      "hint_steps": [
+        "Count forward from 19.",
+        "Count backward from 11."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M07",
+      "question": "Write the number word for 13.",
+      "keywords": [
+        "number word",
+        "13"
+      ],
+      "hint_steps": [
+        "Say the number out loud.",
+        "Write the word you hear."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M08",
       "question": "Look at the pattern 5, 8, 11, 14. What number comes next?",
       "keywords": [
-        "5, 8, 11, 14",
+        "pattern",
         "comes next"
       ],
       "hint_steps": [
-        "Look at how much it goes up each time.",
-        "How much more is 8 than 5?",
+        "See how much it goes up each time.",
         "Keep adding in the same way."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M09",
+      "question": "Flora has 12 stickers. Sam has 16 stickers. Who has fewer stickers?",
+      "keywords": [
+        "12 stickers",
+        "16 stickers",
+        "fewer"
+      ],
+      "hint_steps": [
+        "Compare 12 and 16.",
+        "The smaller number is fewer."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M10",
+      "question": "A number is made of 1 ten and 6 ones. What is the number?",
+      "keywords": [
+        "1 ten",
+        "6 ones"
+      ],
+      "hint_steps": [
+        "Start with 10.",
+        "Add the ones."
       ],
       "allow_answer_reveal": false
     }
@@ -97,5 +163,5 @@
     "10 less than 18 is 8.",
     "Count to twenty: eleven, twelve, thirteen, fourteen, fifteen."
   ],
-  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
+  "source_note": "Key sentences present the chapter concepts in the book language; exact workbook wording pending verification in MCEduHub."
 }

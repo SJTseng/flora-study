@@ -21,68 +21,138 @@
       "page_range": "p.185-188"
     }
   ],
-  "vocabulary": [
-    "circle",
-    "oval",
-    "triangle",
-    "square",
-    "rectangle",
-    "diamond",
-    "semicircle",
-    "sides",
-    "corners",
-    "pattern",
-    "next",
-    "flat shape",
-    "curved",
-    "straight",
-    "sort",
-    "group",
-    "repeat"
-  ],
   "math_logic": [
     {
       "id": "M01",
-      "question": "How many sides and corners does a triangle have? How about a square?",
+      "question": "How many sides and corners does a triangle have?",
       "keywords": [
-        "triangle",
         "sides",
         "corners",
-        "square"
+        "triangle"
       ],
       "hint_steps": [
-        "Use your finger to go around the triangle and count its sides.",
-        "Then count its pointy corners.",
-        "Count the square in the same way."
+        "Draw a triangle.",
+        "Count its straight sides.",
+        "Count its corners."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "Look at the pattern: circle, triangle, circle, triangle, circle. What shape comes next?",
+      "question": "How many sides does a square have? How many corners?",
       "keywords": [
-        "circle, triangle",
-        "comes next"
+        "square",
+        "sides",
+        "corners"
       ],
       "hint_steps": [
-        "Look at how the pattern repeats.",
-        "What comes after a circle?",
-        "Keep going in the same pattern."
+        "Draw a square.",
+        "Count sides, then corners."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "What shape can you make by putting two identical triangles together?",
+      "question": "Which shape has no straight sides and no corners: a circle, a square or a triangle?",
       "keywords": [
-        "two triangles",
-        "put together",
-        "what shape"
+        "no straight sides",
+        "no corners"
       ],
       "hint_steps": [
-        "Imagine putting the longest sides of the two triangles together.",
-        "How many sides does the new shape have?",
-        "What do we call a shape with four equal sides?"
+        "Think about each shape's edges.",
+        "Find the one that is all curved."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M04",
+      "question": "Sort these shapes into two groups: circle, square, triangle, rectangle, oval. Which group has curved sides?",
+      "keywords": [
+        "sort",
+        "curved sides"
+      ],
+      "hint_steps": [
+        "Look at each shape's edges.",
+        "Group curved and straight separately."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M05",
+      "question": "Look at the pattern: circle, square, circle, square. What shape comes next?",
+      "keywords": [
+        "pattern",
+        "comes next"
+      ],
+      "hint_steps": [
+        "See which two shapes repeat.",
+        "Continue the repeating pattern."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M06",
+      "question": "Two triangles are put together side by side. What new shape can they make?",
+      "keywords": [
+        "two triangles",
+        "put together"
+      ],
+      "hint_steps": [
+        "Imagine joining them along one side.",
+        "Count the sides of the new shape."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M07",
+      "question": "A rectangle is cut in half from corner to corner. What two shapes do you get?",
+      "keywords": [
+        "rectangle",
+        "cut in half",
+        "corner to corner"
+      ],
+      "hint_steps": [
+        "Draw the cut line.",
+        "Look at each half's sides."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M08",
+      "question": "Which shape is different: square, rectangle, triangle, square? Why?",
+      "keywords": [
+        "different",
+        "why"
+      ],
+      "hint_steps": [
+        "Count sides of each shape.",
+        "Find the one with a different number."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M09",
+      "question": "Flora draws a shape with 4 equal sides and 4 corners. What shape is it?",
+      "keywords": [
+        "4 equal sides",
+        "4 corners"
+      ],
+      "hint_steps": [
+        "Think of shapes with 4 sides.",
+        "Equal sides makes it special."
+      ],
+      "allow_answer_reveal": false
+    },
+    {
+      "id": "M10",
+      "question": "Look at the pattern: triangle, triangle, circle, triangle, triangle, circle. What comes next?",
+      "keywords": [
+        "pattern",
+        "comes next"
+      ],
+      "hint_steps": [
+        "Find the repeating part.",
+        "Continue it."
       ],
       "allow_answer_reveal": false
     }
@@ -94,5 +164,5 @@
     "Sort the shapes into groups.",
     "The pattern repeats: circle, triangle, circle, triangle."
   ],
-  "source_note": "Key sentences present the chapter concepts and vocabulary in the book language; exact workbook wording pending verification in MCEduHub."
+  "source_note": "Key sentences present the chapter concepts in the book language; exact workbook wording pending verification in MCEduHub."
 }
