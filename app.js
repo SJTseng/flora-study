@@ -290,13 +290,13 @@
 
     // Open-ended / multi-part / non-numeric reasoning -> Parent Co-Learning Scratchpad Mode
     if (
-      /which fruit has more|who has more|who is last|most.*fewest|sides and corners|what new shape|what shape comes next|write a fact family|from smallest to greatest|how many tens and how many ones/.test(lower)
+      /which fruit (?:has|is) more|who has more|who is last|most.*fewest|sides and corners|what (?:new )?shape|what shape comes next|write a fact family|write two addition|from (?:the )?smallest to (?:the )?greatest|how many tens and (?:how many )?ones/.test(lower)
     ) {
       return null;
     }
 
-    // 1. Arithmetic number pattern: "number pattern: 2, 4, 6, 8"
-    let m = lower.match(/number pattern:\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)/);
+    // 1. Arithmetic number pattern: "number pattern: 2, 4, 6, 8" or "pattern 2, 4, 6, 8"
+    let m = lower.match(/pattern:?\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)/);
     if (m) {
       const nums = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
       const step = nums[1] - nums[0];
@@ -315,20 +315,20 @@
     m = lower.match(/(\d+)\s+animals in a row.*?(\d+)(?:st|nd|rd|th).*?behind/);
     if (m) return Number(m[1]) - Number(m[2]);
 
-    // 5. Two-step walk out then walk in: "15 students ... 7 students walk out ... 4 students walk in"
-    m = lower.match(/(\d+)\s+students.*?(\d+)\s+students\s+walk out.*?(\d+)\s+students\s+walk in/);
+    // 5. Two-step walk/go out then walk/come in: "15 students ... 7 students go out ... 4 students come in"
+    m = lower.match(/(\d+)\s+students.*?(\d+)\s+students\s+(?:walk|go)\s+out.*?(\d+)\s+students\s+(?:walk|come)\s+in/);
     if (m) return Number(m[1]) - Number(m[2]) + Number(m[3]);
 
-    // 6. Three-way sum: "2 red apples, 3 green apples, and 4 yellow apples ... in all"
-    m = lower.match(/(\d+)\s+red\s+\w+,\s*(\d+)\s+green\s+\w+,\s*and\s*(\d+)\s+yellow\s+\w+/);
+    // 6. Three-way sum: "2 red apples, 3 green apples[,] and 4 yellow apples ... in all"
+    m = lower.match(/(\d+)\s+red\s+\w+,\s*(\d+)\s+green\s+\w+,?\s*and\s*(\d+)\s+yellow\s+\w+/);
     if (m) return Number(m[1]) + Number(m[2]) + Number(m[3]);
 
-    // 7. Missing addend: "has 6 candies. How many more ... make 10"
-    m = lower.match(/has\s+(\d+)\s+\w+.*?how many more.*?make\s+(\d+)/);
+    // 7. Missing addend: "has 6 candies. How many more ... make/has 10"
+    m = lower.match(/has\s+(\d+)\s+\w+.*?how many more.*?(?:make|has)\s+(\d+)/);
     if (m) return Number(m[2]) - Number(m[1]);
 
-    // 8. Missing subtrahend: "has 10 marbles. He gives some ... 6 marbles are left"
-    m = lower.match(/has\s+(\d+)\s+\w+.*?gives some.*?(\d+)\s+\w+\s+are left/);
+    // 8. Missing subtrahend: "has 10 marbles. After giving/gives some ... 6 marbles [are] left"
+    m = lower.match(/has\s+(\d+)\s+\w+.*?(?:gives|giving)\s+some.*?(\d+)\s+\w+\s+(?:are\s+)?left/);
     if (m) return Number(m[1]) - Number(m[2]);
 
     // 9. Give & Equal: "had 8 candies at first. After he gave 2 ... same number"
@@ -343,20 +343,20 @@
       return a + (a + diff);
     }
 
-    // 11. Compare difference: "6 apple icons and 4 banana icons. How many more"
-    m = lower.match(/(\d+)\s+\w+\s+icons.*?(\d+)\s+\w+\s+icons.*?how many more/);
+    // 11. Compare difference: "6 apple icons and 4 banana icons" or "6 pictures for apples and 4 pictures for bananas. How many more"
+    m = lower.match(/(\d+)\s+(?:pictures for \w+|\w+\s+icons).*?(\d+)\s+(?:pictures for \w+|\w+\s+icons).*?how many more/);
     if (m) return Math.abs(Number(m[1]) - Number(m[2]));
 
-    // 12. Picture graph sum: "7 cat icons and 9 dog icons ... altogether"
-    m = lower.match(/(\d+)\s+\w+\s+icons.*?(\d+)\s+\w+\s+icons.*?altogether/);
+    // 12. Picture graph sum: "7 cat icons and 9 dog icons" or "7 pictures for cats and 9 pictures for dogs ... altogether/in all"
+    m = lower.match(/(\d+)\s+(?:pictures for \w+|\w+\s+icons).*?(\d+)\s+(?:pictures for \w+|\w+\s+icons).*?(?:altogether|in all)/);
     if (m) return Number(m[1]) + Number(m[2]);
 
-    // 13. Simple addition: "4 ducks ... 3 more ducks ... altogether"
+    // 13. Simple addition: "4 ducks ... 3 more ducks ... altogether/in all"
     m = lower.match(/(\d+)\s+[a-z\s']+\.\s*[^.?]*?(\d+)\s+more\s+[\s\S]*?(?:altogether|in all)/);
     if (m) return Number(m[1]) + Number(m[2]);
 
-    // 14. Simple subtraction: "8 birds ... 3 birds fly away ... left" / "eats 6" / "takes away 4" / "blows away 4"
-    m = lower.match(/(\d+)\s+[a-z\s']+\.\s*[^.?]*?(?:(\d+)\s+[a-z\s]+?(?:fly away|falls off|hatch)|(?:eats|takes away|gives|sells|blows away)\s+(\d+))[\s\S]*?(?:left|not hatched)/);
+    // 14. Simple subtraction: "8 birds ... 3 birds fly away ... left" / "6 chocolates are eaten" / "eats 6" / "takes away 4" / "blows away 4"
+    m = lower.match(/(\d+)\s+[a-z\s']+\.\s*[^.?]*?(?:(\d+)\s+[a-z\s]+?(?:fly away|falls off|hatch|are eaten)|(?:eats|takes away|gives|sells|blows away)\s+(\d+))[\s\S]*?(?:left|not hatched)/);
     if (m) {
       const removed = Number(m[2] || m[3]);
       return Number(m[1]) - removed;
@@ -408,7 +408,7 @@
     const emoji = inferObjectEmoji(lower);
 
     // Number pattern
-    let m = lower.match(/number pattern:\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)/);
+    let m = lower.match(/pattern:?\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)/);
     if (m) {
       return {
         type: 'sequence',
@@ -465,7 +465,7 @@
     }
 
     // Three-way addition
-    m = lower.match(/(\d+)\s+red\s+\w+,\s*(\d+)\s+green\s+\w+,\s*and\s*(\d+)\s+yellow\s+\w+/);
+    m = lower.match(/(\d+)\s+red\s+\w+,\s*(\d+)\s+green\s+\w+,?\s*and\s*(\d+)\s+yellow\s+\w+/);
     if (m) {
       return {
         type: 'combine',
@@ -510,7 +510,7 @@
     }
 
     // Compare two groups (apples vs pears / apples vs bananas)
-    m = lower.match(/(\d+)\s+\w+(?:\s+icons)?\s+and\s+(\d+)\s+\w+(?:\s+icons)?.*?(?:which fruit has more|how many more)/);
+    m = lower.match(/(\d+)\s+(?:pictures for \w+|\w+(?:\s+icons)?)\s+and\s+(\d+)\s+(?:pictures for \w+|\w+(?:\s+icons)?).*?(?:which fruit (?:has|is) more|how many more)/);
     if (m) {
       const e1 = lower.includes('apple') ? '🍎' : emoji;
       const e2 = lower.includes('banana') ? '🍌' : lower.includes('pear') ? '🍐' : '⭐';
@@ -525,7 +525,7 @@
     }
 
     // Picture graph total (cats + dogs)
-    m = lower.match(/(\d+)\s+\w+\s+icons.*?(\d+)\s+\w+\s+icons.*?altogether/);
+    m = lower.match(/(\d+)\s+(?:pictures for \w+|\w+\s+icons).*?(\d+)\s+(?:pictures for \w+|\w+\s+icons).*?(?:altogether|in all)/);
     if (m) {
       return {
         type: 'combine',
@@ -551,7 +551,7 @@
     }
 
     // Simple subtraction
-    m = lower.match(/(\d+)\s+[a-z\s']+\.\s*[^.?]*?(?:(\d+)\s+[a-z\s]+?(?:fly away|falls off|hatch)|(?:eats|takes away|gives|sells|blows away)\s+(\d+))[\s\S]*?(?:left|not hatched)/);
+    m = lower.match(/(\d+)\s+[a-z\s']+\.\s*[^.?]*?(?:(\d+)\s+[a-z\s]+?(?:fly away|falls off|hatch|are eaten)|(?:eats|takes away|gives|sells|blows away)\s+(\d+))[\s\S]*?(?:left|not hatched)/);
     if (m) {
       return {
         type: 'take_away',
@@ -1057,7 +1057,11 @@
       <section class="hero-banner">
         <div class="hero-copy">
           <h2>Hi ${escapeHtml(state.data.meta.studentName || 'Flora')}! Ready for ${escapeHtml(state.data.meta.weekLabel)}? 🌸</h2>
-          <p>Listen &amp; spell with Phonics, then read English math stories, circle keywords, and draw pictures to solve!</p>
+          <p>${
+            mathLevels.length > 0
+              ? 'Listen &amp; spell with Phonics, then read English math stories, circle keywords, and draw pictures to solve!'
+              : 'Listen closely to each Phonics sound and spell the words to complete your English reading quest!'
+          }</p>
           ${
             state.data.meta.bookmark
               ? `<div class="bookmark-pill">📖 ${escapeHtml(state.data.meta.bookmark)}${state.data.meta.bookmarkDate ? ` · ${escapeHtml(state.data.meta.bookmarkDate)}` : ''}</div>`

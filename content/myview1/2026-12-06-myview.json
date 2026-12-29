@@ -29,52 +29,5 @@
       ],
       "story_prompt": "Use the word in a sentence about what you noticed in nature."
     }
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "There are 3 dolphins in the sea. 4 more dolphins swim over. How many dolphins are there altogether?",
-      "keywords": [
-        "3 dolphins",
-        "4 more dolphins",
-        "altogether"
-      ],
-      "hint_steps": [
-        "First, draw 3 circles for the dolphins.",
-        "Draw 4 more circles for the dolphins swimming over.",
-        "Count all the circles together!"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "Mother elephant has 9 apples. She gives 5 apples to the baby elephant. How many apples are left?",
-      "keywords": [
-        "9 apples",
-        "gives 5 apples",
-        "left"
-      ],
-      "hint_steps": [
-        "First, draw 9 circles for the apples.",
-        "Cross out 5 circles given to the baby elephant.",
-        "Count the circles that are left!"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "Flora is waiting in a queue to watch the eagles. There are 4 people in front of her and 3 people behind her. How many people are in the queue altogether?",
-      "keywords": [
-        "4 people in front of her",
-        "3 people behind her",
-        "altogether"
-      ],
-      "hint_steps": [
-        "Draw 1 circle in the middle for Flora.",
-        "Draw 4 circles on the left and 3 circles on the right.",
-        "Don't forget to count Flora too!"
-      ],
-      "allow_answer_reveal": false
-    }
   ]
 }

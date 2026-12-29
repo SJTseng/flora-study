@@ -47,44 +47,44 @@
   "math_logic": [
     {
       "id": "M01",
-      "question": "How many tens and how many ones make the number 15?",
+      "question": "How many tens and ones make 15?",
       "keywords": [
+        "15",
         "tens",
-        "ones",
-        "15"
+        "ones"
       ],
       "hint_steps": [
-        "Look at the first digit on the left of 15 — that is the tens place.",
-        "Look at the digit on the right of 15 — that is the ones place.",
-        "Say how many groups of 10 and how many extra ones make 15!"
+        "What is the tens digit in 15?",
+        "What is the ones digit?",
+        "The tens digit tells the number of tens, and the ones digit tells the number of ones."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "Order the numbers 12, 18, and 9 from smallest to greatest.",
+      "question": "Put 12, 18 and 9 in order from the smallest to the greatest.",
       "keywords": [
-        "12, 18, and 9",
+        "12, 18, 9",
         "smallest to greatest"
       ],
       "hint_steps": [
-        "First, find the smallest number (which one has no ten yet?).",
-        "Next, find the greatest number.",
-        "Place the remaining number in the middle!"
+        "Find the smallest number first.",
+        "Then find the greatest number.",
+        "The number left goes in the middle."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "Look at the number pattern: 5, 8, 11, 14. What number comes next?",
+      "question": "Look at the pattern 5, 8, 11, 14. What number comes next?",
       "keywords": [
         "5, 8, 11, 14",
         "comes next"
       ],
       "hint_steps": [
-        "Check how much the number increases each step.",
-        "How many more from 5 to 8? Does 8 to 11 jump by the same amount?",
-        "Add that same step to 14 to find the next number!"
+        "Look at how much it goes up each time.",
+        "How much more is 8 than 5?",
+        "Keep adding in the same way."
       ],
       "allow_answer_reveal": false
     }

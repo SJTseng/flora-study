@@ -32,47 +32,47 @@
   "math_logic": [
     {
       "id": "M01",
-      "question": "There are 4 ducks in the pond. 3 more ducks swim in. How many ducks are there altogether?",
+      "question": "There are 4 ducks in the pond. 3 more ducks swim over. How many ducks are there in all?",
       "keywords": [
         "4 ducks",
         "3 more ducks",
-        "altogether"
+        "in all"
       ],
       "hint_steps": [
-        "First, draw 4 circles for the ducks in the pond.",
-        "Next, draw 3 more circles for the ducks that swim in.",
-        "Count all the circles, or start at 4 and count on 3 steps!"
+        "Draw 4 circles first.",
+        "Draw 3 more circles.",
+        "Count them all. You can also count on from 4."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "Flora has 6 candies. How many more candies does Mom need to give her to make 10 candies?",
+      "question": "Flora has 6 candies. How many more candies does Mum need to give her so that she has 10 candies?",
       "keywords": [
         "6 candies",
-        "How many more",
-        "make 10"
+        "10 candies",
+        "how many more"
       ],
       "hint_steps": [
-        "Think about the number bond: 6 and what number make 10?",
-        "Start at 6 and count on with your fingers until you reach 10.",
-        "The number of fingers you counted is how many more she needs!"
+        "Think about which number makes 10 with 6.",
+        "Use your fingers to count from 6 to 10.",
+        "The number of fingers you counted is the answer."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "There are 2 red apples, 3 green apples, and 4 yellow apples on the table. How many apples are there in all?",
+      "question": "There are 2 red apples, 3 green apples and 4 yellow apples on the table. How many apples are there in all?",
       "keywords": [
-        "2 red apples",
-        "3 green apples",
-        "4 yellow apples",
+        "2 apples",
+        "3 apples",
+        "4 apples",
         "in all"
       ],
       "hint_steps": [
-        "First, add the first two groups of apples together.",
-        "Then add the third group to your total.",
-        "You can also draw all three groups and count them together!"
+        "Add the first two kinds together first.",
+        "Then add the third kind to your answer.",
+        "You can also draw them all and count."
       ],
       "allow_answer_reveal": false
     }

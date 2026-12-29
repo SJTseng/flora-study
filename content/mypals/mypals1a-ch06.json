@@ -37,47 +37,47 @@
   "math_logic": [
     {
       "id": "M01",
-      "question": "Flora has 8 stickers. She buys 5 more stickers. How many stickers does she have altogether?",
+      "question": "Flora has 8 stickers. She buys 5 more stickers. How many stickers does she have in all?",
       "keywords": [
         "8 stickers",
         "5 more stickers",
-        "altogether"
+        "in all"
       ],
       "hint_steps": [
-        "Think about making 10: how many more does 8 need to make 10?",
-        "Split 5 into two parts so one part helps 8 make 10.",
-        "Now add 10 and the leftover part together!"
+        "First think about how many more 8 needs to make 10.",
+        "Split 5 into two parts. Use one part to make 10 first.",
+        "Then add the other part to 10."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "There are 13 chocolates in a box. Flora eats 6 chocolates. How many chocolates are left?",
+      "question": "There are 13 chocolates in a box. 6 chocolates are eaten. How many chocolates are left?",
       "keywords": [
         "13 chocolates",
-        "eats 6 chocolates",
+        "6 chocolates eaten",
         "left"
       ],
       "hint_steps": [
-        "First, split 13 into 10 and 3.",
-        "Subtract 6 from 10 first.",
-        "Then add the remaining part back with 3!"
+        "Split 13 into 10 and 3 first.",
+        "Take 6 away from 10 first.",
+        "Then add what is left to 3."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "There are 15 students in a classroom. 7 students walk out, and then 4 students walk in. How many students are in the classroom now?",
+      "question": "There are 15 students in the classroom. 7 students go out, then 4 students come in. How many students are in the classroom now?",
       "keywords": [
         "15 students",
-        "7 students walk out",
-        "4 students walk in",
+        "7 students go out",
+        "4 students come in",
         "now"
       ],
       "hint_steps": [
-        "Step 1: Find out how many students are left after 7 walk out.",
-        "Step 2: Now add the 4 students who walk in.",
-        "Take it one step at a time!"
+        "Work out how many are left after the students go out first.",
+        "Then work out how many there are after the students come in.",
+        "Do it one step at a time."
       ],
       "allow_answer_reveal": false
     }

@@ -28,48 +28,48 @@
   "math_logic": [
     {
       "id": "M01",
-      "question": "In a picture graph, there are 6 apple icons and 4 banana icons. How many more apples than bananas are there?",
+      "question": "In a picture graph, there are 6 pictures for apples and 4 pictures for bananas. How many more apples than bananas are there?",
       "keywords": [
-        "6 apple icons",
-        "4 banana icons",
-        "How many more"
+        "6 apples",
+        "4 bananas",
+        "how many more"
       ],
       "hint_steps": [
-        "Match the apple icons and banana icons one to one.",
-        "How many apple icons are left without a partner?",
-        "Count those extra apple icons!"
+        "Match the apples and bananas one to one.",
+        "How many apples are left over after matching?",
+        "The ones left over show how many more."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "In class, 8 students like red, 5 students like blue, and 3 students like yellow. Which color is liked by the most students? Which is liked by the fewest?",
+      "question": "In a class, 8 children like red, 5 children like blue and 3 children like yellow. Which colour is liked by the most children? Which colour is liked by the fewest children?",
       "keywords": [
-        "8 students like red",
-        "5 students like blue",
-        "3 students like yellow",
+        "red 8 children",
+        "blue 5 children",
+        "yellow 3 children",
         "most",
         "fewest"
       ],
       "hint_steps": [
-        "First, compare the three numbers to find the greatest number.",
-        "Next, find the smallest number.",
-        "Match each number back to its color name!"
+        "Compare the three numbers to find the greatest first.",
+        "Then find the smallest number.",
+        "Match each colour to its number."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "In a picture graph, there are 7 cat icons and 9 dog icons. How many cats and dogs are there altogether?",
+      "question": "In a picture graph, there are 7 pictures for cats and 9 pictures for dogs. How many cats and dogs are there in all?",
       "keywords": [
-        "7 cat icons",
-        "9 dog icons",
-        "altogether"
+        "7 cats",
+        "9 dogs",
+        "in all"
       ],
       "hint_steps": [
-        "Each icon stands for 1 pet.",
-        "Add the number of cats and the number of dogs together.",
-        "Try making 10 first (9 needs just 1 more to make 10)!"
+        "One picture stands for one animal.",
+        "Add the two numbers together.",
+        "You can make 10 to help you add."
       ],
       "allow_answer_reveal": false
     }

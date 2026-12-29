@@ -36,45 +36,45 @@
   "math_logic": [
     {
       "id": "M01",
-      "question": "Flora is waiting in a queue to buy tickets. There are 3 people in front of her. What is Flora's position in the queue (which number place)?",
+      "question": "Flora is in a queue for tickets. There are 3 people in front of her. What position is Flora in the queue?",
       "keywords": [
-        "3 people in front of her",
-        "position"
+        "3 people in front",
+        "what position"
       ],
       "hint_steps": [
-        "First, draw 3 circles for the people in front of Flora.",
-        "Next, draw 1 circle for Flora right behind them.",
-        "Count from the 1st person to Flora to find her position!"
+        "Draw circles for the 3 people in front first.",
+        "Then draw a circle for Flora.",
+        "Count from the first person to Flora."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "In a race, Max runs in front of Ben, and Ben runs in front of Amy. Who is last?",
+      "question": "In a race, Sam is in front of Amy, and Amy is in front of May. Who is last in the race?",
       "keywords": [
-        "Max runs in front of Ben",
-        "Ben runs in front of Amy",
-        "Who is last"
+        "Sam in front of Amy",
+        "Amy in front of May",
+        "who is last"
       ],
       "hint_steps": [
-        "Draw the three runners in a line from front to back.",
-        "Who is at the very front?",
-        "Look at the back of the line — who is last?"
+        "Draw the three children in order.",
+        "Who is at the front?",
+        "Who is at the back?"
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "There are 8 animals in a row. The rabbit is 5th from the front. How many animals are behind the rabbit?",
+      "question": "There are 8 animals in a row. The rabbit is 5th. How many animals are behind the rabbit?",
       "keywords": [
         "8 animals",
-        "5th from the front",
-        "behind the rabbit"
+        "rabbit is 5th",
+        "behind"
       ],
       "hint_steps": [
-        "Draw 8 circles in a row and mark the 5th circle as the rabbit.",
-        "Count only the circles behind the rabbit.",
-        "Remember: do not count the rabbit itself!"
+        "Draw 8 circles and mark the 5th one as the rabbit.",
+        "Count the circles behind the rabbit.",
+        "Do not count the rabbit itself."
       ],
       "allow_answer_reveal": false
     }

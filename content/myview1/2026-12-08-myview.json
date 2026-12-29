@@ -39,52 +39,5 @@
       ],
       "story_prompt": "Read the word to start the poetry week."
     }
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "There are 5 fish on the boat. Flora catches 3 more fish. How many fish are on the boat altogether?",
-      "keywords": [
-        "5 fish",
-        "3 more fish",
-        "altogether"
-      ],
-      "hint_steps": [
-        "First, draw 5 circles for the fish on the boat.",
-        "Draw 3 more circles for the fish Flora catches.",
-        "Count all the circles together!"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "There are 8 brushes in a shop. The shop sells 2 brushes. How many brushes are left?",
-      "keywords": [
-        "8 brushes",
-        "sells 2 brushes",
-        "left"
-      ],
-      "hint_steps": [
-        "First, draw 8 circles for the brushes.",
-        "Cross out 2 circles that were sold.",
-        "Count the circles that are left!"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "There are 4 red apples on the table. There are 3 more green apples than red apples. How many apples are on the table altogether?",
-      "keywords": [
-        "4 red apples",
-        "3 more green apples than red apples",
-        "altogether"
-      ],
-      "hint_steps": [
-        "First, draw 4 circles for the red apples.",
-        "For green apples, draw the same number as red, then draw 3 more.",
-        "Add both groups of apples together!"
-      ],
-      "allow_answer_reveal": false
-    }
   ]
 }

@@ -70,52 +70,5 @@
       ],
       "story_prompt": "Use the word to talk about what you notice in nature."
     }
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "There are 4 frogs in a pond. 3 more frogs hop in. How many frogs are there altogether?",
-      "keywords": [
-        "4 frogs",
-        "3 more frogs",
-        "altogether"
-      ],
-      "hint_steps": [
-        "First, draw 4 circles for the frogs already in the pond.",
-        "Next, draw 3 more circles for the frogs that hop in.",
-        "Count all the circles from start to finish!"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "Flora is waiting in a queue to see the frogs. There are 2 people in front of her and 5 people behind her. How many people are in the queue altogether?",
-      "keywords": [
-        "2 people in front of her",
-        "5 people behind her",
-        "altogether"
-      ],
-      "hint_steps": [
-        "Draw 1 circle in the middle for Flora.",
-        "Draw 2 circles on the left and 5 circles on the right.",
-        "Remember to count Flora too!"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "There are 9 stones in a box. Flora takes away 4 stones. How many stones are left?",
-      "keywords": [
-        "9 stones",
-        "takes away 4 stones",
-        "left"
-      ],
-      "hint_steps": [
-        "First, draw 9 circles for all the stones.",
-        "Cross out 4 circles that are taken away.",
-        "Count the circles that are not crossed out!"
-      ],
-      "allow_answer_reveal": false
-    }
   ]
 }

@@ -44,52 +44,5 @@
       ],
       "story_prompt": "Read the animal name and tell how the baby animal grows."
     }
-  ],
-  "math_logic": [
-    {
-      "id": "M01",
-      "question": "There are 4 baby birds in a nest. 2 more birds fly back. How many birds are in the nest altogether?",
-      "keywords": [
-        "4 baby birds",
-        "2 more birds",
-        "altogether"
-      ],
-      "hint_steps": [
-        "First, draw 4 circles for the birds in the nest.",
-        "Draw 2 more circles for the birds flying back.",
-        "Count all the circles together!"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M02",
-      "question": "There are 10 eggs on the table. 6 baby ducks hatch out. How many eggs have not hatched yet?",
-      "keywords": [
-        "10 eggs",
-        "6 baby ducks hatch",
-        "not hatched yet"
-      ],
-      "hint_steps": [
-        "First, draw 10 circles for all the eggs.",
-        "Cross out 6 circles for the eggs that hatched.",
-        "Count the circles that are left!"
-      ],
-      "allow_answer_reveal": false
-    },
-    {
-      "id": "M03",
-      "question": "Max had 7 animal stickers at first. After he gave 2 stickers to his sister, they had the same number of stickers. How many stickers did his sister have at first?",
-      "keywords": [
-        "7 animal stickers",
-        "gave 2 stickers",
-        "same number"
-      ],
-      "hint_steps": [
-        "First, find how many stickers Max has left after giving away 2.",
-        "Now his sister has the exact same number as Max has left.",
-        "Take back the 2 stickers she just got to find how many she had at first!"
-      ],
-      "allow_answer_reveal": false
-    }
   ]
 }

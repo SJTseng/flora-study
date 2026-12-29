@@ -43,7 +43,7 @@
   "math_logic": [
     {
       "id": "M01",
-      "question": "How many sides and corners does a triangle have? What about a square?",
+      "question": "How many sides and corners does a triangle have? How about a square?",
       "keywords": [
         "triangle",
         "sides",
@@ -51,38 +51,38 @@
         "square"
       ],
       "hint_steps": [
-        "Draw a triangle on the board and trace each straight side as you count.",
-        "Next, put a dot on each pointy corner of the triangle and count them.",
-        "Do the same for a square!"
+        "Use your finger to go around the triangle and count its sides.",
+        "Then count its pointy corners.",
+        "Count the square in the same way."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "Look at the shape pattern: circle, triangle, circle, triangle, circle. What shape comes next?",
+      "question": "Look at the pattern: circle, triangle, circle, triangle, circle. What shape comes next?",
       "keywords": [
         "circle, triangle",
         "comes next"
       ],
       "hint_steps": [
-        "Say the pattern out loud to hear the repeating group.",
-        "What shape always comes right after a circle?",
-        "Follow the pattern to draw or name the next shape!"
+        "Look at how the pattern repeats.",
+        "What comes after a circle?",
+        "Keep going in the same pattern."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "Put two identical triangles together along their longest side. What new shape can you make?",
+      "question": "What shape can you make by putting two identical triangles together?",
       "keywords": [
-        "two identical triangles",
-        "Put",
-        "new shape"
+        "two triangles",
+        "put together",
+        "what shape"
       ],
       "hint_steps": [
-        "Draw two matching triangles touching along their longest edge on the scratchpad.",
-        "Count how many outside sides the new big shape has.",
-        "What 4-sided shape do you see?"
+        "Imagine putting the longest sides of the two triangles together.",
+        "How many sides does the new shape have?",
+        "What do we call a shape with four equal sides?"
       ],
       "allow_answer_reveal": false
     }

@@ -36,46 +36,46 @@
   "math_logic": [
     {
       "id": "M01",
-      "question": "There are 8 birds in a tree. 3 birds fly away. How many birds are left?",
+      "question": "There are 8 birds in the tree. 3 birds fly away. How many birds are left?",
       "keywords": [
         "8 birds",
         "3 birds fly away",
         "left"
       ],
       "hint_steps": [
-        "First, draw 8 circles for all the birds.",
-        "Cross out 3 circles for the birds that fly away.",
-        "Count the circles that are left, or count back 3 from 8!"
+        "Draw 8 circles first.",
+        "Cross out the 3 birds that flew away.",
+        "Count the ones left. You can also count back from 8."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "Max has 10 marbles. He gives some to his friend, and 6 marbles are left. How many marbles did he give away?",
+      "question": "Sam has 10 marbles. After giving some to his friend, he has 6 marbles left. How many marbles did he give his friend?",
       "keywords": [
         "10 marbles",
-        "6 marbles are left",
-        "give away"
+        "6 marbles left",
+        "how many did he give"
       ],
       "hint_steps": [
-        "Think of a number bond: 10 can be split into 6 and what other part?",
-        "Count on from 6 to 10 — how many steps did you count?",
-        "That number of steps is how many marbles he gave away!"
+        "Think about how 10 can be split into 6 and another number.",
+        "Count from 6 to 10. How many steps is that?",
+        "That number of steps is how many he gave away."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "Use the three numbers 3, 5, and 8 to write a fact family: two addition sentences and two subtraction sentences.",
+      "question": "Use the numbers 3, 5 and 8 to write two addition sentences and two subtraction sentences.",
       "keywords": [
-        "3, 5, and 8",
-        "two addition",
-        "two subtraction"
+        "3, 5, 8",
+        "two addition sentences",
+        "two subtraction sentences"
       ],
       "hint_steps": [
-        "First, find which two smaller numbers add together to make the biggest number.",
-        "Swap the two smaller numbers to write two addition sentences.",
-        "For subtraction, always start with the biggest number and take away one smaller part!"
+        "First think about which two small numbers make the big number.",
+        "In addition you can swap the numbers around to make two sentences.",
+        "In subtraction, start with the big number and take away one small number."
       ],
       "allow_answer_reveal": false
     }

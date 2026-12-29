@@ -51,45 +51,46 @@
   "math_logic": [
     {
       "id": "M01",
-      "question": "There are 7 apples and 5 pears on the table. Which fruit has more? How many more?",
+      "question": "There are 7 apples and 5 pears on the table. Which fruit is more? How many more?",
       "keywords": [
         "7 apples",
         "5 pears",
-        "Which fruit has more",
-        "How many more"
+        "more",
+        "how many more"
       ],
       "hint_steps": [
         "Match the apples and pears one to one.",
-        "After matching, which fruit still has some left over?",
-        "Count the extra ones to find out how many more!"
+        "After matching, which fruit is left over?",
+        "The ones left over show how many more."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M02",
-      "question": "Look at the number pattern: 2, 4, 6, 8. What number comes next?",
+      "question": "Look at the pattern 2, 4, 6, 8. What number comes next?",
       "keywords": [
         "2, 4, 6, 8",
         "comes next"
       ],
       "hint_steps": [
-        "Look closely at how much the number grows each time.",
-        "How many more from 2 to 4? How many more from 4 to 6?",
-        "Use the same pattern to jump to the next number!"
+        "Look at how much it goes up each time.",
+        "How much more is 4 than 2? How about 6 than 4?",
+        "Keep adding in the same way."
       ],
       "allow_answer_reveal": false
     },
     {
       "id": "M03",
-      "question": "Flora has 9 stickers and Max has 9 stickers. Who has more stickers?",
+      "question": "Flora has 9 stickers. Sam has 9 stickers. Who has more stickers?",
       "keywords": [
-        "9 stickers",
-        "Who has more"
+        "Flora 9 stickers",
+        "Sam 9 stickers",
+        "more"
       ],
       "hint_steps": [
-        "Match Flora's stickers and Max's stickers one to one.",
-        "Is there anyone with extra stickers left over?",
-        "If neither set has extra stickers, what word describes the two sets?"
+        "Match their stickers one to one.",
+        "Is anyone left over after matching?",
+        "What does it mean when no one is left over?"
       ],
       "allow_answer_reveal": false
     }
