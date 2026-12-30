@@ -73,6 +73,36 @@
       "shortLabel": "Ch.8 Shapes"
     },
     {
+      "id": "math-olympiad-grade1",
+      "path": "./content/math-olympiad/math-olympiad-grade1.json",
+      "folder": "math-olympiad",
+      "series": "Math Olympiad",
+      "grade": 1,
+      "chapter": 1,
+      "label": "Grade 1 · 小學1年級數學奧林匹克 (40題)",
+      "shortLabel": "Grade 1 · 一年級奧數"
+    },
+    {
+      "id": "math-olympiad-grade2",
+      "path": "./content/math-olympiad/math-olympiad-grade2.json",
+      "folder": "math-olympiad",
+      "series": "Math Olympiad",
+      "grade": 2,
+      "chapter": 2,
+      "label": "Grade 2 · 小學2年級數學奧林匹克 (40題)",
+      "shortLabel": "Grade 2 · 二年級奧數"
+    },
+    {
+      "id": "math-olympiad-grade3",
+      "path": "./content/math-olympiad/math-olympiad-grade3.json",
+      "folder": "math-olympiad",
+      "series": "Math Olympiad",
+      "grade": 3,
+      "chapter": 3,
+      "label": "Grade 3 · 小學3年級數學奧林匹克 (40題)",
+      "shortLabel": "Grade 3 · 三年級奧數"
+    },
+    {
       "id": "2026-12-15-myview",
       "path": "./content/myview1/2026-12-15-myview.json",
       "folder": "myview1",

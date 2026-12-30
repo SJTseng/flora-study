@@ -281,9 +281,64 @@
   }
 
   // ---------- Math Logic Auto-Solver & Visual Diagram Engine (English-First + Never Leaks Answer) ----------
+  function parseStructuredMathAnswer(rawAnswer) {
+    if (rawAnswer === undefined || rawAnswer === null || rawAnswer === '') return null;
+    if (typeof rawAnswer === 'number' && Number.isFinite(rawAnswer)) {
+      return { value: rawAnswer, prefix: '', unit: '' };
+    }
+    const str = String(rawAnswer).trim();
+    if (/^\d+$/.test(str)) {
+      return { value: Number(str), prefix: '', unit: '' };
+    }
+    // Single numeric answer with optional simple prefix (第 / 答對) and short unit (1-3 CJK chars)
+    const m = str.match(/^(?:(第|答對)\s*)?(\d+)\s*([\u4e00-\u9fff]{1,3})$/);
+    if (m) {
+      return {
+        value: Number(m[2]),
+        prefix: m[1] || '',
+        unit: m[3] || '',
+      };
+    }
+    return null;
+  }
+
+  function extractChineseKeywords(prompt, existingKeywords = []) {
+    const base = Array.isArray(existingKeywords)
+      ? existingKeywords.map((k) => String(k || '').trim()).filter(Boolean)
+      : [];
+    const text = String(prompt || '');
+    if (!/[\u4e00-\u9fff]/.test(text)) return base;
+
+    const hasInTextKeyword = base.some((k) => text.includes(k));
+    if (hasInTextKeyword && base.length >= 2) return base;
+
+    const extras = [];
+    const numUnitRe = /\d+\s*(?:人|隻|個|條|顆|張|根|種|元|歲|塊|次|棵|段|階|公尺|公分|公斤|盆|級|分鐘|筆|秒|分|天|年|倍|樓|層|箱|袋|組|名|下|題|輛|位|本|平方公分)/g;
+    let match;
+    while ((match = numUnitRe.exec(text)) !== null && extras.length < 4) {
+      const val = match[0].trim();
+      if (!extras.includes(val)) extras.push(val);
+    }
+
+    const cluePhrases = [
+      '兩端都種', '每隔', '共有', '一共有', '相距', '一樣多', '相差', '還剩',
+      '最多', '最少', '平均', '每邊', '周長', '面積', '從前面數', '從後面數',
+      '第幾天', '找規律', '巧算', '共用',
+    ];
+    for (const phrase of cluePhrases) {
+      if (extras.length >= 5) break;
+      if (text.includes(phrase) && !extras.includes(phrase)) {
+        extras.push(phrase);
+      }
+    }
+
+    return [...new Set([...base, ...extras])];
+  }
+
   function inferMathAnswer(item) {
     if (item.answer !== undefined && item.answer !== null && item.answer !== '') {
-      return Number(item.answer);
+      const parsed = parseStructuredMathAnswer(item.answer);
+      return parsed ? parsed.value : null;
     }
     const raw = String(item.question || item.prompt || '').trim();
     const lower = raw.toLowerCase();
@@ -571,15 +626,20 @@
 
   // ---------- Normalize JSON Schema ----------
   function normalizeWeeklyData(raw, packMeta = {}) {
-    const packId = packMeta.id || raw.bookmark_date || (raw.chapter ? `ch${raw.chapter}` : raw.week) || 'default';
+    const packId = packMeta.id || raw.bookmark_date || (raw.grade !== undefined ? `grade${raw.grade}` : raw.chapter ? `ch${raw.chapter}` : raw.week) || 'default';
     const studentName = raw.student || raw.meta?.studentName || 'Flora';
-    const isChapterPack = raw.chapter !== undefined && raw.chapter !== null;
-    const weekLabel = isChapterPack
-      ? `Chapter ${raw.chapter}: ${raw.chapter_title || ''}`
-      : (raw.week ? `Week ${raw.week}` : (raw.meta?.weekLabel || 'Weekly Quest'));
-    const bookmark = isChapterPack
-      ? `${raw.subject || 'My Pals 1A'} · ${raw.page_range || ''}`.replace(/\s*·\s*$/, '')
-      : (raw.bookmark || '');
+    const isOlympiadPack = packMeta.folder === 'math-olympiad' || (raw.grade !== undefined && raw.grade !== null);
+    const isChapterPack = !isOlympiadPack && raw.chapter !== undefined && raw.chapter !== null;
+    const weekLabel = isOlympiadPack
+      ? `Grade ${raw.grade} · ${raw.chapter_title || raw.subject || '奧數練習'}`
+      : isChapterPack
+        ? `Chapter ${raw.chapter}: ${raw.chapter_title || ''}`
+        : (raw.week ? `Week ${raw.week}` : (raw.meta?.weekLabel || 'Weekly Quest'));
+    const bookmark = isOlympiadPack
+      ? `${raw.subject || '數學奧林匹克'} · ${(raw.math_logic || []).length} 題`
+      : isChapterPack
+        ? `${raw.subject || 'My Pals 1A'} · ${raw.page_range || ''}`.replace(/\s*·\s*$/, '')
+        : (raw.bookmark || '');
     const bookmarkDate = raw.bookmark_date || packMeta.date || '';
     const sections = Array.isArray(raw.sections) ? raw.sections : [];
     const levels = [];
@@ -677,19 +737,40 @@
         const qText = item.question || item.prompt || '';
         const shortId = item.id || `M0${idx + 1}`;
         const qId = packId === '2026-W52' ? shortId : `${packId}-${shortId}`;
-        const inferredAns = inferMathAnswer(item);
+        const parsedAnswer = parseStructuredMathAnswer(item.answer);
+        const inferredAns = item.answer !== undefined && item.answer !== null && item.answer !== ''
+          ? (parsedAnswer ? parsedAnswer.value : null)
+          : inferMathAnswer(item);
+        const rawAnswerDisplay = item.answer !== undefined && item.answer !== null && String(item.answer).trim() !== ''
+          ? String(item.answer).trim()
+          : '';
+        const rawExplanation = item.explanation !== undefined && item.explanation !== null && String(item.explanation).trim() !== ''
+          ? String(item.explanation).trim()
+          : '';
+        const topicType = item.type ? String(item.type).trim() : '';
+        const enrichedKeywords = extractChineseKeywords(qText, item.keywords);
+
         return {
           id: qId,
           shortId,
           inputType: inferredAns !== null ? 'number' : 'colearn_open',
           prompt: qText,
           answer: inferredAns,
-          unit: item.unit || inferMathUnit(qText),
-          keywords: Array.isArray(item.keywords) ? item.keywords : [],
+          answerPrefix: parsedAnswer ? parsedAnswer.prefix : '',
+          answerDisplay: rawAnswerDisplay, // Never displayed before solved!
+          explanation: rawExplanation, // Never displayed before solved!
+          topicType,
+          isOlympiad: isOlympiadPack,
+          unit: item.unit || (parsedAnswer ? parsedAnswer.unit : '') || inferMathUnit(qText),
+          keywords: enrichedKeywords,
           stepsHint: Array.isArray(item.hint_steps) ? item.hint_steps : (item.stepsHint || []),
-          visualHint: inferVisualHint(item),
+          visualHint: inferVisualHint({ ...item, keywords: enrichedKeywords }),
           allowAnswerReveal: false, // Strictly enforced false
-          parentPrompt: item.parentPrompt || 'Read the English question together, circle keywords, and draw a picture on the board — guide Flora to think it through without giving away the answer!',
+          parentPrompt: item.parentPrompt || (
+            isOlympiadPack
+              ? '陪孩子一起讀懂題意、圈出數字與關鍵條件，在畫板上畫圖、列表或倒推思考，引導孩子自己找出方法，不直接給答案！'
+              : 'Read the English question together, circle keywords, and draw a picture on the board — guide Flora to think it through without giving away the answer!'
+          ),
           _packId: packId,
           _packLabel: packMeta.label || weekLabel,
           _levelId: mathLevelId,
@@ -700,19 +781,23 @@
       const mathRangeLabel = mathQuestions.length > 5
         ? `${mathQuestions[0].shortId}–${mathQuestions[mathQuestions.length - 1].shortId}`
         : mathQuestions.map((q) => q.shortId).join(' · ');
-      const mathTitle = isChapterPack
-        ? `Ch.${raw.chapter} Math Logic Quest (${mathRangeLabel})`
-        : `Math Logic Quest (${mathRangeLabel})`;
+      const mathTitle = isOlympiadPack
+        ? `Grade ${raw.grade} · ${raw.chapter_title || '奧數練習'} (${mathRangeLabel})`
+        : isChapterPack
+          ? `Ch.${raw.chapter} Math Logic Quest (${mathRangeLabel})`
+          : `Math Logic Quest (${mathRangeLabel})`;
 
       levels.push({
         id: mathLevelId,
         mode: 'math',
         title: mathTitle,
-        subtitle: isChapterPack
-          ? `${raw.chapter_title || ''} · Circle keywords, draw a picture & discuss together!`
-          : 'Circle keywords, draw a picture & discuss together with Mom or Dad!',
-        icon: '🧩',
-        accent: '#34d399',
+        subtitle: isOlympiadPack
+          ? `${raw.subject || '數學奧林匹克'} · 逐題練習，善用提示與畫板思考！`
+          : isChapterPack
+            ? `${raw.chapter_title || ''} · Circle keywords, draw a picture & discuss together!`
+            : 'Circle keywords, draw a picture & discuss together with Mom or Dad!',
+        icon: isOlympiadPack ? '🏆' : '🧩',
+        accent: isOlympiadPack ? '#f59e0b' : '#34d399',
         questions: mathQuestions,
       });
     }
@@ -741,6 +826,8 @@
         bookmarkDate,
         sections,
         isChapterPack,
+        isOlympiadPack,
+        grade: raw.grade ?? null,
       },
       reading,
       keySentences,
@@ -937,6 +1024,32 @@
     }
   }
 
+  function speakText(text, rate = 0.88) {
+    if (!text) return;
+    if (!/[\u4e00-\u9fff]/.test(String(text))) {
+      speakEnglish(text, rate);
+      return;
+    }
+    stopSpeech();
+    if ('speechSynthesis' in window) {
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-TW';
+        utter.rate = rate;
+        utter.pitch = 1.02;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice =
+          voices.find((v) => /^zh[-_]TW/i.test(v.lang)) ||
+          voices.find((v) => /^zh[-_]Hant/i.test(v.lang)) ||
+          voices.find((v) => /^zh/i.test(v.lang));
+        if (zhVoice) utter.voice = zhVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        // ignore
+      }
+    }
+  }
+
   function speakSentenceSequence(sentences, rowEls = [], rate = 0.86) {
     if (!Array.isArray(sentences) || sentences.length === 0) return;
     stopSpeech();
@@ -1055,7 +1168,15 @@
   function getSeriesList() {
     const order = [];
     state.packs.forEach((p) => {
-      const s = p.series || (p.folder === 'mypals' ? 'My Pals 1A' : p.folder === 'myview1' ? 'MyView 1' : 'Weekly');
+      const s = p.series || (
+        p.folder === 'mypals'
+          ? 'My Pals 1A'
+          : p.folder === 'math-olympiad'
+            ? 'Math Olympiad'
+            : p.folder === 'myview1'
+              ? 'MyView 1'
+              : 'Weekly'
+      );
       if (!order.includes(s)) order.push(s);
     });
     return order;
@@ -1089,14 +1210,19 @@
       try {
         const parsed = JSON.parse(String(reader.result || '{}'));
         const id = file.name.replace(/\.json$/i, '') || `custom-${Date.now()}`;
-        const series = parsed.chapter ? 'My Pals 1A' : 'Imported';
-        const shortLabel = parsed.chapter ? `Ch.${parsed.chapter} ${parsed.chapter_title || ''}` : (parsed.bookmark_date || id);
-        const label = parsed.chapter
-          ? `Ch.${parsed.chapter} ${parsed.chapter_title || ''} (${parsed.page_range || ''})`
-          : `${parsed.bookmark_date || parsed.week || id} · ${parsed.bookmark || file.name}`;
-        const normalized = normalizeWeeklyData(parsed, { id, series, label, shortLabel, date: parsed.bookmark_date || '' });
+        const isOlympiad = parsed.grade !== undefined && parsed.grade !== null;
+        const series = isOlympiad ? 'Math Olympiad' : parsed.chapter ? 'My Pals 1A' : 'Imported';
+        const shortLabel = isOlympiad
+          ? `Grade ${parsed.grade} · ${parsed.chapter_title || '奧數練習'}`
+          : parsed.chapter ? `Ch.${parsed.chapter} ${parsed.chapter_title || ''}` : (parsed.bookmark_date || id);
+        const label = isOlympiad
+          ? `Grade ${parsed.grade} · ${parsed.subject || parsed.chapter_title || file.name}`
+          : parsed.chapter
+            ? `Ch.${parsed.chapter} ${parsed.chapter_title || ''} (${parsed.page_range || ''})`
+            : `${parsed.bookmark_date || parsed.week || id} · ${parsed.bookmark || file.name}`;
+        const normalized = normalizeWeeklyData(parsed, { id, folder: isOlympiad ? 'math-olympiad' : 'imported', series, label, shortLabel, date: parsed.bookmark_date || '' });
         const existingIdx = state.packs.findIndex((p) => p.id === id);
-        const packEntry = { id, path: 'local', folder: 'imported', series, label, shortLabel, date: parsed.bookmark_date || '', normalized };
+        const packEntry = { id, path: 'local', folder: isOlympiad ? 'math-olympiad' : 'imported', series, label, shortLabel, date: parsed.bookmark_date || '', normalized };
         if (existingIdx >= 0) state.packs[existingIdx] = packEntry;
         else state.packs.unshift(packEntry);
 
@@ -1134,13 +1260,15 @@
         <div class="hero-copy">
           <h2>Hi ${escapeHtml(state.data.meta.studentName || 'Flora')}! Ready for ${escapeHtml(state.data.meta.weekLabel)}? 🌸</h2>
           <p>${
-            mathLevels.length > 0 && enLevels.length > 0
-              ? 'Read the key math sentences, practice Phonics vocabulary, then read English math stories, circle keywords, and draw pictures to solve!'
-              : mathLevels.length > 0
-                ? 'Read the key math sentences, then solve English math stories by circling keywords and drawing pictures!'
-                : readingData
-                  ? 'Read the story sentences aloud, explore the weekly question, then listen closely to each Phonics sound and spell the words!'
-                  : 'Listen closely to each Phonics sound and spell the words to complete your English reading quest!'
+            state.data.meta.isOlympiadPack
+              ? 'Choose a grade (Grade 1–3) and solve Math Olympiad challenges one by one! Use step-by-step hints and the drawing scratchpad — no direct answer reveals!'
+              : mathLevels.length > 0 && enLevels.length > 0
+                ? 'Read the key math sentences, practice Phonics vocabulary, then read English math stories, circle keywords, and draw pictures to solve!'
+                : mathLevels.length > 0
+                  ? 'Read the key math sentences, then solve English math stories by circling keywords and drawing pictures!'
+                  : readingData
+                    ? 'Read the story sentences aloud, explore the weekly question, then listen closely to each Phonics sound and spell the words!'
+                    : 'Listen closely to each Phonics sound and spell the words to complete your English reading quest!'
           }</p>
           ${
             state.data.meta.bookmark
@@ -1167,7 +1295,7 @@
               : ''
           }
         </div>
-        <div style="font-size: 64px; line-height: 1;" aria-hidden="true">${state.data.meta.isChapterPack ? '🧮✨' : '🌈🦋'}</div>
+        <div style="font-size: 64px; line-height: 1;" aria-hidden="true">${state.data.meta.isOlympiadPack ? '🏆🧮' : state.data.meta.isChapterPack ? '🧮✨' : '🌈🦋'}</div>
       </section>
 
       ${
@@ -1191,7 +1319,7 @@
                       const p = state.packs.find((pk) => pk.id === e.packId);
                       return p && (p.series || 'Weekly') === series;
                     }).length;
-                    const icon = series === 'My Pals 1A' ? '🧮' : series === 'MyView 1' ? '📖' : '🌟';
+                    const icon = series === 'My Pals 1A' ? '🧮' : series === 'Math Olympiad' ? '🏆' : series === 'MyView 1' ? '📖' : '🌟';
                     const active = series === state.activeSeries;
                     return `
                       <button
@@ -1266,7 +1394,7 @@
       }
 
       ${
-        mathLevels.length > 0 && state.data.meta.isChapterPack
+        mathLevels.length > 0 && (state.data.meta.isChapterPack || state.data.meta.isOlympiadPack)
           ? renderMathSectionHtml(mathLevels, allMathQuestions, unresolved)
           : ''
       }
@@ -1292,7 +1420,7 @@
       }
 
       ${
-        mathLevels.length > 0 && !state.data.meta.isChapterPack
+        mathLevels.length > 0 && !state.data.meta.isChapterPack && !state.data.meta.isOlympiadPack
           ? renderMathSectionHtml(mathLevels, allMathQuestions, unresolved)
           : ''
       }
@@ -1502,10 +1630,12 @@
   }
 
   function renderMathSectionHtml(mathLevels, allMathQuestions, unresolved) {
+    const isOlympiad = Boolean(state.data?.meta?.isOlympiadPack);
+    const isCompact = allMathQuestions.length > 12;
     return `
       <div class="section-heading">
-        <h3>🧩 Math Logic Garden</h3>
-        <span class="section-tag">Circle Keywords · Draw a Picture · Parent Co-Learning</span>
+        <h3>${isOlympiad ? '🏆 Math Olympiad Practice (數學奧林匹克)' : '🧩 Math Logic Garden'}</h3>
+        <span class="section-tag">${isOlympiad ? 'Select Grade · Step-by-Step Hints · No Direct Answer' : 'Circle Keywords · Draw a Picture · Parent Co-Learning'}</span>
       </div>
       <div class="level-grid" id="math-level-grid">
         ${mathLevels.map((lvl) => renderLevelCardHtml(lvl)).join('')}
@@ -1513,14 +1643,15 @@
       ${
         allMathQuestions.length > 0
           ? `
-            <div class="math-quick-strip" aria-label="Quick select math logic question">
+            <div class="math-quick-strip ${isCompact ? 'compact' : ''}" aria-label="Quick select math logic question">
               ${allMathQuestions
                 .map((q) => {
                   const hasErr = unresolved.some((e) => e.questionId === q.id);
+                  const chipTitle = q.topicType ? `${q.shortId || q.id} · ${q.topicType}` : (q.shortId || q.id);
                   return `
-                    <button class="math-chip-btn" type="button" data-math-qid="${escapeHtml(q.id)}">
-                      <span>${hasErr ? '🎯' : '🧩'}</span>
-                      <span>Jump to ${escapeHtml(q.shortId || q.id)}</span>
+                    <button class="math-chip-btn ${isCompact ? 'compact' : ''}" type="button" data-math-qid="${escapeHtml(q.id)}" title="${escapeHtml(chipTitle)}">
+                      <span>${hasErr ? '🎯' : isOlympiad ? '🏆' : '🧩'}</span>
+                      <span>${isCompact ? escapeHtml(q.shortId || q.id) : `Jump to ${escapeHtml(q.shortId || q.id)}`}</span>
                     </button>
                   `;
                 })
@@ -2043,9 +2174,10 @@
       <section id="math-stage" class="stage-card">
         <div class="stage-header">
           <div class="stage-title-group">
-            <span class="stage-badge ${session.isReview ? 'review-tag' : 'math-tag'}">
-              ${session.isReview ? `🎯 Priority Review · ${escapeHtml(q.id)}` : `🧩 Math Logic · ${escapeHtml(displayTag)}`}
+            <span class="stage-badge ${session.isReview ? 'review-tag' : q.isOlympiad ? 'olympiad-tag' : 'math-tag'}">
+              ${session.isReview ? `🎯 Priority Review · ${escapeHtml(q.id)}` : q.isOlympiad ? `🏆 Math Olympiad · ${escapeHtml(displayTag)}` : `🧩 Math Logic · ${escapeHtml(displayTag)}`}
             </span>
+            ${q.topicType ? `<span class="stage-badge topic-tag">🏷️ ${escapeHtml(q.topicType)}</span>` : ''}
           </div>
           <div class="progress-wrap">
             <div class="progress-track">
@@ -2075,7 +2207,11 @@
               <div class="colearn-open-card">
                 <h3 class="feedback-title">👨‍👩‍👧 Draw &amp; Discuss Together (No Direct Answer)</h3>
                 <p class="feedback-text">
-                  Use the scratchpad below to draw shapes, number bonds, or sentences, explain your thinking in English, and check with Mom or Dad!
+                  ${
+                    q.isOlympiad
+                      ? '這題需要先畫圖、列表或推理！請在下方畫板寫下想法，跟爸爸媽媽一起討論解法，完成後再點「Parent Check: Great Job!」。'
+                      : 'Use the scratchpad below to draw shapes, number bonds, or sentences, explain your thinking in English, and check with Mom or Dad!'
+                  }
                 </p>
               </div>
             `
@@ -2111,6 +2247,10 @@
                     <span aria-hidden="true">✏️</span>
                     <span>${qs.showScratchpad ? 'Hide Scratchpad' : 'Open Scratchpad'}</span>
                   </button>
+                  <button id="btn-math-hint" class="touch-btn btn-amber" type="button">
+                    <span aria-hidden="true">💡</span>
+                    <span>Hint</span>
+                  </button>
                   <button id="btn-math-check" class="touch-btn btn-mint" type="button" ${!canSubmit ? 'disabled' : ''}>
                     <span aria-hidden="true">✅</span>
                     <span>Check Answer</span>
@@ -2126,7 +2266,23 @@
             ? `
               <div class="feedback-box success" role="status">
                 <h3 class="feedback-title">🌟 Awesome Thinking, ${escapeHtml(state.data.meta.studentName)}!</h3>
-                <p class="feedback-text">You solved ${escapeHtml(displayTag)} all by yourself and earned 1 shiny star! Tell Mom or Dad how you figured it out in English!</p>
+                <p class="feedback-text">
+                  ${
+                    q.isOlympiad
+                      ? `太棒了！你完成了 ${escapeHtml(displayTag)}，獲得 1 顆閃亮星星！`
+                      : `You solved ${escapeHtml(displayTag)} all by yourself and earned 1 shiny star! Tell Mom or Dad how you figured it out in English!`
+                  }
+                </p>
+                ${
+                  q.explanation || (q.isOlympiad && q.answerDisplay)
+                    ? `
+                      <div class="explanation-recap">
+                        ${q.answerDisplay ? `<p class="explanation-answer"><strong>✅ 參考答案：</strong>${escapeHtml(q.answerDisplay)}</p>` : ''}
+                        ${q.explanation ? `<p class="explanation-detail"><strong>💡 解題思路：</strong>${escapeHtml(q.explanation)}</p>` : ''}
+                      </div>
+                    `
+                    : ''
+                }
               </div>
             `
             : ''
@@ -2138,12 +2294,12 @@
 
     document.getElementById('btn-read-math').addEventListener('click', () => {
       playTone(520, 0.07, 'sine', 0.05);
-      speakEnglish(q.prompt, 0.88);
+      speakText(q.prompt, 0.88);
     });
 
     document.getElementById('btn-read-math-slow').addEventListener('click', () => {
       playTone(460, 0.07, 'sine', 0.05);
-      speakEnglish(q.prompt, 0.72);
+      speakText(q.prompt, 0.72);
     });
 
     if (!qs.solved && !isOpenCoLearn) {
@@ -2152,7 +2308,7 @@
           const val = btn.getAttribute('data-num');
           if (val === 'clear') qs.inputValue = '';
           else if (val === 'back') qs.inputValue = qs.inputValue.slice(0, -1);
-          else if (qs.inputValue.length < 3) qs.inputValue += val;
+          else if (qs.inputValue.length < 5) qs.inputValue += val;
           playTone(500, 0.05, 'sine', 0.05);
           renderPlayStage();
         });
@@ -2163,6 +2319,16 @@
     if (scratchToggle) {
       scratchToggle.addEventListener('click', () => {
         qs.showScratchpad = !qs.showScratchpad;
+        renderPlayStage();
+      });
+    }
+
+    const mathHintBtn = document.getElementById('btn-math-hint');
+    if (mathHintBtn) {
+      mathHintBtn.addEventListener('click', () => {
+        qs.feedbackType = 'hint';
+        qs.activeScaffoldTab = (q.stepsHint && q.stepsHint.length > 0) ? 'steps' : 'keywords';
+        playTone(480, 0.06, 'sine', 0.05);
         renderPlayStage();
       });
     }
@@ -2201,6 +2367,7 @@
     const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clear', '0', 'back'];
     return `
       <div class="number-display" aria-label="Entered answer">
+        ${q.answerPrefix ? `<span class="number-display-prefix">${escapeHtml(q.answerPrefix)}</span>` : ''}
         <span>${qs.inputValue ? escapeHtml(qs.inputValue) : '?'}</span>
         ${q.unit ? `<span class="number-display-unit">${escapeHtml(q.unit)}</span>` : ''}
       </div>
@@ -2462,7 +2629,11 @@
     const qs = session.questionState;
     qs.attempts += 1;
     qs.feedbackType = 'hint';
-    if (qs.attempts === 1) qs.activeScaffoldTab = 'keywords';
+    if (q.isOlympiad && q.stepsHint && q.stepsHint.length > 0) {
+      if (qs.attempts === 1) qs.activeScaffoldTab = 'steps';
+      else if (qs.attempts === 2) qs.activeScaffoldTab = 'keywords';
+      else qs.activeScaffoldTab = 'visual';
+    } else if (qs.attempts === 1) qs.activeScaffoldTab = 'keywords';
     else if (qs.attempts === 2) qs.activeScaffoldTab = 'visual';
     else qs.activeScaffoldTab = 'steps';
 

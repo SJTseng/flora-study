@@ -480,6 +480,18 @@ body {
   color: #047857;
 }
 
+.stage-badge.olympiad-tag {
+  background: var(--amber-soft);
+  color: #b45309;
+  border: 2px solid #fde68a;
+}
+
+.stage-badge.topic-tag {
+  background: var(--sky-soft);
+  color: #1d4ed8;
+  border: 2px solid #bfdbfe;
+}
+
 .progress-wrap {
   display: flex;
   align-items: center;
@@ -726,6 +738,7 @@ body {
   box-shadow: inset 0 3px 8px rgba(16, 185, 129, 0.08);
 }
 
+.number-display-prefix,
 .number-display-unit {
   font-size: 22px;
   font-weight: 800;
@@ -975,6 +988,38 @@ body {
   align-items: center;
   gap: 8px;
   box-shadow: var(--shadow-sm);
+}
+
+.math-quick-strip.compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.math-chip-btn.compact {
+  min-height: 48px;
+  padding: 8px 10px;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.explanation-recap {
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid #a7f3d0;
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.explanation-answer,
+.explanation-detail {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
 }
 
 .math-chip-btn:hover {
