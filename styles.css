@@ -1663,7 +1663,396 @@ body {
   color: #1e3a8a;
 }
 
+/* Idioms Study Table & Practice Stage */
+.idiom-study-card {
+  border-color: #fbcfe8;
+  background: linear-gradient(180deg, #ffffff 0%, #fffafc 100%);
+}
+
+.story-genre-badge.idiom-badge {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
+.stage-badge.idiom-stage-tag {
+  background: #fce7f3;
+  color: #9d174d;
+  border: 2px solid #fbcfe8;
+}
+
+.idiom-collapsed-note {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 2px dashed var(--border);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.idiom-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid var(--border);
+}
+
+.idiom-search-input {
+  flex: 1;
+  min-height: 40px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.idiom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.idiom-entry-card {
+  background: #ffffff;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 3px 10px rgba(76, 45, 118, 0.05);
+}
+
+.idiom-entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.idiom-entry-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.idiom-entry-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--secondary-soft);
+  color: #6d28d9;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.idiom-entry-word {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.idiom-entry-zhuyin {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: var(--amber-soft);
+  border: 1.5px solid #fde68a;
+  font-size: 14px;
+  font-weight: 800;
+  color: #92400e;
+}
+
+.btn-speak-idiom {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.idiom-entry-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.idiom-entry-row {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.idiom-row-label {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #fdf2f8;
+  color: #be185d;
+  font-size: 13px;
+  font-weight: 900;
+  margin-top: 2px;
+}
+
+.idiom-row-label-ex {
+  background: var(--sky-soft);
+  color: #1d4ed8;
+}
+
+.idiom-in-example {
+  color: #be185d;
+  font-weight: 900;
+}
+
+.quick-jump-details {
+  background: rgba(255, 255, 255, 0.88);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-jump-summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 900;
+  color: #6d28d9;
+  user-select: none;
+  padding: 4px 0;
+}
+
+.idiom-quick-strip {
+  margin-top: 12px;
+}
+
+.idiom-prompt-box {
+  background: linear-gradient(135deg, #fff5fa 0%, #f5f3ff 100%);
+  border-color: #f5d0fe;
+}
+
+.idiom-choice-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.idiom-choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  text-align: left;
+  padding: 16px 20px;
+}
+
+.choice-letter {
+  flex: 0 0 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--secondary-soft);
+  color: #6d28d9;
+  font-size: 17px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.idiom-choice-btn.selected .choice-letter {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.idiom-choice-btn.correct-choice {
+  border-color: #10b981;
+  background: #ecfdf5;
+  box-shadow: 0 5px 0 #6ee7b7;
+  color: #065f46;
+}
+
+.idiom-choice-btn.correct-choice .choice-letter {
+  background: #059669;
+  color: #ffffff;
+}
+
+.choice-label-text {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+/* Idiom Tap-to-Match Board */
+.idiom-match-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.match-board {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) minmax(240px, 1.55fr);
+  gap: 14px;
+}
+
+.match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-col-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink-muted);
+  padding-left: 6px;
+}
+
+.match-item-btn {
+  min-height: 60px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 3px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.match-item-btn:hover:not(:disabled) {
+  border-color: #c084fc;
+  background: #faf5ff;
+}
+
+.match-item-btn.active {
+  border-color: #ec4899;
+  background: #fdf2f8;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+}
+
+.match-idiom-text {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.match-dot {
+  color: #cbd5e1;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.match-pair-badge {
+  flex: 0 0 auto;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.match-item-btn.pair-color-0 {
+  border-color: #f472b6;
+  background: #fdf2f8;
+  color: #9d174d;
+}
+
+.match-item-btn.pair-color-1 {
+  border-color: #60a5fa;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.match-item-btn.pair-color-2 {
+  border-color: #34d399;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.match-item-btn.pair-color-3 {
+  border-color: #fbbf24;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.match-item-btn.pair-color-4 {
+  border-color: #a78bfa;
+  background: #f5f3ff;
+  color: #5b21b6;
+}
+
+.match-status-note {
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.match-answer-list {
+  margin: 4px 0 6px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.parent-check-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+}
+
+.parent-check-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.parent-check-copy strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+
 @media (max-width: 640px) {
+  .match-board {
+    grid-template-columns: 1fr;
+  }
+
+  .idiom-grid {
+    grid-template-columns: 1fr;
+  }
   .brand-title {
     font-size: 19px;
   }

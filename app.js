@@ -18,6 +18,8 @@
     errorLog: loadErrorLog(),
     progress: loadProgress(),
     scratchColor: '#ec4899',
+    idiomTableCollapsed: false,
+    idiomSearchQuery: '',
   };
 
   // DOM Elements
@@ -625,23 +627,52 @@
   }
 
   // ---------- Normalize JSON Schema ----------
+  function parseIdiomMatchPairs(options) {
+    if (!Array.isArray(options)) return [];
+    const pairs = [];
+    options.forEach((rawOpt) => {
+      const str = String(rawOpt || '').trim();
+      const idx = str.indexOf('＝');
+      if (idx > 0) {
+        const idiom = str.slice(0, idx).trim();
+        const meaning = str.slice(idx + 1).trim();
+        if (idiom && meaning) pairs.push({ idiom, meaning });
+      }
+    });
+    return pairs;
+  }
+
   function normalizeWeeklyData(raw, packMeta = {}) {
     const packId = packMeta.id || raw.bookmark_date || (raw.grade !== undefined ? `grade${raw.grade}` : raw.chapter ? `ch${raw.chapter}` : raw.week) || 'default';
     const studentName = raw.student || raw.meta?.studentName || 'Flora';
-    const isOlympiadPack = packMeta.folder === 'math-olympiad' || (raw.grade !== undefined && raw.grade !== null);
-    const isChapterPack = !isOlympiadPack && raw.chapter !== undefined && raw.chapter !== null;
-    const weekLabel = isOlympiadPack
-      ? `Grade ${raw.grade} · ${raw.chapter_title || raw.subject || '奧數練習'}`
-      : isChapterPack
-        ? `Chapter ${raw.chapter}: ${raw.chapter_title || ''}`
-        : (raw.week ? `Week ${raw.week}` : (raw.meta?.weekLabel || 'Weekly Quest'));
-    const bookmark = isOlympiadPack
-      ? `${raw.subject || '數學奧林匹克'} · ${(raw.math_logic || []).length} 題`
-      : isChapterPack
-        ? `${raw.subject || 'My Pals 1A'} · ${raw.page_range || ''}`.replace(/\s*·\s*$/, '')
-        : (raw.bookmark || '');
+    const isIdiomPack = packMeta.folder === 'idioms' || (Array.isArray(raw.idioms) && raw.idioms.length > 0 && Array.isArray(raw.questions));
+    const isOlympiadPack = !isIdiomPack && (packMeta.folder === 'math-olympiad' || (raw.grade !== undefined && raw.grade !== null));
+    const isChapterPack = !isIdiomPack && !isOlympiadPack && raw.chapter !== undefined && raw.chapter !== null;
+    const weekLabel = isIdiomPack
+      ? `${raw.subject || '國語成語複習'} · ${raw.chapter_title || `${(raw.idioms || []).length} 個成語`}`
+      : isOlympiadPack
+        ? `Grade ${raw.grade} · ${raw.chapter_title || raw.subject || '奧數練習'}`
+        : isChapterPack
+          ? `Chapter ${raw.chapter}: ${raw.chapter_title || ''}`
+          : (raw.week ? `Week ${raw.week}` : (raw.meta?.weekLabel || 'Weekly Quest'));
+    const bookmark = isIdiomPack
+      ? `${(raw.idioms || []).length} 個成語 · ${(raw.questions || []).length} 題練習`
+      : isOlympiadPack
+        ? `${raw.subject || '數學奧林匹克'} · ${(raw.math_logic || []).length} 題`
+        : isChapterPack
+          ? `${raw.subject || 'My Pals 1A'} · ${raw.page_range || ''}`.replace(/\s*·\s*$/, '')
+          : (raw.bookmark || '');
     const bookmarkDate = raw.bookmark_date || packMeta.date || '';
     const sections = Array.isArray(raw.sections) ? raw.sections : [];
+    const idioms = isIdiomPack
+      ? (raw.idioms || []).map((item, idx) => ({
+          id: String(item.id || `I${String(idx + 1).padStart(2, '0')}`),
+          idiom: String(item.idiom || '').trim(),
+          zhuyin: String(item.zhuyin || '').trim(),
+          meaning: String(item.meaning || '').trim(),
+          example: String(item.example || '').trim(),
+        })).filter((it) => it.idiom)
+      : [];
     const levels = [];
 
     if (Array.isArray(raw.english_phonics)) {
@@ -802,6 +833,98 @@
       });
     }
 
+    if (isIdiomPack && Array.isArray(raw.questions) && raw.questions.length > 0) {
+      const typeOrder = [];
+      const typeBuckets = new Map();
+      raw.questions.forEach((item) => {
+        const t = String(item.type || '成語練習').trim();
+        if (!typeBuckets.has(t)) {
+          typeBuckets.set(t, []);
+          typeOrder.push(t);
+        }
+        typeBuckets.get(t).push(item);
+      });
+
+      const idiomTypeMeta = {
+        '看意思選成語': {
+          slug: 'meaning-to-idiom',
+          icon: '📖',
+          accent: '#ec4899',
+          subtitle: '看白話意思，選出最貼切的成語！',
+        },
+        '看例句填成語': {
+          slug: 'sentence-fill',
+          icon: '✍️',
+          accent: '#8b5cf6',
+          subtitle: '讀懂生活例句，把最適合的成語放進空格裡！',
+        },
+        '成語意思配對': {
+          slug: 'idiom-matching',
+          icon: '🔗',
+          accent: '#10b981',
+          subtitle: '點選成語和對應的意思，完成配對大挑戰！',
+        },
+      };
+
+      typeOrder.forEach((typeName, tIdx) => {
+        const rawItems = typeBuckets.get(typeName) || [];
+        const meta = idiomTypeMeta[typeName] || {
+          slug: `idiom-type-${tIdx + 1}`,
+          icon: '📜',
+          accent: '#f59e0b',
+          subtitle: '細心讀題，選出正確答案！',
+        };
+        const levelId = `${packId}::${meta.slug}`;
+
+        const idiomQuestions = rawItems.map((item, idx) => {
+          const shortId = String(item.id || `ID${tIdx + 1}-${idx + 1}`);
+          const qId = `${packId}-${shortId}`;
+          const parsedPairs = parseIdiomMatchPairs(item.options);
+          const isMatch = parsedPairs.length >= 2 && (typeName.includes('配對') || parsedPairs.length === (item.options || []).length);
+          const rawQuestion = String(item.question || item.prompt || '').trim();
+          const prompt = isMatch
+            ? `請點選左邊的成語，再點選右邊對應的意思，完成 ${parsedPairs.length} 組配對！`
+            : rawQuestion;
+
+          return {
+            id: qId,
+            shortId,
+            questionType: isMatch ? 'idiom_match' : 'idiom_mc',
+            topicType: typeName,
+            prompt,
+            options: isMatch ? [] : (Array.isArray(item.options) ? item.options.map((o) => String(o).trim()).filter(Boolean) : []),
+            matchPairs: isMatch ? parsedPairs : [],
+            answer: String(item.answer || '').trim(), // Strictly hidden until solved or Parent Check!
+            explanation: String(item.explanation || '').trim(), // Strictly hidden until solved or Parent Check!
+            stepsHint: Array.isArray(item.hint_steps)
+              ? item.hint_steps.map((s) => String(s).trim()).filter(Boolean)
+              : [],
+            allowAnswerReveal: false, // Strictly enforced false
+            parentPrompt: '陪孩子一起讀題並回想成語表中的意思與例句，引導孩子自己思考判斷，不直接說出答案；口頭確認孩子理解後再按「Parent Check」。',
+            _packId: packId,
+            _packLabel: packMeta.label || weekLabel,
+            _levelId: levelId,
+            _mode: 'idiom',
+          };
+        });
+
+        const rangeLabel = idiomQuestions.length > 1
+          ? `${idiomQuestions[0].shortId}–${idiomQuestions[idiomQuestions.length - 1].shortId}`
+          : (idiomQuestions[0]?.shortId || '');
+
+        levels.push({
+          id: levelId,
+          mode: 'idiom',
+          topicType: typeName,
+          title: `${typeName}${rangeLabel ? ` (${rangeLabel})` : ''}`,
+          subtitle: meta.subtitle,
+          icon: meta.icon,
+          accent: meta.accent,
+          questions: idiomQuestions,
+        });
+      });
+    }
+
     const reading = raw.reading && typeof raw.reading === 'object'
       ? {
           title: raw.reading.title || '',
@@ -827,8 +950,10 @@
         sections,
         isChapterPack,
         isOlympiadPack,
+        isIdiomPack,
         grade: raw.grade ?? null,
       },
+      idioms,
       reading,
       keySentences,
       sourceNote,
@@ -1173,9 +1298,11 @@
           ? 'My Pals 1A'
           : p.folder === 'math-olympiad'
             ? 'Math Olympiad'
-            : p.folder === 'myview1'
-              ? 'MyView 1'
-              : 'Weekly'
+            : p.folder === 'idioms'
+              ? '國語成語'
+              : p.folder === 'myview1'
+                ? 'MyView 1'
+                : 'Weekly'
       );
       if (!order.includes(s)) order.push(s);
     });
@@ -1210,19 +1337,25 @@
       try {
         const parsed = JSON.parse(String(reader.result || '{}'));
         const id = file.name.replace(/\.json$/i, '') || `custom-${Date.now()}`;
-        const isOlympiad = parsed.grade !== undefined && parsed.grade !== null;
-        const series = isOlympiad ? 'Math Olympiad' : parsed.chapter ? 'My Pals 1A' : 'Imported';
-        const shortLabel = isOlympiad
-          ? `Grade ${parsed.grade} · ${parsed.chapter_title || '奧數練習'}`
-          : parsed.chapter ? `Ch.${parsed.chapter} ${parsed.chapter_title || ''}` : (parsed.bookmark_date || id);
-        const label = isOlympiad
-          ? `Grade ${parsed.grade} · ${parsed.subject || parsed.chapter_title || file.name}`
-          : parsed.chapter
-            ? `Ch.${parsed.chapter} ${parsed.chapter_title || ''} (${parsed.page_range || ''})`
-            : `${parsed.bookmark_date || parsed.week || id} · ${parsed.bookmark || file.name}`;
-        const normalized = normalizeWeeklyData(parsed, { id, folder: isOlympiad ? 'math-olympiad' : 'imported', series, label, shortLabel, date: parsed.bookmark_date || '' });
+        const isIdiom = Array.isArray(parsed.idioms) && parsed.idioms.length > 0 && Array.isArray(parsed.questions);
+        const isOlympiad = !isIdiom && parsed.grade !== undefined && parsed.grade !== null;
+        const folder = isIdiom ? 'idioms' : isOlympiad ? 'math-olympiad' : 'imported';
+        const series = isIdiom ? '國語成語' : isOlympiad ? 'Math Olympiad' : parsed.chapter ? 'My Pals 1A' : 'Imported';
+        const shortLabel = isIdiom
+          ? `${parsed.idioms.length} 個成語複習 (${parsed.questions.length}題)`
+          : isOlympiad
+            ? `Grade ${parsed.grade} · ${parsed.chapter_title || '奧數練習'}`
+            : parsed.chapter ? `Ch.${parsed.chapter} ${parsed.chapter_title || ''}` : (parsed.bookmark_date || id);
+        const label = isIdiom
+          ? `${parsed.subject || '國語成語複習'} · ${parsed.chapter_title || file.name} (${parsed.questions.length}題)`
+          : isOlympiad
+            ? `Grade ${parsed.grade} · ${parsed.subject || parsed.chapter_title || file.name}`
+            : parsed.chapter
+              ? `Ch.${parsed.chapter} ${parsed.chapter_title || ''} (${parsed.page_range || ''})`
+              : `${parsed.bookmark_date || parsed.week || id} · ${parsed.bookmark || file.name}`;
+        const normalized = normalizeWeeklyData(parsed, { id, folder, series, label, shortLabel, date: parsed.bookmark_date || '' });
         const existingIdx = state.packs.findIndex((p) => p.id === id);
-        const packEntry = { id, path: 'local', folder: isOlympiad ? 'math-olympiad' : 'imported', series, label, shortLabel, date: parsed.bookmark_date || '', normalized };
+        const packEntry = { id, path: 'local', folder, series, label, shortLabel, date: parsed.bookmark_date || '', normalized };
         if (existingIdx >= 0) state.packs[existingIdx] = packEntry;
         else state.packs.unshift(packEntry);
 
@@ -1248,8 +1381,11 @@
     const unresolved = getUnresolvedErrors();
     const enLevels = state.data.levels.filter((l) => l.mode === 'english');
     const mathLevels = state.data.levels.filter((l) => l.mode === 'math');
+    const idiomLevels = state.data.levels.filter((l) => l.mode === 'idiom');
     const allMathQuestions = mathLevels.flatMap((l) => l.questions);
+    const allIdiomQuestions = idiomLevels.flatMap((l) => l.questions);
     const mathLevelId = mathLevels[0]?.id || '';
+    const idiomsList = state.data.idioms || [];
     const readingData = state.data.reading;
     const chapterKeySentences = state.data.keySentences || [];
     const seriesList = getSeriesList();
@@ -1260,15 +1396,17 @@
         <div class="hero-copy">
           <h2>Hi ${escapeHtml(state.data.meta.studentName || 'Flora')}! Ready for ${escapeHtml(state.data.meta.weekLabel)}? 🌸</h2>
           <p>${
-            state.data.meta.isOlympiadPack
-              ? 'Choose a grade (Grade 1–3) and solve Math Olympiad challenges one by one! Use step-by-step hints and the drawing scratchpad — no direct answer reveals!'
-              : mathLevels.length > 0 && enLevels.length > 0
-                ? 'Read the key math sentences, practice Phonics vocabulary, then read English math stories, circle keywords, and draw pictures to solve!'
-                : mathLevels.length > 0
-                  ? 'Read the key math sentences, then solve English math stories by circling keywords and drawing pictures!'
-                  : readingData
-                    ? 'Read the story sentences aloud, explore the weekly question, then listen closely to each Phonics sound and spell the words!'
-                    : 'Listen closely to each Phonics sound and spell the words to complete your English reading quest!'
+            state.data.meta.isIdiomPack
+              ? '先看下方的成語學習表（含注音、意思與例句），熟悉後再開始做題！選擇題點選項作答、配對題點選連連看，提示不洩漏答案！'
+              : state.data.meta.isOlympiadPack
+                ? 'Choose a grade (Grade 1–3) and solve Math Olympiad challenges one by one! Use step-by-step hints and the drawing scratchpad — no direct answer reveals!'
+                : mathLevels.length > 0 && enLevels.length > 0
+                  ? 'Read the key math sentences, practice Phonics vocabulary, then read English math stories, circle keywords, and draw pictures to solve!'
+                  : mathLevels.length > 0
+                    ? 'Read the key math sentences, then solve English math stories by circling keywords and drawing pictures!'
+                    : readingData
+                      ? 'Read the story sentences aloud, explore the weekly question, then listen closely to each Phonics sound and spell the words!'
+                      : 'Listen closely to each Phonics sound and spell the words to complete your English reading quest!'
           }</p>
           ${
             state.data.meta.bookmark
@@ -1295,7 +1433,7 @@
               : ''
           }
         </div>
-        <div style="font-size: 64px; line-height: 1;" aria-hidden="true">${state.data.meta.isOlympiadPack ? '🏆🧮' : state.data.meta.isChapterPack ? '🧮✨' : '🌈🦋'}</div>
+        <div style="font-size: 64px; line-height: 1;" aria-hidden="true">${state.data.meta.isIdiomPack ? '📜🏮' : state.data.meta.isOlympiadPack ? '🏆🧮' : state.data.meta.isChapterPack ? '🧮✨' : '🌈🦋'}</div>
       </section>
 
       ${
@@ -1319,7 +1457,7 @@
                       const p = state.packs.find((pk) => pk.id === e.packId);
                       return p && (p.series || 'Weekly') === series;
                     }).length;
-                    const icon = series === 'My Pals 1A' ? '🧮' : series === 'Math Olympiad' ? '🏆' : series === 'MyView 1' ? '📖' : '🌟';
+                    const icon = series === 'My Pals 1A' ? '🧮' : series === 'Math Olympiad' ? '🏆' : series === '國語成語' ? '📜' : series === 'MyView 1' ? '📖' : '🌟';
                     const active = series === state.activeSeries;
                     return `
                       <button
@@ -1386,6 +1524,18 @@
           <span aria-hidden="true">→</span>
         </button>
       </section>
+
+      ${
+        idiomsList.length > 0
+          ? renderIdiomStudySectionHtml(idiomsList, state.data.meta.weekLabel)
+          : ''
+      }
+
+      ${
+        idiomLevels.length > 0
+          ? renderIdiomPracticeSectionHtml(idiomLevels, allIdiomQuestions, unresolved)
+          : ''
+      }
 
       ${
         readingData && readingData.keySentences.length > 0
@@ -1455,6 +1605,60 @@
       btn.addEventListener('click', () => {
         const qId = btn.getAttribute('data-math-qid');
         if (mathLevelId) startLevelSession(mathLevelId, qId);
+      });
+    });
+
+    mainEl.querySelectorAll('.idiom-chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lvlId = btn.getAttribute('data-idiom-level-id');
+        const qId = btn.getAttribute('data-idiom-qid');
+        if (lvlId) startLevelSession(lvlId, qId);
+      });
+    });
+
+    const toggleIdiomTableBtn = document.getElementById('btn-toggle-idiom-table');
+    if (toggleIdiomTableBtn) {
+      toggleIdiomTableBtn.addEventListener('click', () => {
+        state.idiomTableCollapsed = !state.idiomTableCollapsed;
+        renderHome();
+      });
+    }
+
+    const jumpIdiomPracticeBtn = document.getElementById('btn-jump-idiom-practice');
+    if (jumpIdiomPracticeBtn) {
+      jumpIdiomPracticeBtn.addEventListener('click', () => {
+        const target = document.getElementById('idiom-practice-section');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    const idiomSearchInput = document.getElementById('input-idiom-search');
+    if (idiomSearchInput) {
+      idiomSearchInput.addEventListener('input', (e) => {
+        state.idiomSearchQuery = String(e.target.value || '');
+        const query = state.idiomSearchQuery.trim();
+        const cards = mainEl.querySelectorAll('.idiom-entry-card');
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const haystack = card.getAttribute('data-search-text') || '';
+          const match = !query || haystack.includes(query);
+          card.classList.toggle('hidden', !match);
+          if (match) visibleCount += 1;
+        });
+        const countEl = document.getElementById('idiom-search-count');
+        if (countEl) {
+          countEl.textContent = query ? `符合 ${visibleCount} / ${idiomsList.length} 個成語` : `共 ${idiomsList.length} 個成語`;
+        }
+      });
+    }
+
+    mainEl.querySelectorAll('.btn-speak-idiom').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-idiom-idx'));
+        const item = idiomsList[idx];
+        if (!item) return;
+        playTone(520, 0.06, 'sine', 0.05);
+        speakText(`${item.idiom}。意思是：${item.meaning} 例句：${item.example}`, 0.85);
       });
     });
 
@@ -1629,6 +1833,133 @@
     `;
   }
 
+  function renderIdiomStudySectionHtml(idioms, titleLabel) {
+    const query = (state.idiomSearchQuery || '').trim();
+    const visibleCount = query
+      ? idioms.filter((it) => `${it.id} ${it.idiom} ${it.zhuyin} ${it.meaning} ${it.example}`.includes(query)).length
+      : idioms.length;
+
+    return `
+      <div class="section-heading">
+        <h3>📜 成語學習表（先看再做題）</h3>
+        <span class="section-tag">共 ${idioms.length} 個成語 · 含注音／意思／例句</span>
+      </div>
+      <section id="idiom-study-card" class="story-reading-card idiom-study-card" aria-label="成語學習表">
+        <div class="story-reading-header">
+          <div>
+            <div class="story-reading-badges">
+              <span class="story-genre-badge idiom-badge">國語成語複習</span>
+              <span id="idiom-search-count" class="story-count-badge">${query ? `符合 ${visibleCount} / ${idioms.length} 個成語` : `共 ${idioms.length} 個成語`}</span>
+            </div>
+            <h4 class="story-reading-title">${escapeHtml(titleLabel || '成語總表')}</h4>
+          </div>
+          <div class="story-reading-actions">
+            <button id="btn-jump-idiom-practice" class="touch-btn btn-primary" type="button">
+              <span aria-hidden="true">🎯</span>
+              <span>開始做題</span>
+            </button>
+            <button id="btn-toggle-idiom-table" class="touch-btn btn-secondary" type="button">
+              <span aria-hidden="true">${state.idiomTableCollapsed ? '👀' : '🙈'}</span>
+              <span>${state.idiomTableCollapsed ? '展開成語表' : '收合成語表'}</span>
+            </button>
+          </div>
+        </div>
+
+        ${
+          state.idiomTableCollapsed
+            ? `
+              <p class="idiom-collapsed-note">成語表已收合，專心做題去吧！需要複習時隨時可按「展開成語表」。</p>
+            `
+            : `
+              <div class="idiom-search-bar">
+                <span aria-hidden="true">🔍</span>
+                <input
+                  id="input-idiom-search"
+                  class="idiom-search-input"
+                  type="search"
+                  placeholder="搜尋成語、注音、意思或例句…"
+                  value="${escapeHtml(state.idiomSearchQuery || '')}"
+                  aria-label="搜尋成語"
+                >
+              </div>
+              <div class="idiom-grid" id="idiom-table-grid">
+                ${idioms
+                  .map((item, idx) => {
+                    const searchText = `${item.id} ${item.idiom} ${item.zhuyin} ${item.meaning} ${item.example}`;
+                    const isHidden = query && !searchText.includes(query);
+                    const safeExample = escapeHtml(item.example).replace(
+                      new RegExp(escapeRegExp(escapeHtml(item.idiom)), 'g'),
+                      `<strong class="idiom-in-example">${escapeHtml(item.idiom)}</strong>`
+                    );
+                    return `
+                      <article class="idiom-entry-card ${isHidden ? 'hidden' : ''}" data-search-text="${escapeHtml(searchText)}">
+                        <div class="idiom-entry-top">
+                          <div class="idiom-entry-heading">
+                            <span class="idiom-entry-num">${escapeHtml(item.id)}</span>
+                            <span class="idiom-entry-word">${escapeHtml(item.idiom)}</span>
+                            <span class="idiom-entry-zhuyin">${escapeHtml(item.zhuyin)}</span>
+                          </div>
+                          <button class="touch-btn btn-ghost btn-speak-idiom" type="button" data-idiom-idx="${idx}" aria-label="朗讀 ${escapeHtml(item.idiom)}">
+                            <span aria-hidden="true">🔊</span>
+                            <span>朗讀</span>
+                          </button>
+                        </div>
+                        <div class="idiom-entry-body">
+                          <p class="idiom-entry-row"><span class="idiom-row-label">意思</span><span>${escapeHtml(item.meaning)}</span></p>
+                          <p class="idiom-entry-row"><span class="idiom-row-label idiom-row-label-ex">例句</span><span>${safeExample}</span></p>
+                        </div>
+                      </article>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            `
+        }
+      </section>
+    `;
+  }
+
+  function renderIdiomPracticeSectionHtml(idiomLevels, allIdiomQuestions, unresolved) {
+    return `
+      <div id="idiom-practice-section" class="section-heading">
+        <h3>🎯 成語練習關卡（共 ${allIdiomQuestions.length} 題）</h3>
+        <span class="section-tag">點選項作答 · 提示不洩漏答案</span>
+      </div>
+      <div class="level-grid" id="idiom-level-grid">
+        ${idiomLevels.map((lvl) => renderLevelCardHtml(lvl)).join('')}
+      </div>
+      ${
+        allIdiomQuestions.length > 0
+          ? `
+            <details class="quick-jump-details">
+              <summary class="quick-jump-summary">⚡ 快速跳題（全部 ${allIdiomQuestions.length} 題 · 點題號直接開始）</summary>
+              <div class="math-quick-strip compact idiom-quick-strip" aria-label="快速選擇成語題目">
+                ${allIdiomQuestions
+                  .map((q) => {
+                    const hasErr = unresolved.some((e) => e.questionId === q.id);
+                    const chipTitle = `${q.shortId} · ${q.topicType}`;
+                    return `
+                      <button
+                        class="math-chip-btn compact idiom-chip-btn"
+                        type="button"
+                        data-idiom-level-id="${escapeHtml(q._levelId)}"
+                        data-idiom-qid="${escapeHtml(q.id)}"
+                        title="${escapeHtml(chipTitle)}"
+                      >
+                        <span>${hasErr ? '🎯' : q.questionType === 'idiom_match' ? '🔗' : '📜'}</span>
+                        <span>${escapeHtml(q.shortId)}</span>
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </details>
+          `
+          : ''
+      }
+    `;
+  }
+
   function renderMathSectionHtml(mathLevels, allMathQuestions, unresolved) {
     const isOlympiad = Boolean(state.data?.meta?.isOlympiadPack);
     const isCompact = allMathQuestions.length > 12;
@@ -1667,11 +1998,17 @@
     const isCleared = state.progress.clearedLevels.includes(level.id);
     const pendingInLevel = getUnresolvedErrors().filter((e) => e.levelId === level.id).length;
     const isEn = level.mode === 'english';
-    const statusLabel = isCleared ? 'Cleared ⭐' : 'Play Now';
+    const isIdiom = level.mode === 'idiom';
+    const statusLabel = isIdiom
+      ? (isCleared ? '已通關 ⭐' : '開始練習')
+      : (isCleared ? 'Cleared ⭐' : 'Play Now');
     const countLabel = isEn
       ? `${level.questions.length} Phonics Words`
-      : `${level.questions.length} Math Challenges`;
-    const reviewHint = pendingInLevel > 0 ? `• ${pendingInLevel} to review` : '';
+      : isIdiom
+        ? `${level.questions.length} 題成語練習`
+        : `${level.questions.length} Math Challenges`;
+    const reviewHint = pendingInLevel > 0 ? (isIdiom ? `• ${pendingInLevel} 題待複習` : `• ${pendingInLevel} to review`) : '';
+    const startText = isIdiom ? '開始 →' : 'Start →';
 
     return `
       <button class="level-card" type="button" data-level-id="${escapeHtml(level.id)}" style="--card-accent: ${escapeHtml(level.accent || '#ec4899')}">
@@ -1683,7 +2020,7 @@
         <p class="level-sub">${escapeHtml(level.subtitle)}</p>
         <div class="level-meta-row">
           <span>${countLabel} ${reviewHint}</span>
-          <span>Start →</span>
+          <span>${startText}</span>
         </div>
       </button>
     `;
@@ -1777,6 +2114,43 @@
         feedbackType: null,
         feedbackMessage: '',
       };
+    } else if (q._mode === 'idiom') {
+      if (q.questionType === 'idiom_match') {
+        const leftIdioms = (q.matchPairs || []).map((p) => p.idiom);
+        let rightMeanings = shuffleArray((q.matchPairs || []).map((p) => p.meaning));
+        if (
+          rightMeanings.length > 1 &&
+          rightMeanings.every((m, idx) => m === q.matchPairs[idx].meaning)
+        ) {
+          rightMeanings = [...rightMeanings.slice(1), rightMeanings[0]];
+        }
+        session.questionState = {
+          questionType: 'idiom_match',
+          leftIdioms,
+          rightMeanings,
+          selectedLeft: null,
+          selectedRight: null,
+          matchedPairs: {}, // { [idiom]: meaning }
+          attempts: 0,
+          revealedSteps: 1,
+          solved: false,
+          solvedByParent: false,
+          feedbackType: null,
+          feedbackMessage: '',
+        };
+      } else {
+        session.questionState = {
+          questionType: 'idiom_mc',
+          options: shuffleArray(q.options || []),
+          selectedOption: null,
+          attempts: 0,
+          revealedSteps: 1,
+          solved: false,
+          solvedByParent: false,
+          feedbackType: null,
+          feedbackMessage: '',
+        };
+      }
     } else {
       session.questionState = {
         inputValue: '',
@@ -1855,6 +2229,8 @@
 
     if (question._mode === 'english') {
       renderEnglishPhonicsStage(session, question);
+    } else if (question._mode === 'idiom') {
+      renderIdiomStage(session, question);
     } else {
       renderMathLogicStage(session, question);
     }
@@ -2153,6 +2529,487 @@
         stageEl.classList.add('shake');
         setTimeout(() => stageEl.classList.remove('shake'), 400);
       }
+    }
+  }
+
+  // ---------- Idiom Practice Stage (Multiple Choice + Tap-to-Match, Strictly No Answer/Explanation Leak) ----------
+  function renderIdiomStage(session, q) {
+    const qs = session.questionState;
+    const total = session.questions.length;
+    const pct = Math.round(((session.currentIndex + (qs.solved ? 1 : 0)) / total) * 100);
+    const displayTag = q.shortId || q.id;
+    const isMatch = qs.questionType === 'idiom_match';
+    const pairNumbers = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
+
+    const pairedCount = isMatch ? Object.keys(qs.matchedPairs).length : 0;
+    const canSubmit = isMatch
+      ? pairedCount === qs.leftIdioms.length && qs.leftIdioms.length > 0
+      : qs.selectedOption !== null;
+
+    // Build pair index lookup for matching UI (based ONLY on student's current selections)
+    const leftPairIndex = new Map();
+    const rightPairIndex = new Map();
+    if (isMatch) {
+      let colorCursor = 0;
+      qs.leftIdioms.forEach((idiom) => {
+        const meaning = qs.matchedPairs[idiom];
+        if (meaning) {
+          leftPairIndex.set(idiom, colorCursor);
+          rightPairIndex.set(meaning, colorCursor);
+          colorCursor += 1;
+        }
+      });
+    }
+
+    const optionLetters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    const answerAreaHtml = isMatch
+      ? `
+        <div class="idiom-match-wrap">
+          <div class="match-board">
+            <div class="match-col" aria-label="成語列表">
+              <div class="match-col-title">📜 成語</div>
+              ${qs.leftIdioms
+                .map((idiom, idx) => {
+                  const pIdx = leftPairIndex.has(idiom) ? leftPairIndex.get(idiom) : -1;
+                  const isSel = qs.selectedLeft === idiom;
+                  const cls = [
+                    'match-item-btn',
+                    isSel ? 'active' : '',
+                    pIdx >= 0 ? `paired pair-color-${pIdx % 5}` : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ');
+                  return `
+                    <button
+                      class="${cls}"
+                      type="button"
+                      data-left-idx="${idx}"
+                      ${qs.solved ? 'disabled' : ''}
+                    >
+                      ${pIdx >= 0 ? `<span class="match-pair-badge">${pairNumbers[pIdx] || pIdx + 1}</span>` : '<span class="match-dot">•</span>'}
+                      <span class="match-item-text match-idiom-text">${escapeHtml(idiom)}</span>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+
+            <div class="match-col" aria-label="意思列表">
+              <div class="match-col-title">💬 意思</div>
+              ${qs.rightMeanings
+                .map((meaning, idx) => {
+                  const pIdx = rightPairIndex.has(meaning) ? rightPairIndex.get(meaning) : -1;
+                  const isSel = qs.selectedRight === meaning;
+                  const cls = [
+                    'match-item-btn',
+                    isSel ? 'active' : '',
+                    pIdx >= 0 ? `paired pair-color-${pIdx % 5}` : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ');
+                  return `
+                    <button
+                      class="${cls}"
+                      type="button"
+                      data-right-idx="${idx}"
+                      ${qs.solved ? 'disabled' : ''}
+                    >
+                      ${pIdx >= 0 ? `<span class="match-pair-badge">${pairNumbers[pIdx] || pIdx + 1}</span>` : '<span class="match-dot">•</span>'}
+                      <span class="match-item-text">${escapeHtml(meaning)}</span>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+          <p class="match-status-note">
+            已配對 <strong>${pairedCount} / ${qs.leftIdioms.length}</strong> 組（點選已配對的項目可以取消重配）
+          </p>
+        </div>
+      `
+      : `
+        <div class="choice-grid idiom-choice-grid" role="radiogroup" aria-label="選擇成語選項">
+          ${qs.options
+            .map((opt, idx) => {
+              const isSelected = qs.selectedOption === opt;
+              const isCorrectRevealed = qs.solved && opt === q.answer;
+              const cls = [
+                'choice-btn',
+                'idiom-choice-btn',
+                isSelected ? 'selected' : '',
+                isCorrectRevealed ? 'correct-choice' : '',
+              ]
+                .filter(Boolean)
+                .join(' ');
+              return `
+                <button
+                  class="${cls}"
+                  type="button"
+                  data-opt-idx="${idx}"
+                  aria-pressed="${isSelected}"
+                  ${qs.solved ? 'disabled' : ''}
+                >
+                  <span class="choice-letter">${optionLetters[idx] || idx + 1}</span>
+                  <span class="choice-label-text">${escapeHtml(opt)}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+
+    const steps = q.stepsHint || [];
+    const shownSteps = steps.slice(0, qs.revealedSteps);
+
+    mainEl.innerHTML = `
+      <section id="idiom-stage" class="stage-card">
+        <div class="stage-header">
+          <div class="stage-title-group">
+            <span class="stage-badge ${session.isReview ? 'review-tag' : 'idiom-stage-tag'}">
+              ${session.isReview ? `🎯 Priority Review · ${escapeHtml(displayTag)}` : `📜 國語成語 · ${escapeHtml(displayTag)}`}
+            </span>
+            ${q.topicType ? `<span class="stage-badge topic-tag">🏷️ ${escapeHtml(q.topicType)}</span>` : ''}
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${pct}%"></div>
+            </div>
+            <span class="progress-text">第 ${session.currentIndex + 1} / ${total} 題</span>
+          </div>
+        </div>
+
+        <div class="math-prompt-box idiom-prompt-box">
+          <p class="math-prompt-text">${escapeHtml(q.prompt)}</p>
+          <div class="action-row" style="justify-content: flex-start; margin-top: 14px;">
+            <button id="btn-read-idiom-q" class="touch-btn btn-primary" type="button">
+              <span aria-hidden="true">🔊</span>
+              <span>朗讀題目</span>
+            </button>
+            <button id="btn-read-idiom-q-slow" class="touch-btn btn-secondary" type="button">
+              <span aria-hidden="true">🐢</span>
+              <span>慢速朗讀</span>
+            </button>
+          </div>
+        </div>
+
+        ${answerAreaHtml}
+
+        <div class="action-row">
+          ${
+            qs.solved
+              ? `
+                <button id="btn-next-question" class="touch-btn btn-mint" type="button">
+                  <span>${session.currentIndex + 1 < total ? '下一題' : '完成關卡'}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              `
+              : `
+                ${
+                  isMatch
+                    ? `
+                      <button id="btn-idiom-reset-match" class="touch-btn btn-ghost" type="button" ${pairedCount === 0 ? 'disabled' : ''}>
+                        <span aria-hidden="true">↺</span>
+                        <span>重新配對</span>
+                      </button>
+                    `
+                    : ''
+                }
+                <button id="btn-idiom-hint" class="touch-btn btn-amber" type="button">
+                  <span aria-hidden="true">💡</span>
+                  <span>提示</span>
+                </button>
+                <button id="btn-idiom-check" class="touch-btn btn-mint" type="button" ${!canSubmit ? 'disabled' : ''}>
+                  <span aria-hidden="true">✅</span>
+                  <span>${isMatch ? '確認配對' : '確認答案'}</span>
+                </button>
+              `
+          }
+        </div>
+
+        ${
+          !qs.solved
+            ? `
+              <div class="parent-check-bar">
+                <div class="parent-check-copy">
+                  <strong>👨‍👩‍👧 家長共學確認（Parent Check）</strong>
+                  <span>答案與解析在答對或 Parent Check 前不會顯示；口頭引導完成後可由家長點選確認。</span>
+                </div>
+                <button id="btn-idiom-parent-check" class="touch-btn btn-secondary" type="button">
+                  <span aria-hidden="true">✅</span>
+                  <span>Parent Check</span>
+                </button>
+              </div>
+            `
+            : ''
+        }
+
+        ${
+          qs.feedbackType === 'success'
+            ? `
+              <div class="feedback-box success" role="status">
+                <h3 class="feedback-title">🌟 ${qs.solvedByParent ? '家長確認完成！' : `答對了，${escapeHtml(state.data.meta.studentName)} 太棒了！`}</h3>
+                <p class="feedback-text">
+                  你完成了 ${escapeHtml(displayTag)}（${escapeHtml(q.topicType)}），獲得 1 顆閃亮星星！
+                </p>
+                <div class="explanation-recap">
+                  ${
+                    isMatch
+                      ? `
+                        <p class="explanation-answer"><strong>✅ 正確配對：</strong></p>
+                        <ul class="match-answer-list">
+                          ${(q.matchPairs || [])
+                            .map((p) => `<li><strong>${escapeHtml(p.idiom)}</strong> ＝ ${escapeHtml(p.meaning)}</li>`)
+                            .join('')}
+                        </ul>
+                      `
+                      : `<p class="explanation-answer"><strong>✅ 正確答案：</strong>${escapeHtml(q.answer)}</p>`
+                  }
+                  ${q.explanation ? `<p class="explanation-detail"><strong>💡 成語解析：</strong>${escapeHtml(q.explanation)}</p>` : ''}
+                  ${
+                    q.explanation
+                      ? `
+                        <div style="margin-top: 6px;">
+                          <button id="btn-read-idiom-explanation" class="touch-btn btn-ghost" type="button">
+                            <span aria-hidden="true">🔊</span>
+                            <span>朗讀解析</span>
+                          </button>
+                        </div>
+                      `
+                      : ''
+                  }
+                </div>
+              </div>
+            `
+            : ''
+        }
+
+        ${
+          qs.feedbackType === 'hint'
+            ? `
+              <div class="feedback-box hint" role="status">
+                <h3 class="feedback-title">💡 小提示（不直接給答案喔！）</h3>
+                ${qs.feedbackMessage ? `<p class="feedback-text">${escapeHtml(qs.feedbackMessage)}</p>` : ''}
+                ${
+                  shownSteps.length > 0
+                    ? `
+                      <div class="scaffold-panel">
+                        <ol class="steps-list">
+                          ${shownSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
+                        </ol>
+                        ${
+                          qs.revealedSteps < steps.length
+                            ? `
+                              <div style="margin-top: 12px;">
+                                <button id="btn-idiom-next-hint" class="touch-btn btn-amber" type="button">
+                                  <span aria-hidden="true">💡</span>
+                                  <span>下一個提示 (${qs.revealedSteps}/${steps.length})</span>
+                                </button>
+                              </div>
+                            `
+                            : ''
+                        }
+                      </div>
+                    `
+                    : ''
+                }
+                <div class="parent-colearn-card">
+                  <span style="font-size: 28px; line-height: 1;" aria-hidden="true">👨‍👩‍👧</span>
+                  <div>
+                    <strong>家長引導小提醒</strong>
+                    <span>${escapeHtml(q.parentPrompt)}</span>
+                  </div>
+                </div>
+              </div>
+            `
+            : ''
+        }
+      </section>
+    `;
+
+    document.getElementById('btn-read-idiom-q').addEventListener('click', () => {
+      playTone(520, 0.07, 'sine', 0.05);
+      speakText(q.prompt, 0.88);
+    });
+
+    document.getElementById('btn-read-idiom-q-slow').addEventListener('click', () => {
+      playTone(460, 0.07, 'sine', 0.05);
+      speakText(q.prompt, 0.72);
+    });
+
+    if (!qs.solved) {
+      if (isMatch) {
+        mainEl.querySelectorAll('[data-left-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-left-idx'));
+            const idiom = qs.leftIdioms[idx];
+            if (!idiom) return;
+            playTone(520, 0.05, 'sine', 0.05);
+            if (qs.matchedPairs[idiom]) {
+              delete qs.matchedPairs[idiom];
+              qs.selectedLeft = null;
+            } else if (qs.selectedLeft === idiom) {
+              qs.selectedLeft = null;
+            } else if (qs.selectedRight) {
+              qs.matchedPairs[idiom] = qs.selectedRight;
+              qs.selectedLeft = null;
+              qs.selectedRight = null;
+            } else {
+              qs.selectedLeft = idiom;
+            }
+            renderPlayStage();
+          });
+        });
+
+        mainEl.querySelectorAll('[data-right-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-right-idx'));
+            const meaning = qs.rightMeanings[idx];
+            if (!meaning) return;
+            playTone(560, 0.05, 'sine', 0.05);
+            const existingLeft = Object.keys(qs.matchedPairs).find((k) => qs.matchedPairs[k] === meaning);
+            if (existingLeft) {
+              delete qs.matchedPairs[existingLeft];
+              qs.selectedRight = null;
+            } else if (qs.selectedRight === meaning) {
+              qs.selectedRight = null;
+            } else if (qs.selectedLeft) {
+              qs.matchedPairs[qs.selectedLeft] = meaning;
+              qs.selectedLeft = null;
+              qs.selectedRight = null;
+            } else {
+              qs.selectedRight = meaning;
+            }
+            renderPlayStage();
+          });
+        });
+
+        const resetBtn = document.getElementById('btn-idiom-reset-match');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            qs.matchedPairs = {};
+            qs.selectedLeft = null;
+            qs.selectedRight = null;
+            renderPlayStage();
+          });
+        }
+      } else {
+        mainEl.querySelectorAll('.idiom-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-opt-idx'));
+            qs.selectedOption = qs.options[idx];
+            playTone(520, 0.05, 'sine', 0.05);
+            renderPlayStage();
+          });
+        });
+      }
+
+      const hintBtn = document.getElementById('btn-idiom-hint');
+      if (hintBtn) {
+        hintBtn.addEventListener('click', () => {
+          qs.feedbackType = 'hint';
+          if (!qs.feedbackMessage) {
+            qs.feedbackMessage = '先看看下面的步驟提示，慢慢思考每個成語的意思喔！';
+          }
+          playTone(480, 0.06, 'sine', 0.05);
+          renderPlayStage();
+        });
+      }
+
+      const checkBtn = document.getElementById('btn-idiom-check');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', () => handleIdiomCheck(session, q));
+      }
+
+      const parentCheckBtn = document.getElementById('btn-idiom-parent-check');
+      if (parentCheckBtn) {
+        parentCheckBtn.addEventListener('click', () => markIdiomSolved(session, q, true));
+      }
+    }
+
+    const nextHintBtn = document.getElementById('btn-idiom-next-hint');
+    if (nextHintBtn) {
+      nextHintBtn.addEventListener('click', () => {
+        qs.revealedSteps = Math.min(qs.revealedSteps + 1, steps.length);
+        renderPlayStage();
+      });
+    }
+
+    const readExpBtn = document.getElementById('btn-read-idiom-explanation');
+    if (readExpBtn) {
+      readExpBtn.addEventListener('click', () => {
+        playTone(520, 0.06, 'sine', 0.05);
+        speakText(q.explanation, 0.88);
+      });
+    }
+
+    const nextBtn = document.getElementById('btn-next-question');
+    if (nextBtn) nextBtn.addEventListener('click', advanceToNextQuestion);
+  }
+
+  function handleIdiomCheck(session, q) {
+    const qs = session.questionState;
+    if (qs.questionType === 'idiom_match') {
+      const pairs = q.matchPairs || [];
+      if (Object.keys(qs.matchedPairs).length < pairs.length) return;
+      let correctCount = 0;
+      pairs.forEach((p) => {
+        if (qs.matchedPairs[p.idiom] === p.meaning) correctCount += 1;
+      });
+      if (correctCount === pairs.length) {
+        markIdiomSolved(session, q, false);
+      } else {
+        const summary = Object.entries(qs.matchedPairs)
+          .map(([k, v]) => `${k}=${v}`)
+          .join('; ');
+        markIdiomWrong(
+          session,
+          q,
+          summary,
+          `已經配對正確 ${correctCount} / ${pairs.length} 組了！再仔細檢查剩下的成語意思，點選已配對項目就可以重新調整喔！`
+        );
+      }
+    } else {
+      if (qs.selectedOption === null) return;
+      if (qs.selectedOption === q.answer) {
+        markIdiomSolved(session, q, false);
+      } else {
+        markIdiomWrong(
+          session,
+          q,
+          qs.selectedOption,
+          '再想想看喔！看看下面的小提示，把選項的意思套回題目裡再檢查一次。'
+        );
+      }
+    }
+  }
+
+  function markIdiomSolved(session, q, byParent = false) {
+    const qs = session.questionState;
+    qs.solved = true;
+    qs.solvedByParent = Boolean(byParent);
+    qs.feedbackType = 'success';
+    session.earnedStars += 1;
+    state.progress.stars += 1;
+    saveProgress();
+    if (session.isReview) markErrorResolved(q.id);
+    playSuccessChime();
+    speakText(byParent ? '太棒了，完成這題了！' : '答對了，太棒了！', 0.94);
+    renderPlayStage();
+  }
+
+  function markIdiomWrong(session, q, submitted, feedbackMessage) {
+    const qs = session.questionState;
+    qs.attempts += 1;
+    qs.feedbackType = 'hint';
+    qs.feedbackMessage = feedbackMessage;
+    qs.revealedSteps = Math.min(Math.max(qs.revealedSteps, qs.attempts), (q.stepsHint || []).length || 1);
+    recordError(q, submitted);
+    playGentleTryAgain();
+    renderPlayStage();
+    const stageEl = document.getElementById('idiom-stage');
+    if (stageEl) {
+      stageEl.classList.add('shake');
+      setTimeout(() => stageEl.classList.remove('shake'), 400);
     }
   }
 

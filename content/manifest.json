@@ -103,6 +103,15 @@
       "shortLabel": "Grade 3 · 三年級奧數"
     },
     {
+      "id": "idioms-35",
+      "path": "./content/idioms/idioms-35.json",
+      "folder": "idioms",
+      "series": "國語成語",
+      "chapter": 1,
+      "label": "國語成語複習 · 35 個成語 (77題)",
+      "shortLabel": "35 個成語複習 (77題)"
+    },
+    {
       "id": "2026-12-15-myview",
       "path": "./content/myview1/2026-12-15-myview.json",
       "folder": "myview1",
